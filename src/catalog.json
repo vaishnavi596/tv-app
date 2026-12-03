@@ -1695,6 +1695,199 @@
      "age": 0
     }
    ]
+  },
+  {
+   "id": "country_free",
+   "name": "देश-सीमित फ्री",
+   "icon": "PUBLIC",
+   "tiles": [
+    {
+     "name": "BBC iPlayer",
+     "url": "https://www.bbc.co.uk/iplayer",
+     "tag": "UK • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "ITVX",
+     "url": "https://www.itv.com/",
+     "tag": "UK • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "Channel 4",
+     "url": "https://www.channel4.com/",
+     "tag": "UK • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "My5",
+     "url": "https://www.channel5.com/",
+     "tag": "UK • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "UKTV Play",
+     "url": "https://uktvplay.co.uk/",
+     "tag": "UK • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "STV Player",
+     "url": "https://player.stv.tv/",
+     "tag": "स्कॉटलैंड • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "RTÉ Player",
+     "url": "https://www.rte.ie/player/",
+     "tag": "आयरलैंड • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "ABC iview",
+     "url": "https://iview.abc.net.au/",
+     "tag": "ऑस्ट्रेलिया • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "SBS On Demand",
+     "url": "https://www.sbs.com.au/ondemand/",
+     "tag": "ऑस्ट्रेलिया • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "9Now",
+     "url": "https://www.9now.com.au/",
+     "tag": "ऑस्ट्रेलिया • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "7plus",
+     "url": "https://7plus.com.au/",
+     "tag": "ऑस्ट्रेलिया • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "10 play",
+     "url": "https://10play.com.au/",
+     "tag": "ऑस्ट्रेलिया • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "TVNZ+",
+     "url": "https://www.tvnz.co.nz/",
+     "tag": "न्यूज़ीलैंड • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "ThreeNow",
+     "url": "https://www.threenow.co.nz/",
+     "tag": "न्यूज़ीलैंड • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "CBC Gem",
+     "url": "https://gem.cbc.ca/",
+     "tag": "कनाडा • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "The CW",
+     "url": "https://www.cwtv.com/",
+     "tag": "अमेरिका • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "NBC",
+     "url": "https://www.nbc.com/",
+     "tag": "अमेरिका • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "ABC (US)",
+     "url": "https://abc.com/",
+     "tag": "अमेरिका • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "TVer",
+     "url": "https://tver.jp/",
+     "tag": "जापान • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "ABEMA",
+     "url": "https://abema.tv/",
+     "tag": "जापान • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "TF1+",
+     "url": "https://www.tf1.fr/",
+     "tag": "फ्रांस • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "Atresplayer",
+     "url": "https://www.atresplayer.com/",
+     "tag": "स्पेन • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "Mediaset Infinity",
+     "url": "https://www.mediasetinfinity.it/",
+     "tag": "इटली • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "NRK TV",
+     "url": "https://tv.nrk.no/",
+     "tag": "नॉर्वे • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "DR TV",
+     "url": "https://www.dr.dk/drtv",
+     "tag": "डेनमार्क • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "Yle Areena",
+     "url": "https://areena.yle.fi/",
+     "tag": "फ़िनलैंड • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "SRF Play",
+     "url": "https://www.srf.ch/play",
+     "tag": "स्विट्ज़रलैंड • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "VRT MAX",
+     "url": "https://www.vrt.be/vrtmax/",
+     "tag": "बेल्जियम • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "TVP VOD",
+     "url": "https://vod.tvp.pl/",
+     "tag": "पोलैंड • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "meWATCH",
+     "url": "https://www.mewatch.sg/",
+     "tag": "सिंगापुर • फ्री (देश-सीमित)",
+     "age": 16
+    },
+    {
+     "name": "iWantTFC",
+     "url": "https://www.iwanttfc.com/",
+     "tag": "फ़िलीपींस • फ्री (देश-सीमित)",
+     "age": 16
+    }
+   ]
   }
  ]
 }
