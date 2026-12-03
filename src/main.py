@@ -64,10 +64,20 @@ def read_json(path):
 
 
 def write_json(name, obj):
+    """Persist app data atomically; report failures instead of hiding OTA cache errors."""
     try:
-        (STORE / name).write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+        STORE.mkdir(parents=True, exist_ok=True)
+        target = STORE / name
+        temp = STORE / (name + ".tmp")
+        temp.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+        temp.replace(target)
+        return True
     except Exception:
-        pass
+        try:
+            (STORE / (name + ".tmp")).unlink(missing_ok=True)
+        except Exception:
+            pass
+        return False
 
 
 def load_data():
@@ -88,9 +98,25 @@ def groups_from(data, cats):
 
 
 def fetch(name):
-    req = urllib.request.Request(RAW + name + "?t=%d" % time.time(), headers={"User-Agent": "tv-hub"})
-    with urllib.request.urlopen(req, timeout=12) as r:
-        return json.loads(r.read().decode("utf-8"))
+    url = RAW + name + "?t=%d" % time.time()
+    last_error = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": "tv-hub/ota",
+                "Cache-Control": "no-cache",
+                "Pragma": "no-cache",
+            })
+            with urllib.request.urlopen(req, timeout=20) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            if not isinstance(data, dict):
+                raise ValueError("invalid JSON object")
+            return data
+        except Exception as ex:
+            last_error = ex
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+    raise last_error
 
 
 def fetch_url(url):
@@ -771,40 +797,52 @@ def app(page: ft.Page):
         page.update()
 
     # ---------- OTA + doctor ----------
+    ota_lock = threading.Lock()
+
     def ota():
-        msg = []
+        if not ota_lock.acquire(False):
+            status.value = "OTA अपडेट पहले से चल रहा है…"
+            page.update()
+            return
+        msg = ["OTA जाँच शुरू…"]
         try:
             d = fetch("catalog.json")
-            if d.get("categories"):
-                write_json("catalog.json", d)
-                cats[:] = d["categories"]
-                groups[:] = groups_from(d, cats)
-                keys = {tkey(t) for c in cats for t in c["tiles"]}
-                if not (STORE / "seen.json").exists():
-                    seen.update(keys)  # first run: nothing is "new"
-                else:
-                    for k in keys - seen:
-                        if k not in newk:
-                            newk.append(k)
-                    seen.update(keys)
-                del newk[:-40]
-                write_json("seen.json", sorted(seen))
-                write_json("new.json", newk)
-                msg.append("सूची अपडेट ✓ (%d टाइल)" % sum(len(c["tiles"]) for c in cats))
+            remote_count = sum(len(c.get("tiles", [])) for c in d.get("categories", []))
+            if not d.get("categories") or remote_count < 1:
+                raise ValueError("कैटलॉग खाली या अमान्य है")
+            cats[:] = d["categories"]
+            groups[:] = groups_from(d, cats)
+            saved = write_json("catalog.json", d)
+            cached = read_json(STORE / "catalog.json") if saved else None
+            if not saved or not cached or len(cached.get("categories", [])) != len(cats):
+                msg.append("कैटलॉग डाउनलोड हुआ (%d टाइल), पर फोन में सेव नहीं हुआ" % remote_count)
+            else:
+                msg.append("सूची अपडेट ✓ (%d टाइल, %d श्रेणियाँ)" % (remote_count, len(cats)))
+            keys = {tkey(t) for c in cats for t in c.get("tiles", [])}
+            if not (STORE / "seen.json").exists():
+                seen.update(keys)
+            else:
+                for k in keys - seen:
+                    if k not in newk:
+                        newk.append(k)
+                seen.update(keys)
+            del newk[:-40]
+            write_json("seen.json", sorted(seen))
+            write_json("new.json", newk)
         except Exception as ex:
-            msg.append("सूची अपडेट नहीं हुई (%s)" % type(ex).__name__)
+            msg.append("कैटलॉग OTA विफल: %s — इंटरनेट/नेटवर्क जाँचें" % (str(ex)[:140] or type(ex).__name__))
         try:
             h = fetch("health.json")
             for u, r in h.get("urls", {}).items():
                 hfails[u] = r.get("fails", 0)
                 health.setdefault(u, "down" if r.get("fails", 0) >= 3 else r.get("s"))
             msg.append("सर्वर जाँच: " + str(h.get("checked", "")))
-        except Exception:
-            pass
+        except Exception as ex:
+            msg.append("सर्वर जाँच उपलब्ध नहीं (%s)" % type(ex).__name__)
         try:
             r = fetch_url(REL_API)
             import re as _re
-            m = _re.search(r"build (\d+)", r.get("name", ""))
+            m = _re.search(r"build (\\d+)", r.get("name", ""))
             upd["build"] = int(m.group(1)) if m else 0
             if BUILD and upd["build"] > BUILD:
                 msg.append("🔔 नया ऐप-वर्ज़न %d तैयार (अभी %d) — नीचे 'ऐप अपडेट' दबाइए" % (upd["build"], BUILD))
@@ -812,7 +850,10 @@ def app(page: ft.Page):
         except Exception:
             pass
         status.value = " • ".join(msg)
-        rebuild(False)
+        try:
+            rebuild(False)
+        finally:
+            ota_lock.release()
 
     def doctor(e=None):
         if check_links is None:
