@@ -695,7 +695,6 @@ def app(page: ft.Page):
         st["kids"] = on
         if on:
             st["lang"] = "all"
-        else:
         filters.visible = not on
         tools.visible = not on
         prof_btn.visible = not on
