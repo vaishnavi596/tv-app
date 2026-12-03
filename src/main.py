@@ -4,6 +4,7 @@ kids mode, language/age filters, own links, OTA catalog, link doctor."""
 import json
 import os
 import pathlib
+import random
 import tempfile
 import threading
 import time
@@ -21,10 +22,21 @@ try:
 except Exception:
     smartlink = None
 
+try:
+    from _build_version import BUILD
+except Exception:
+    BUILD = 0
 HERE = pathlib.Path(__file__).parent
+APK_URL = "https://github.com/vaishnavi596/tv-app/releases/download/test-latest/tv-hub.apk"
+REL_API = "https://api.github.com/repos/vaishnavi596/tv-app/releases/tags/test-latest"
 RAW = "https://raw.githubusercontent.com/vaishnavi596/tv-app/main/src/"
 STORE = pathlib.Path(os.environ.get("FLET_APP_STORAGE_DATA") or tempfile.gettempdir())
-COLS = 3
+MODES = {  # name: (cols, tile height, name size, tag size)
+    "phone": ("फ़ोन", 3, 100, 13, 10),
+    "big": ("बड़े अक्षर", 2, 130, 17, 13),
+    "tv": ("TV", 4, 120, 16, 12),
+}
+PROFILES = ["मैं", "परिवार", "मेहमान"]
 BG, CARD, SEL, TXT, DIM = "#0d1117", "#1b2230", "#ffb300", "#ffffff", "#9aa4b2"
 GOOD, WARN, BAD = "#3fb950", "#d29922", "#f85149"
 MARK = {"ok": "✓ ", "warn": "? ", "down": "✗ "}
@@ -81,6 +93,12 @@ def fetch(name):
         return json.loads(r.read().decode("utf-8"))
 
 
+def fetch_url(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "tv-hub"})
+    with urllib.request.urlopen(req, timeout=12) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
 def icon_src(t):
     if t.get("icon"):
         return t["icon"]
@@ -126,10 +144,36 @@ def app(page: ft.Page):
     page.theme_mode = ft.ThemeMode.DARK
     st = {"g": 0, "c": 0, "t": 0, "zone": "grid", "age": 16, "lang": "all", "kids": False, "q": ""}
     health, hfails = {}, {}
-    favs = list(read_json(STORE / "favs.json") or [])
-    recent = list(read_json(STORE / "recent.json") or [])
-    mine = list(read_json(STORE / "mine.json") or [])
-    hidden = list(read_json(STORE / "hidden.json") or [])
+    def rd(n, d):
+        try:
+            return (STORE / n).read_text(encoding="utf-8").strip() or d
+        except Exception:
+            return d
+
+    prof = {"p": rd("profile.txt", PROFILES[0])}
+    if prof["p"] not in PROFILES:
+        prof["p"] = PROFILES[0]
+    mode = {"m": rd("mode.txt", "phone")}
+    if mode["m"] not in MODES:
+        mode["m"] = "phone"
+
+    def pf_(n):
+        return n if prof["p"] == PROFILES[0] else "%d_%s" % (PROFILES.index(prof["p"]), n)
+
+    def sv(n, obj):
+        write_json(pf_(n), obj)
+
+    def load_prof():
+        return (list(read_json(STORE / pf_("favs.json")) or []), list(read_json(STORE / pf_("recent.json")) or []),
+                list(read_json(STORE / pf_("mine.json")) or []), list(read_json(STORE / pf_("hidden.json")) or []),
+                dict(read_json(STORE / pf_("counts.json")) or {}))
+
+    favs, recent, mine, hidden, counts = [], [], [], [], {}
+    favs[:], recent[:], mine[:], hidden[:] = load_prof()[:4]
+    counts.update(load_prof()[4])
+    seen = set(read_json(STORE / "seen.json") or [])
+    newk = list(read_json(STORE / "new.json") or [])
+    upd = {"build": 0}
     last_report = {"text": ""}
 
     group_row = ft.Row(spacing=6, scroll=ft.ScrollMode.AUTO)
@@ -141,6 +185,10 @@ def app(page: ft.Page):
                                bgcolor=CARD, border_radius=10, padding=10, height=200)
     group_boxes, sub_boxes, tile_boxes, tag_texts = [], [], [], []
     age_boxes, lang_boxes = [], []
+
+    def ui():
+        m = MODES[mode["m"]]
+        return m[1], m[2], m[3], m[4]
 
     # ---------- data helpers ----------
     def all_tiles():
@@ -168,6 +216,15 @@ def app(page: ft.Page):
             return {"name": "🕘 हाल में", "tiles": [at[k] for k in reversed(recent) if k in at]}
         if cid == "mine":
             return {"name": "➕ मेरे लिंक", "tiles": list(mine)}
+        if cid == "today":
+            pool = sorted((t for t in at.values() if tile_ok(t)), key=tkey)
+            rg = random.Random(time.strftime("%Y-%m-%d") + prof["p"])
+            return {"name": "🔥 आज क्या देखें", "tiles": rg.sample(pool, min(12, len(pool)))}
+        if cid == "top":
+            ks = sorted((k for k in counts if k in at), key=lambda k: -counts[k])[:30]
+            return {"name": "📈 ज़्यादा खोले", "tiles": [at[k] for k in ks]}
+        if cid == "new":
+            return {"name": "🆕 नए", "tiles": [at[k] for k in newk if k in at]}
         if cid == "hidden":
             return {"name": "🙈 छिपे", "tiles": [at[k] for k in hidden if k in at], "show_hidden": True}
         q = st["q"].strip().lower()
@@ -187,7 +244,8 @@ def app(page: ft.Page):
         if st["q"].strip():
             return [virtual("search")]
         if st["g"] == 0:
-            return [virtual("fav"), virtual("recent"), virtual("mine"), virtual("hidden")]
+            return [virtual("today"), virtual("fav"), virtual("recent"), virtual("top"), virtual("new"),
+                    virtual("mine"), virtual("hidden")]
         vg = vgroups()
         if st["g"] - 1 >= len(vg):
             st["g"] = 1
@@ -263,22 +321,22 @@ def app(page: ft.Page):
         tiles = cur_tiles()
         for i, t in enumerate(tiles):
             txt, col = tag_for(t)
-            star = "⭐ " if tkey(t) in favs else ""
-            tg = ft.Text(txt, size=10, color=col, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
+            star = ("⭐ " if tkey(t) in favs else "") + ("🆕 " if tkey(t) in newk else "")
+            tg = ft.Text(txt, size=ui()[3], color=col, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
             tag_texts.append(tg)
             tile_boxes.append(ft.Container(
                 content=ft.Column([
                     logo(t),
-                    ft.Text(star + t["name"], size=13, weight=ft.FontWeight.BOLD, color=TXT,
+                    ft.Text(star + t["name"], size=ui()[2], weight=ft.FontWeight.BOLD, color=TXT,
                             max_lines=2, overflow=ft.TextOverflow.ELLIPSIS), tg,
                 ], alignment=ft.MainAxisAlignment.CENTER, spacing=4),
-                bgcolor=CARD, border_radius=12, padding=8, height=100,
+                bgcolor=CARD, border_radius=12, padding=8, height=ui()[1],
                 expand=True, animate_scale=120,
                 on_click=lambda e, i=i: open_tile(i),
                 on_long_press=lambda e, i=i: tile_menu(i)))
-        for r in range(0, len(tile_boxes), COLS):
-            row = tile_boxes[r:r + COLS]
-            while len(row) < COLS:
+        for r in range(0, len(tile_boxes), ui()[0]):
+            row = tile_boxes[r:r + ui()[0]]
+            while len(row) < ui()[0]:
                 row = row + [ft.Container(expand=True)]
             grid.controls.append(ft.Row(row, spacing=10))
         if not tiles:
@@ -358,7 +416,12 @@ def app(page: ft.Page):
             recent.remove(k)
         recent.append(k)
         del recent[:-30]
-        write_json("recent.json", recent)
+        sv("recent.json", recent)
+        counts[k] = counts.get(k, 0) + 1
+        sv("counts.json", counts)
+        if k in newk:
+            newk.remove(k)
+            write_json("new.json", newk)
         status.value = "खुल रहा है: " + t["name"]
         paint()
         try:
@@ -378,7 +441,7 @@ def app(page: ft.Page):
         else:
             favs.append(k)
             status.value = "⭐ पसंदीदा में जोड़ा: " + tiles[i]["name"]
-        write_json("favs.json", favs)
+        sv("favs.json", favs)
         build_grid()
         paint()
 
@@ -393,7 +456,7 @@ def app(page: ft.Page):
             elif dy > 0 and n:
                 st["zone"] = "grid"
         else:
-            t = st["t"] + dx + dy * COLS
+            t = st["t"] + dx + dy * ui()[0]
             if dy < 0 and t < 0:
                 st["zone"] = "cat"
             elif 0 <= t < n:
@@ -449,11 +512,11 @@ def app(page: ft.Page):
         def do_hide():
             if k in hidden:
                 hidden.remove(k)
-                write_json("hidden.json", hidden)
+                sv("hidden.json", hidden)
                 reload_view("फिर दिखाया: " + t["name"])
             else:
                 hidden.append(k)
-                write_json("hidden.json", hidden)
+                sv("hidden.json", hidden)
                 reload_view("छिपा दिया: %s (मेरे → 🙈 छिपे में मिलेगा)" % t["name"])
 
         def do_store():
@@ -471,10 +534,10 @@ def app(page: ft.Page):
 
         def do_delete():
             mine[:] = [m for m in mine if tkey(m) != k]
-            write_json("mine.json", mine)
+            sv("mine.json", mine)
             if k in favs:
                 favs.remove(k)
-                write_json("favs.json", favs)
+                sv("favs.json", favs)
             reload_view("हटा दिया: " + t["name"])
 
         def do_rename():
@@ -489,10 +552,10 @@ def app(page: ft.Page):
                 for m in mine:
                     if tkey(m) == k:
                         m["name"] = nn
-                write_json("mine.json", mine)
+                sv("mine.json", mine)
                 if k in favs:
                     favs[favs.index(k)] = tkey({"name": nn, "url": t["url"]})
-                    write_json("favs.json", favs)
+                    sv("favs.json", favs)
                 reload_view("नाम बदला: " + nn)
 
             d2 = ft.AlertDialog(title=ft.Text("नाम बदलें"), content=nf,
@@ -513,7 +576,7 @@ def app(page: ft.Page):
 
     # ---------- backup / restore ----------
     def do_backup(e=None):
-        page.set_clipboard(json.dumps({"favs": favs, "mine": mine, "hidden": hidden}, ensure_ascii=False))
+        page.set_clipboard(json.dumps({"favs": favs, "mine": mine, "hidden": hidden, "counts": counts}, ensure_ascii=False))
         status.value = "बैकअप कॉपी हो गया — कहीं (जैसे WhatsApp 'खुद को संदेश') चिपकाकर रख लीजिए"
         page.update()
 
@@ -535,9 +598,13 @@ def app(page: ft.Page):
                 for m in data.get("mine", []):
                     if m.get("url") not in have and m.get("name"):
                         mine.append(m)
-                write_json("favs.json", favs)
-                write_json("hidden.json", hidden)
-                write_json("mine.json", mine)
+                for k, v in (data.get("counts") or {}).items():
+                    if isinstance(v, int):
+                        counts[k] = max(counts.get(k, 0), v)
+                sv("counts.json", counts)
+                sv("favs.json", favs)
+                sv("hidden.json", hidden)
+                sv("mine.json", mine)
                 reload_view("बैकअप वापस आ गया ✓")
             except Exception:
                 status.value = "बैकअप पढ़ नहीं पाया — पूरा चिपकाइए"
@@ -576,7 +643,7 @@ def app(page: ft.Page):
                     if not any(m["url"] == r["url"] for m in mine):
                         mine.append({"name": r["name"], "url": r["url"], "tag": "मेरा लिंक", "age": 0,
                                      "lang": "any", "icon": r.get("icon", "")})
-                        write_json("mine.json", mine)
+                        sv("mine.json", mine)
                     msg.value = "✓ जुड़ गया: %s — %s  (मेरे → ➕ मेरे लिंक)" % (r["name"], r["note"])
                     rebuild(False)
                 else:
@@ -641,6 +708,7 @@ def app(page: ft.Page):
             st["age"] = 16
         filters.visible = not on
         tools.visible = not on
+        prof_btn.visible = not on
         kids_btn.content.value = "बच्चे: चालू" if on else "बच्चे मोड"
         kids_btn.bgcolor = GOOD if on else CARD
         names = group_names()
@@ -671,6 +739,37 @@ def app(page: ft.Page):
                     page.update()
             pin_dialog("बच्चे मोड बंद करने का PIN", chk)
 
+    # ---------- profiles / view mode / app update ----------
+    def switch_profile(e=None):
+        i = (PROFILES.index(prof["p"]) + 1) % len(PROFILES)
+        prof["p"] = PROFILES[i]
+        try:
+            (STORE / "profile.txt").write_text(prof["p"], encoding="utf-8")
+        except Exception:
+            pass
+        a = load_prof()
+        favs[:], recent[:], mine[:], hidden[:] = a[:4]
+        counts.clear()
+        counts.update(a[4])
+        prof_btn.content.value = "👤 " + prof["p"]
+        status.value = "प्रोफ़ाइल: %s (पसंदीदा/हाल/गिनती अलग)" % prof["p"]
+        rebuild()
+
+    def switch_mode(e=None):
+        ks = list(MODES)
+        mode["m"] = ks[(ks.index(mode["m"]) + 1) % len(ks)]
+        try:
+            (STORE / "mode.txt").write_text(mode["m"], encoding="utf-8")
+        except Exception:
+            pass
+        mode_btn.content.value = "🔍 " + MODES[mode["m"]][0]
+        rebuild(False)
+
+    def app_update(e=None):
+        page.launch_url(APK_URL)
+        status.value = "APK डाउनलोड खुल रहा है — खत्म होने पर खोलकर इंस्टॉल दबाइए (डेटा बना रहेगा)"
+        page.update()
+
     # ---------- OTA + doctor ----------
     def ota():
         msg = []
@@ -680,6 +779,17 @@ def app(page: ft.Page):
                 write_json("catalog.json", d)
                 cats[:] = d["categories"]
                 groups[:] = groups_from(d, cats)
+                keys = {tkey(t) for c in cats for t in c["tiles"]}
+                if not (STORE / "seen.json").exists():
+                    seen.update(keys)  # first run: nothing is "new"
+                else:
+                    for k in keys - seen:
+                        if k not in newk:
+                            newk.append(k)
+                    seen.update(keys)
+                del newk[:-40]
+                write_json("seen.json", sorted(seen))
+                write_json("new.json", newk)
                 msg.append("सूची अपडेट ✓ (%d टाइल)" % sum(len(c["tiles"]) for c in cats))
         except Exception as ex:
             msg.append("सूची अपडेट नहीं हुई (%s)" % type(ex).__name__)
@@ -689,6 +799,16 @@ def app(page: ft.Page):
                 hfails[u] = r.get("fails", 0)
                 health.setdefault(u, "down" if r.get("fails", 0) >= 3 else r.get("s"))
             msg.append("सर्वर जाँच: " + str(h.get("checked", "")))
+        except Exception:
+            pass
+        try:
+            r = fetch_url(REL_API)
+            import re as _re
+            m = _re.search(r"build (\d+)", r.get("name", ""))
+            upd["build"] = int(m.group(1)) if m else 0
+            if BUILD and upd["build"] > BUILD:
+                msg.append("🔔 नया ऐप-वर्ज़न %d तैयार (अभी %d) — नीचे 'ऐप अपडेट' दबाइए" % (upd["build"], BUILD))
+                upd_btn.visible = True
         except Exception:
             pass
         status.value = " • ".join(msg)
@@ -777,9 +897,20 @@ def app(page: ft.Page):
                             padding=ft.padding.symmetric(horizontal=10, vertical=8), border_radius=16,
                             bgcolor=CARD, on_click=kids_click)
 
+    prof_btn = ft.Container(ft.Text("👤 " + prof["p"], size=12, weight=ft.FontWeight.BOLD, color=TXT),
+                            padding=ft.padding.symmetric(horizontal=10, vertical=8), border_radius=16,
+                            bgcolor=CARD, on_click=switch_profile)
+    mode_btn = ft.Container(ft.Text("🔍 " + MODES[mode["m"]][0], size=12, weight=ft.FontWeight.BOLD, color=TXT),
+                            padding=ft.padding.symmetric(horizontal=10, vertical=8), border_radius=16,
+                            bgcolor=CARD, on_click=switch_mode)
+    upd_btn = ft.Container(ft.Text("⬇ ऐप अपडेट", size=13, weight=ft.FontWeight.BOLD, color="#000000"),
+                           padding=ft.padding.symmetric(horizontal=12, vertical=8), border_radius=16,
+                           bgcolor=SEL, on_click=app_update, visible=False)
+
     page.add(ft.SafeArea(ft.Column([
         ft.Row([ft.Text("TV Hub", size=18, weight=ft.FontWeight.BOLD, color=SEL), search, kids_btn],
                vertical_alignment=ft.CrossAxisAlignment.CENTER, spacing=8),
+        ft.Row([prof_btn, mode_btn, upd_btn], spacing=8, wrap=True),
         group_row, sub_row, filters, grid, status, report_wrap,
         ft.Text("सिर्फ़ आधिकारिक फ्री ऐप/साइट खुलती हैं। हब में कुछ डाउनलोड या स्ट्रीम नहीं होता। टाइल देर तक दबाएँ = मेन्यू (⭐ छिपाओ इंस्टॉल कॉपी)।",
                 size=10, color=DIM),

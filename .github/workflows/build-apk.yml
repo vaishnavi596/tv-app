@@ -25,6 +25,8 @@ jobs:
       - name: Check sources
         run: |
           python3 -c "import ast,json;ast.parse(open('src/main.py').read());d=json.load(open('src/catalog.json'));print(sum(len(c['tiles']) for c in d['categories']),'tiles')"
+      - name: Stamp build number
+        run: echo 'BUILD = ${{ github.run_number }}' > src/_build_version.py
       - name: Build APK
         run: |
           python3 -m pip install -q 'flet==0.25.2'
