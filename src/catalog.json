@@ -44,8 +44,8 @@
     },
     {
      "name": "DD News",
-     "url": "https://ddnews.gov.in/",
-     "tag": "सरकारी • फ्री",
+     "url": "https://www.youtube.com/results?search_query=DD%20News%20live",
+     "tag": "YouTube खोज • फ्री",
      "age": 13
     },
     {
@@ -233,8 +233,8 @@
     },
     {
      "name": "Sony LIV",
-     "url": "https://www.sonyliv.com/",
-     "tag": "कुछ फ्री",
+     "url": "https://www.youtube.com/results?search_query=Sony%20LIV%20sports%20official",
+     "tag": "YouTube खोज • फ्री",
      "age": 0
     },
     {
@@ -962,18 +962,6 @@
      "age": 16
     },
     {
-     "name": "Stirr",
-     "url": "https://www.stirr.com/",
-     "tag": "फ्री लाइव TV",
-     "age": 16
-    },
-    {
-     "name": "Distro TV",
-     "url": "https://watch.distro.tv/",
-     "tag": "फ्री लाइव TV",
-     "age": 16
-    },
-    {
      "name": "Vizio WatchFree",
      "url": "https://www.vizio.com/en/watchfreeplus",
      "tag": "फ्री लाइव TV",
@@ -1335,12 +1323,6 @@
      "url": "https://www.dstv.com/",
      "tag": "कुछ फ्री",
      "age": 16
-    },
-    {
-     "name": "Showmax",
-     "url": "https://www.showmax.com/",
-     "tag": "कुछ फ्री",
-     "age": 16
     }
    ]
   },
@@ -1407,12 +1389,6 @@
      "name": "Pluto TV Latino",
      "url": "https://pluto.tv/latam",
      "tag": "फ्री",
-     "age": 16
-    },
-    {
-     "name": "Globoplay",
-     "url": "https://globoplay.globo.com/",
-     "tag": "कुछ फ्री",
      "age": 16
     },
     {
