@@ -99,13 +99,13 @@ def main(page: ft.Page):
         tiles = cur_tiles()
         for i, t in enumerate(tiles):
             txt, col = tag_for(t)
-            tg = ft.Text(txt, size=11, color=col, max_lines=2)
+            tg = ft.Text(txt, size=10, color=col, max_lines=2)
             tag_texts.append(tg)
             tile_boxes.append(ft.Container(
                 content=ft.Column([
-                    ft.Text(t["name"], size=16, weight=ft.FontWeight.BOLD, color=TXT, max_lines=2), tg,
+                    ft.Text(t["name"], size=14, weight=ft.FontWeight.BOLD, color=TXT, max_lines=2), tg,
                 ], alignment=ft.MainAxisAlignment.CENTER, spacing=4),
-                bgcolor=CARD, border_radius=12, padding=12, height=96,
+                bgcolor=CARD, border_radius=12, padding=10, height=108,
                 expand=True, animate_scale=120,
                 on_click=lambda e, i=i: open_tile(i)))
         for r in range(0, len(tile_boxes), COLS):
@@ -245,26 +245,26 @@ def main(page: ft.Page):
         report_wrap.visible = not report_wrap.visible
         page.update()
 
-    def btn(label, fn, w=64):
-        return ft.Container(ft.Text(label, size=18 if len(label) < 4 else 13, color=TXT, weight=ft.FontWeight.BOLD),
-                            width=w, height=48, alignment=ft.alignment.center,
+    def btn(label, fn, w=56):
+        return ft.Container(ft.Text(label, size=18 if len(label) < 3 else 13, color=TXT, weight=ft.FontWeight.BOLD),
+                            width=w, height=44, alignment=ft.alignment.center,
                             bgcolor=CARD, border_radius=24, on_click=lambda e: fn())
 
     remote = ft.Row([
-        btn("◀", lambda: move(-1, 0)), btn("▲", lambda: move(0, -1)),
-        btn("OK", ok), btn("▼", lambda: move(0, 1)), btn("▶", lambda: move(1, 0)),
-    ], alignment=ft.MainAxisAlignment.CENTER, spacing=8)
-    tools = ft.Row([btn("🩺 जाँच", doctor, 100), btn("रिपोर्ट", toggle_report, 90),
-                    btn("कॉपी", copy_report, 80), btn("↻ अपडेट", lambda: threading.Thread(target=ota, daemon=True).start(), 100)],
-                   alignment=ft.MainAxisAlignment.CENTER, spacing=8)
+        btn("‹", lambda: move(-1, 0)), btn("˄", lambda: move(0, -1)),
+        btn("OK", ok), btn("˅", lambda: move(0, 1)), btn("›", lambda: move(1, 0)),
+    ], alignment=ft.MainAxisAlignment.CENTER, spacing=6, wrap=True)
+    tools = ft.Row([btn("जाँच", doctor, 70), btn("रिपोर्ट", toggle_report, 76),
+                    btn("कॉपी", copy_report, 66), btn("अपडेट", lambda: threading.Thread(target=ota, daemon=True).start(), 76)],
+                   alignment=ft.MainAxisAlignment.CENTER, spacing=6, wrap=True)
 
-    page.add(
-        ft.Text("TV Hub", size=22, weight=ft.FontWeight.BOLD, color=SEL),
+    page.add(ft.SafeArea(ft.Column([
+        ft.Text("TV Hub", size=20, weight=ft.FontWeight.BOLD, color=SEL),
         cat_row, grid, status, report_wrap,
         ft.Text("सिर्फ़ आधिकारिक फ्री ऐप/साइट खुलती हैं। हब में कुछ डाउनलोड या स्ट्रीम नहीं होता।",
-                size=11, color=DIM),
+                size=10, color=DIM),
         tools, remote,
-    )
+    ], expand=True, spacing=8), expand=True))
     build_cats()
     if cats:
         build_grid()
