@@ -3332,6 +3332,331 @@
      "lang": "hi"
     }
    ]
+  },
+  {
+   "id": "a_ott",
+   "name": "18+ OTT (A/R रेटिंग)",
+   "icon": "MOVIE",
+   "tiles": [
+    {
+     "name": "Netflix",
+     "url": "https://www.netflix.com/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "any",
+     "pkg": "com.netflix.mediaclient"
+    },
+    {
+     "name": "Prime Video",
+     "url": "https://www.primevideo.com/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "any",
+     "pkg": "com.amazon.avod.thirdpartyclient"
+    },
+    {
+     "name": "JioHotstar (A शो)",
+     "url": "https://www.hotstar.com/in",
+     "tag": "18+ • कुछ फ्री",
+     "age": 18,
+     "lang": "any",
+     "pkg": "in.startv.hotstar"
+    },
+    {
+     "name": "SonyLIV",
+     "url": "https://www.sonyliv.com/",
+     "tag": "18+ • कुछ फ्री",
+     "age": 18,
+     "lang": "any",
+     "pkg": "com.sonyliv"
+    },
+    {
+     "name": "ZEE5",
+     "url": "https://www.zee5.com/",
+     "tag": "18+ • कुछ फ्री",
+     "age": 18,
+     "lang": "any",
+     "pkg": "com.graymatrix.did"
+    },
+    {
+     "name": "MX Player (मैच्योर सीरीज़)",
+     "url": "https://www.mxplayer.in/",
+     "tag": "18+ • फ्री • विज्ञापन",
+     "age": 18,
+     "lang": "any",
+     "pkg": "com.mxtech.videoplayer.ad"
+    },
+    {
+     "name": "ALTT",
+     "url": "https://www.altt.com/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "any"
+    },
+    {
+     "name": "Lionsgate Play",
+     "url": "https://www.lionsgateplay.com/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "any"
+    },
+    {
+     "name": "Hoichoi (बांग्ला)",
+     "url": "https://www.hoichoi.tv/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "reg"
+    },
+    {
+     "name": "Aha (तेलुगु)",
+     "url": "https://www.aha.video/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "reg",
+     "pkg": "ahaflix.tv"
+    },
+    {
+     "name": "Tubi (R-रेटेड)",
+     "url": "https://tubitv.com/",
+     "tag": "18+ • फ्री • विज्ञापन",
+     "age": 18,
+     "lang": "en",
+     "pkg": "com.tubitv"
+    },
+    {
+     "name": "Pluto TV (मैच्योर चैनल)",
+     "url": "https://pluto.tv/",
+     "tag": "18+ • फ्री",
+     "age": 18,
+     "lang": "en",
+     "pkg": "tv.pluto.android"
+    },
+    {
+     "name": "Plex (R-रेटेड)",
+     "url": "https://watch.plex.tv/",
+     "tag": "18+ • फ्री",
+     "age": 18,
+     "lang": "en",
+     "pkg": "com.plexapp.android"
+    },
+    {
+     "name": "Max (HBO)",
+     "url": "https://www.max.com/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Apple TV+",
+     "url": "https://tv.apple.com/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "MUBI",
+     "url": "https://mubi.com/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Shudder (हॉरर)",
+     "url": "https://www.shudder.com/",
+     "tag": "18+ • सब्सक्रिप्शन",
+     "age": 18,
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "id": "a_movies",
+   "name": "18+ फिल्म (आधिकारिक)",
+   "icon": "MOVIE",
+   "tiles": [
+    {
+     "name": "R-रेटेड फिल्म (फ्री)",
+     "url": "https://www.youtube.com/results?search_query=R%20rated%20full%20movie%20free%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "हॉरर फिल्म",
+     "url": "https://www.youtube.com/results?search_query=horror%20full%20movie%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "थ्रिलर/क्राइम फिल्म",
+     "url": "https://www.youtube.com/results?search_query=crime%20thriller%20full%20movie%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "वॉर फिल्म",
+     "url": "https://www.youtube.com/results?search_query=war%20full%20movie%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "हिंदी थ्रिलर",
+     "url": "https://www.youtube.com/results?search_query=hindi%20thriller%20full%20movie%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "हिंदी हॉरर",
+     "url": "https://www.youtube.com/results?search_query=hindi%20horror%20full%20movie%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "साउथ एक्शन (हिंदी डब)",
+     "url": "https://www.youtube.com/results?search_query=south%20action%20hindi%20dubbed%20full%20movie%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "मैच्योर ड्रामा वेब सीरीज़",
+     "url": "https://www.youtube.com/results?search_query=mature%20drama%20web%20series%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "any"
+    }
+   ]
+  },
+  {
+   "id": "a_comedy",
+   "name": "18+ कॉमेडी",
+   "icon": "EMOJI_EMOTIONS",
+   "tiles": [
+    {
+     "name": "स्टैंड-अप कॉमेडी (हिंदी)",
+     "url": "https://www.youtube.com/results?search_query=stand%20up%20comedy%20hindi%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "Zakir Khan",
+     "url": "https://www.youtube.com/results?search_query=Zakir%20Khan%20stand%20up%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "Vir Das",
+     "url": "https://www.youtube.com/results?search_query=Vir%20Das%20stand%20up%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Anubhav Singh Bassi",
+     "url": "https://www.youtube.com/results?search_query=Anubhav%20Singh%20Bassi%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "Netflix Is A Joke",
+     "url": "https://www.youtube.com/results?search_query=Netflix%20Is%20A%20Joke%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Comedy Central",
+     "url": "https://www.youtube.com/results?search_query=Comedy%20Central%20stand%20up%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "AIB/Roast (ऑफिशियल)",
+     "url": "https://www.youtube.com/results?search_query=comedy%20roast%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "any"
+    },
+    {
+     "name": "Abhishek Upmanyu",
+     "url": "https://www.youtube.com/results?search_query=Abhishek%20Upmanyu%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    }
+   ]
+  },
+  {
+   "id": "a_crime",
+   "name": "18+ क्राइम/डॉक्यू",
+   "icon": "GAVEL",
+   "tiles": [
+    {
+     "name": "Crime Patrol",
+     "url": "https://www.youtube.com/results?search_query=Crime%20Patrol%20full%20episodes%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "Savdhaan India",
+     "url": "https://www.youtube.com/results?search_query=Savdhaan%20India%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "True Crime डॉक्यूमेंट्री",
+     "url": "https://www.youtube.com/results?search_query=true%20crime%20documentary%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "CID",
+     "url": "https://www.youtube.com/results?search_query=CID%20full%20episodes%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "Investigation Discovery",
+     "url": "https://www.youtube.com/results?search_query=Investigation%20Discovery%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Mystery/Unsolved",
+     "url": "https://www.youtube.com/results?search_query=unsolved%20mysteries%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "हॉरर कहानियाँ (हिंदी)",
+     "url": "https://www.youtube.com/results?search_query=horror%20stories%20hindi%20official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "hi"
+    },
+    {
+     "name": "War डॉक्यूमेंट्री",
+     "url": "https://www.youtube.com/results?search_query=war%20documentary%20official%20history",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    }
+   ]
   }
  ],
  "groups": [
@@ -3395,6 +3720,15 @@
     "w_latam",
     "w_neigh",
     "country_free"
+   ]
+  },
+  {
+   "name": "18+",
+   "ids": [
+    "a_ott",
+    "a_movies",
+    "a_comedy",
+    "a_crime"
    ]
   }
  ]

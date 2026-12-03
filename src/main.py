@@ -41,7 +41,7 @@ GROUPS = [
     ("दुनिया", ["world_news", "w_us", "w_eu", "w_asia", "w_me", "w_latam", "w_neigh", "country_free"]),
 ]
 LANGS = [("सभी भाषा", "all"), ("हिंदी", "hi"), ("अंग्रेज़ी", "en"), ("क्षेत्रीय/अन्य", "reg")]
-AGES = [("16 तक", 16), ("13 तक", 13), ("7 तक", 7), ("सभी उम्र", 0)]
+AGES = [("18 तक 🔒", 18), ("16 तक", 16), ("13 तक", 13), ("7 तक", 7), ("सभी उम्र", 0)]
 
 
 def read_json(path):
@@ -174,15 +174,27 @@ def app(page: ft.Page):
         return {"name": "🔍 खोज", "tiles": [t for t in at.values()
                                            if q in t["name"].lower() or q in t.get("tag", "").lower()]}
 
+    def has_visible(ids):
+        return any(c["id"] in ids and any(tile_ok(t) for t in c["tiles"]) for c in cats)
+
+    def vgroups():
+        return [g for g in groups if has_visible(g[1])]
+
     def group_names():
-        return ["मेरे"] + [g[0] for g in groups]
+        return ["मेरे"] + [g[0] for g in vgroups()]
 
     def subcats():
         if st["q"].strip():
             return [virtual("search")]
         if st["g"] == 0:
             return [virtual("fav"), virtual("recent"), virtual("mine"), virtual("hidden")]
-        ids = groups[st["g"] - 1][1]
+        vg = vgroups()
+        if st["g"] - 1 >= len(vg):
+            st["g"] = 1
+            vg = vgroups()
+            if not vg:
+                return []
+        ids = vg[st["g"] - 1][1]
         out = []
         for cid in ids:
             for c in cats:
@@ -298,6 +310,32 @@ def app(page: ft.Page):
         paint()
 
     def set_age(a):
+        if a == 18 and st["age"] != 18:
+            pin = STORE / "pin.txt"
+
+            def opened():
+                st["age"] = 18
+                status.value = "18+ खुल गया (ऐप बंद होने पर अपने-आप फिर बंद)"
+                rebuild()
+
+            if pin.exists():
+                def chk(v):
+                    try:
+                        good = pin.read_text(encoding="utf-8").strip()
+                    except Exception:
+                        good = ""
+                    if v == good:
+                        opened()
+                    else:
+                        status.value = "गलत PIN"
+                        page.update()
+                pin_dialog("18+ खोलने का PIN", chk)
+            else:
+                def setp(v):
+                    pin.write_text(v, encoding="utf-8")
+                    opened()
+                pin_dialog("18+ के लिए नया PIN बनाइए (बच्चे मोड का भी यही PIN)", setp)
+            return
         st["age"] = a
         rebuild()
 
@@ -605,7 +643,8 @@ def app(page: ft.Page):
         tools.visible = not on
         kids_btn.content.value = "बच्चे: चालू" if on else "बच्चे मोड"
         kids_btn.bgcolor = GOOD if on else CARD
-        st["g"] = 3 if on else 0
+        names = group_names()
+        st["g"] = (names.index("बच्चे") if "बच्चे" in names else 1) if on else 1
         rebuild()
 
     def kids_click(e=None):
