@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'src/main.py'
+      - 'src/check_links.py'
+      - 'pyproject.toml'
+      - '.github/workflows/build-apk.yml'
 permissions:
   contents: write
 jobs:

@@ -1,0 +1,21 @@
+name: Link Doctor
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  doctor:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 tools/check_links.py
+      - name: Save report
+        run: |
+          git config user.name "link-doctor"
+          git config user.email "link-doctor@users.noreply.github.com"
+          git add src/health.json
+          git diff --cached --quiet || (git commit -m "link doctor report [skip build]" && git push)
