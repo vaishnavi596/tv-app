@@ -1,6 +1,6 @@
 """TV Hub: category-wise tiles that open official free apps/sites.
 Nothing is downloaded or re-streamed here. Groups, search, favourites, recent,
-kids mode, language/age filters, own links, OTA catalog, link doctor."""
+kids mode, language filters, own links, OTA catalog, link doctor."""
 import json
 import os
 import pathlib
@@ -53,7 +53,6 @@ GROUPS = [
     ("दुनिया", ["world_news", "w_us", "w_eu", "w_asia", "w_me", "w_latam", "w_neigh", "country_free"]),
 ]
 LANGS = [("सभी भाषा", "all"), ("हिंदी", "hi"), ("अंग्रेज़ी", "en"), ("क्षेत्रीय/अन्य", "reg")]
-AGES = [("18 तक 🔒", 18), ("16 तक", 16), ("13 तक", 13), ("7 तक", 7), ("सभी उम्र", 0)]
 
 
 def read_json(path):
@@ -168,7 +167,7 @@ def app(page: ft.Page):
     page.bgcolor = BG
     page.padding = 10
     page.theme_mode = ft.ThemeMode.DARK
-    st = {"g": 0, "c": 0, "t": 0, "zone": "grid", "age": 16, "lang": "all", "kids": False, "q": ""}
+    st = {"g": 0, "c": 0, "t": 0, "zone": "grid", "age": 18, "lang": "all", "kids": False, "q": ""}
     health, hfails = {}, {}
     def rd(n, d):
         try:
@@ -210,7 +209,7 @@ def app(page: ft.Page):
     report_wrap = ft.Container(ft.Column([report_box], scroll=ft.ScrollMode.AUTO), visible=False,
                                bgcolor=CARD, border_radius=10, padding=10, height=200)
     group_boxes, sub_boxes, tile_boxes, tag_texts = [], [], [], []
-    age_boxes, lang_boxes = [], []
+    lang_boxes = []
 
     def ui():
         m = MODES[mode["m"]]
@@ -229,7 +228,7 @@ def app(page: ft.Page):
     def tile_ok(t, show_hidden=False):
         if not show_hidden and (tkey(t) in hidden or hfails.get(t["url"], 0) >= HIDE_AFTER_FAILS):
             return False
-        if t.get("age", 16) > st["age"]:
+        if st["kids"] and t.get("age", 0) > 7:
             return False
         lg = t.get("lang", "any")
         return st["lang"] == "all" or lg in ("any", st["lang"])
@@ -296,8 +295,7 @@ def app(page: ft.Page):
 
     def tag_for(t):
         s = health.get(t["url"])
-        a = t.get("age", 16)
-        return (MARK.get(s, "") + ("%d+ " % a if a else "") + t.get("tag", "")), MCOL.get(s, DIM)
+        return (MARK.get(s, "") + t.get("tag", "")), MCOL.get(s, DIM)
 
     # ---------- painting ----------
     def paint():
@@ -314,9 +312,6 @@ def app(page: ft.Page):
             on = st["zone"] == "grid" and i == st["t"]
             b.border = ft.border.all(4, SEL if on else "transparent")
             b.scale = 1.04 if on else 1.0
-        for v, b in age_boxes:
-            b.bgcolor = SEL if v == st["age"] else CARD
-            b.content.color = "#000000" if v == st["age"] else TXT
         for v, b in lang_boxes:
             b.bgcolor = SEL if v == st["lang"] else CARD
             b.content.color = "#000000" if v == st["lang"] else TXT
@@ -392,36 +387,6 @@ def app(page: ft.Page):
         st["c"], st["t"] = i, 0
         build_grid()
         paint()
-
-    def set_age(a):
-        if a == 18 and st["age"] != 18:
-            pin = STORE / "pin.txt"
-
-            def opened():
-                st["age"] = 18
-                status.value = "18+ खुल गया (ऐप बंद होने पर अपने-आप फिर बंद)"
-                rebuild()
-
-            if pin.exists():
-                def chk(v):
-                    try:
-                        good = pin.read_text(encoding="utf-8").strip()
-                    except Exception:
-                        good = ""
-                    if v == good:
-                        opened()
-                    else:
-                        status.value = "गलत PIN"
-                        page.update()
-                pin_dialog("18+ खोलने का PIN", chk)
-            else:
-                def setp(v):
-                    pin.write_text(v, encoding="utf-8")
-                    opened()
-                pin_dialog("18+ के लिए नया PIN बनाइए (बच्चे मोड का भी यही PIN)", setp)
-            return
-        st["age"] = a
-        rebuild()
 
     def set_lang(v):
         st["lang"] = v
@@ -729,9 +694,8 @@ def app(page: ft.Page):
     def apply_kids(on):
         st["kids"] = on
         if on:
-            st["age"], st["lang"] = 7, "all"
+            st["lang"] = "all"
         else:
-            st["age"] = 16
         filters.visible = not on
         tools.visible = not on
         prof_btn.visible = not on
@@ -908,14 +872,9 @@ def app(page: ft.Page):
                             padding=ft.padding.symmetric(horizontal=10, vertical=6), border_radius=14,
                             bgcolor=CARD, on_click=lambda e: fn())
 
-    for lab, v in AGES:
-        age_boxes.append((v, chip(lab, lambda v=v: set_age(v))))
     for lab, v in (load_data().get("langs") or LANGS):
         lang_boxes.append((v, chip(lab, lambda v=v: set_lang(v))))
-    filters = ft.Column([
-        ft.Row([ft.Text("उम्र:", size=12, color=DIM)] + [b for _, b in age_boxes], spacing=6, wrap=True),
-        ft.Row([ft.Text("भाषा:", size=12, color=DIM)] + [b for _, b in lang_boxes], spacing=6, wrap=True),
-    ], spacing=4)
+    filters = ft.Row([ft.Text("भाषा:", size=12, color=DIM)] + [b for _, b in lang_boxes], spacing=6, wrap=True)
 
     def btn(label, fn, w=56):
         return ft.Container(ft.Text(label, size=18 if len(label) < 3 else 13, color=TXT, weight=ft.FontWeight.BOLD),
