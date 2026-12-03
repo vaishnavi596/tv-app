@@ -2405,8 +2405,8 @@
       "tiles": [
         {
           "name": "WAVES (Prasar Bharati)",
-          "url": "https://www.bing.com/search?q=WAVES%20OTT%20Prasar%20Bharati%20official",
-          "tag": "सरकारी OTT • वेब खोज",
+          "url": "https://wavespb.com/",
+          "tag": "सरकारी OTT • फ्री/कुछ प्रीमियम",
           "lang": "hi"
         },
         {
@@ -2862,6 +2862,38 @@
           "lang": "hi"
         }
       ]
+    },
+    {
+      "id": "free_ott_india",
+      "name": "भारत में मुफ्त OTT",
+      "icon": "MOVIE",
+      "tiles": [
+        {
+          "name": "ZEE5 FREE5",
+          "url": "https://www.zee5.com/free5",
+          "tag": "फ्री सेक्शन • विज्ञापन/लॉगिन संभव",
+          "lang": "hi"
+        },
+        {
+          "name": "Airtel Xstream – Free",
+          "url": "https://www.airtelxstream.in/free",
+          "tag": "चुना हुआ कंटेंट फ्री • उपलब्धता/लॉगिन लागू",
+          "lang": "hi"
+        },
+        {
+          "name": "aha – Free Content",
+          "url": "https://www.aha.video/",
+          "tag": "कुछ फिल्में/शो फ्री • विज्ञापन",
+          "lang": "te"
+        },
+        {
+          "name": "SonyLIV – Free Episodes",
+          "url": "https://www.sonyliv.com/",
+          "tag": "चुनिंदा TV एपिसोड फ्री • 24 घंटे बाद",
+          "lang": "hi",
+          "pkg": "com.sonyliv"
+        }
+      ]
     }
   ],
   "groups": [
@@ -2886,7 +2918,8 @@
         "a_comedy",
         "a_crime",
         "a_anim",
-        "a_health"
+        "a_health",
+        "free_ott_india"
       ]
     },
     {
