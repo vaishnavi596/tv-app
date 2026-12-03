@@ -211,14 +211,6 @@
           "pkg": "com.mxtech.videoplayer.ad"
         },
         {
-          "name": "JioHotstar",
-          "url": "https://www.hotstar.com/in",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "en",
-          "pkg": "in.startv.hotstar"
-        },
-        {
           "name": "Pluto TV",
           "url": "https://pluto.tv/",
           "tag": "फ्री (देश अनुसार)",
@@ -248,29 +240,6 @@
           "age": 16,
           "lang": "en",
           "pkg": "com.tubitv"
-        },
-        {
-          "name": "Hungama",
-          "url": "https://www.hungama.com/",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "en",
-          "pkg": "com.hungama.movies"
-        },
-        {
-          "name": "ShemarooMe",
-          "url": "https://www.shemaroome.com/",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "en"
-        },
-        {
-          "name": "Airtel Xstream",
-          "url": "https://www.airtelxstream.in/",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "en",
-          "pkg": "tv.accedo.airtel.wynk"
         },
         {
           "name": "Hollywood Movies (YouTube)",
@@ -391,14 +360,6 @@
           "tag": "आधिकारिक चैनल",
           "age": 0,
           "lang": "any"
-        },
-        {
-          "name": "Disney Hotstar Kids",
-          "url": "https://www.hotstar.com/in/kids",
-          "tag": "कुछ फ्री",
-          "age": 0,
-          "lang": "any",
-          "pkg": "in.startv.hotstar"
         },
         {
           "name": "Motu Patlu",
@@ -575,14 +536,6 @@
       "name": "स्पोर्ट्स",
       "icon": "SPORTS_CRICKET",
       "tiles": [
-        {
-          "name": "JioHotstar Sports",
-          "url": "https://www.hotstar.com/in/sports",
-          "tag": "कुछ फ्री",
-          "age": 0,
-          "lang": "any",
-          "pkg": "in.startv.hotstar"
-        },
         {
           "name": "Sony LIV",
           "url": "https://www.youtube.com/results?search_query=Sony%20LIV%20sports%20official",
@@ -789,27 +742,12 @@
           "lang": "hi"
         },
         {
-          "name": "Zee5",
-          "url": "https://www.zee5.com/",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "hi",
-          "pkg": "com.graymatrix.did"
-        },
-        {
           "name": "MX Player रोमांस",
           "url": "https://www.mxplayer.in/",
           "tag": "फ्री • विज्ञापन",
           "age": 16,
           "lang": "hi",
           "pkg": "com.mxtech.videoplayer.ad"
-        },
-        {
-          "name": "YouTube Movies",
-          "url": "https://www.youtube.com/feed/storefront?bp=ugUGCgRuAAAA",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "hi"
         },
         {
           "name": "Saregama",
@@ -1033,14 +971,6 @@
           "pkg": "com.plexapp.android"
         },
         {
-          "name": "BBC iPlayer",
-          "url": "https://www.bbc.co.uk/iplayer",
-          "tag": "सिर्फ़ UK",
-          "age": 16,
-          "lang": "en",
-          "pkg": "bbc.iplayer.android"
-        },
-        {
           "name": "Channel 4",
           "url": "https://www.channel4.com/",
           "tag": "सिर्फ़ UK • फ्री",
@@ -1190,30 +1120,6 @@
       "name": "म्यूज़िक",
       "icon": "MUSIC_NOTE",
       "tiles": [
-        {
-          "name": "YouTube Music",
-          "url": "https://music.youtube.com/",
-          "tag": "कुछ फ्री",
-          "age": 13,
-          "lang": "any",
-          "pkg": "com.google.android.apps.youtube.music"
-        },
-        {
-          "name": "JioSaavn",
-          "url": "https://www.jiosaavn.com/",
-          "tag": "कुछ फ्री",
-          "age": 13,
-          "lang": "any",
-          "pkg": "com.jio.media.jiobeats"
-        },
-        {
-          "name": "Gaana",
-          "url": "https://gaana.com/",
-          "tag": "कुछ फ्री",
-          "age": 13,
-          "lang": "any",
-          "pkg": "com.gaana"
-        },
         {
           "name": "Spotify",
           "url": "https://open.spotify.com/",
@@ -1751,46 +1657,10 @@
           "pkg": "com.crunchyroll.crunchyroid"
         },
         {
-          "name": "Viki (K-drama)",
-          "url": "https://www.viki.com/",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "en",
-          "pkg": "com.viki.android"
-        },
-        {
           "name": "NHK World",
           "url": "https://www3.nhk.or.jp/nhkworld/",
           "tag": "जापान • फ्री",
           "age": 0,
-          "lang": "en"
-        },
-        {
-          "name": "WeTV",
-          "url": "https://wetv.vip/",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "en"
-        },
-        {
-          "name": "iQIYI",
-          "url": "https://www.iq.com/",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "en"
-        },
-        {
-          "name": "Bilibili",
-          "url": "https://www.bilibili.tv/",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "en"
-        },
-        {
-          "name": "Viu",
-          "url": "https://www.viu.com/",
-          "tag": "कुछ फ्री",
-          "age": 16,
           "lang": "en"
         }
       ]
@@ -2115,14 +1985,6 @@
       "name": "देश-सीमित फ्री सेवाएँ",
       "icon": "PUBLIC",
       "tiles": [
-        {
-          "name": "BBC iPlayer",
-          "url": "https://www.bbc.co.uk/iplayer",
-          "tag": "UK • फ्री (देश-सीमित) • क्षेत्रीय नियम लागू",
-          "age": 16,
-          "lang": "en",
-          "pkg": "bbc.iplayer.android"
-        },
         {
           "name": "Channel 4",
           "url": "https://www.channel4.com/",
@@ -2608,20 +2470,6 @@
           "pkg": "tunein.player"
         },
         {
-          "name": "JioSaavn Radio",
-          "url": "https://www.jiosaavn.com/radio",
-          "tag": "कुछ फ्री",
-          "age": 0,
-          "lang": "any"
-        },
-        {
-          "name": "Gaana Radio",
-          "url": "https://gaana.com/radio",
-          "tag": "कुछ फ्री",
-          "age": 0,
-          "lang": "any"
-        },
-        {
           "name": "Radio City",
           "url": "https://www.radiocity.in/",
           "tag": "फ्री",
@@ -2666,13 +2514,6 @@
           "lang": "any"
         },
         {
-          "name": "iHeartRadio",
-          "url": "https://www.iheart.com/",
-          "tag": "देश-सीमित",
-          "age": 0,
-          "lang": "any"
-        },
-        {
           "name": "Vividh Bharati",
           "url": "https://akashvani.gov.in/",
           "tag": "सरकारी • फ्री",
@@ -2699,22 +2540,6 @@
           "tag": "फ्री",
           "age": 13,
           "lang": "any"
-        },
-        {
-          "name": "Pocket FM",
-          "url": "https://www.pocketfm.com/",
-          "tag": "कुछ फ्री",
-          "age": 13,
-          "lang": "any",
-          "pkg": "com.radio.pocketfm"
-        },
-        {
-          "name": "Kuku FM",
-          "url": "https://kukufm.com/",
-          "tag": "कुछ फ्री",
-          "age": 13,
-          "lang": "any",
-          "pkg": "com.vlv.aravali"
         },
         {
           "name": "Apple Podcasts",
@@ -2924,51 +2749,12 @@
           "pkg": "com.eterno"
         },
         {
-          "name": "JioTV",
-          "url": "https://www.jio.com/jiotv",
-          "tag": "कुछ फ्री",
-          "age": 13,
-          "lang": "hi",
-          "pkg": "com.jio.jioplay.tv"
-        },
-        {
-          "name": "Airtel Xstream",
-          "url": "https://www.airtelxstream.in/",
-          "tag": "कुछ फ्री",
-          "age": 13,
-          "lang": "hi",
-          "pkg": "tv.accedo.airtel.wynk"
-        },
-        {
           "name": "TVF Play",
           "url": "https://tvfplay.com/",
           "tag": "फ्री शो",
           "age": 16,
           "lang": "hi",
           "pkg": "com.tvf.tvfplay"
-        },
-        {
-          "name": "Lionsgate Play",
-          "url": "https://www.lionsgateplay.com/",
-          "tag": "कुछ फ्री",
-          "age": 16,
-          "lang": "en"
-        },
-        {
-          "name": "Eros Now",
-          "url": "https://erosnow.com/",
-          "tag": "कुछ फ्री",
-          "age": 13,
-          "lang": "hi",
-          "pkg": "com.erosnow"
-        },
-        {
-          "name": "Hungama",
-          "url": "https://www.hungama.com/",
-          "tag": "कुछ फ्री",
-          "age": 13,
-          "lang": "hi",
-          "pkg": "com.hungama.movies"
         },
         {
           "name": "DD Free Dish",
@@ -2984,30 +2770,6 @@
       "name": "18+ OTT (A/R रेटिंग)",
       "icon": "MOVIE",
       "tiles": [
-        {
-          "name": "JioHotstar (A शो)",
-          "url": "https://www.hotstar.com/in",
-          "tag": "18+ • कुछ फ्री",
-          "age": 18,
-          "lang": "any",
-          "pkg": "in.startv.hotstar"
-        },
-        {
-          "name": "SonyLIV",
-          "url": "https://www.sonyliv.com/",
-          "tag": "18+ • कुछ फ्री",
-          "age": 18,
-          "lang": "any",
-          "pkg": "com.sonyliv"
-        },
-        {
-          "name": "ZEE5",
-          "url": "https://www.zee5.com/",
-          "tag": "18+ • कुछ फ्री",
-          "age": 18,
-          "lang": "any",
-          "pkg": "com.graymatrix.did"
-        },
         {
           "name": "MX Player (मैच्योर सीरीज़)",
           "url": "https://www.mxplayer.in/",
@@ -3251,13 +3013,6 @@
           "lang": "en"
         },
         {
-          "name": "Comedy Central (US)",
-          "url": "https://www.cc.com/",
-          "tag": "18+ • VPN/US • कुछ फ्री",
-          "age": 18,
-          "lang": "en"
-        },
-        {
           "name": "Vice (YouTube)",
           "url": "https://www.youtube.com/results?search_query=VICE+official",
           "tag": "18+ • YouTube खोज",
@@ -3349,12 +3104,6 @@
           "lang": "en"
         }
       ]
-    },
-    {
-      "id": "a_explicit",
-      "name": "Explicit 18+ (लाइसेंस प्राप्त पार्टनर)",
-      "icon": "LOCK",
-      "tiles": []
     },
     {
       "id": "hindi_free_tv",
