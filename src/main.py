@@ -842,7 +842,7 @@ def app(page: ft.Page):
         try:
             r = fetch_url(REL_API)
             import re as _re
-            m = _re.search(r"build (\\d+)", r.get("name", ""))
+            m = _re.search(r"build ([0-9]+)", r.get("name", ""))
             upd["build"] = int(m.group(1)) if m else 0
             if BUILD and upd["build"] > BUILD:
                 msg.append("🔔 नया ऐप-वर्ज़न %d तैयार (अभी %d) — नीचे 'ऐप अपडेट' दबाइए" % (upd["build"], BUILD))
