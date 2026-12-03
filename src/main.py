@@ -129,6 +129,7 @@ def app(page: ft.Page):
     favs = list(read_json(STORE / "favs.json") or [])
     recent = list(read_json(STORE / "recent.json") or [])
     mine = list(read_json(STORE / "mine.json") or [])
+    hidden = list(read_json(STORE / "hidden.json") or [])
     last_report = {"text": ""}
 
     group_row = ft.Row(spacing=6, scroll=ft.ScrollMode.AUTO)
@@ -151,8 +152,8 @@ def app(page: ft.Page):
             d[tkey(t)] = t
         return d
 
-    def tile_ok(t):
-        if hfails.get(t["url"], 0) >= HIDE_AFTER_FAILS:
+    def tile_ok(t, show_hidden=False):
+        if not show_hidden and (tkey(t) in hidden or hfails.get(t["url"], 0) >= HIDE_AFTER_FAILS):
             return False
         if t.get("age", 16) > st["age"]:
             return False
@@ -167,6 +168,8 @@ def app(page: ft.Page):
             return {"name": "🕘 हाल में", "tiles": [at[k] for k in reversed(recent) if k in at]}
         if cid == "mine":
             return {"name": "➕ मेरे लिंक", "tiles": list(mine)}
+        if cid == "hidden":
+            return {"name": "🙈 छिपे", "tiles": [at[k] for k in hidden if k in at], "show_hidden": True}
         q = st["q"].strip().lower()
         return {"name": "🔍 खोज", "tiles": [t for t in at.values()
                                            if q in t["name"].lower() or q in t.get("tag", "").lower()]}
@@ -178,7 +181,7 @@ def app(page: ft.Page):
         if st["q"].strip():
             return [virtual("search")]
         if st["g"] == 0:
-            return [virtual("fav"), virtual("recent"), virtual("mine")]
+            return [virtual("fav"), virtual("recent"), virtual("mine"), virtual("hidden")]
         ids = groups[st["g"] - 1][1]
         out = []
         for cid in ids:
@@ -192,7 +195,8 @@ def app(page: ft.Page):
         if not sc:
             return []
         st["c"] = min(st["c"], len(sc) - 1)
-        return [t for t in sc[st["c"]]["tiles"] if tile_ok(t)]
+        sh = sc[st["c"]].get("show_hidden", False)
+        return [t for t in sc[st["c"]]["tiles"] if tile_ok(t, sh)]
 
     def tag_for(t):
         s = health.get(t["url"])
@@ -259,14 +263,14 @@ def app(page: ft.Page):
                 bgcolor=CARD, border_radius=12, padding=8, height=100,
                 expand=True, animate_scale=120,
                 on_click=lambda e, i=i: open_tile(i),
-                on_long_press=lambda e, i=i: toggle_fav(i)))
+                on_long_press=lambda e, i=i: tile_menu(i)))
         for r in range(0, len(tile_boxes), COLS):
             row = tile_boxes[r:r + COLS]
             while len(row) < COLS:
                 row = row + [ft.Container(expand=True)]
             grid.controls.append(ft.Row(row, spacing=10))
         if not tiles:
-            grid.controls.append(ft.Text("यहाँ कुछ नहीं है। (फ़िल्टर बदलिए, या टाइल को देर तक दबाकर ⭐ बनाइए)",
+            grid.controls.append(ft.Text("यहाँ कुछ नहीं है। (फ़िल्टर बदलिए, या टाइल को देर तक दबाकर मेन्यू से ⭐ बनाइए)",
                                          size=12, color=DIM))
         st["t"] = min(st["t"], max(0, len(tiles) - 1))
 
@@ -374,6 +378,136 @@ def app(page: ft.Page):
         elif k in ("Enter", "Select"): ok()
 
     page.on_keyboard_event = on_key
+
+    # ---------- tile menu (long press) ----------
+    def reload_view(msg=None):
+        if msg:
+            status.value = msg
+        build_subs()
+        build_grid()
+        paint()
+
+    def tile_menu(i):
+        tiles = cur_tiles()
+        if not tiles or i >= len(tiles):
+            return
+        t = tiles[i]
+        k = tkey(t)
+        is_mine = any(tkey(m) == k for m in mine)
+
+        def close():
+            dlg.open = False
+            page.update()
+
+        def act(fn):
+            def h(ev):
+                close()
+                fn()
+            return h
+
+        def do_fav():
+            toggle_fav(i)
+
+        def do_hide():
+            if k in hidden:
+                hidden.remove(k)
+                write_json("hidden.json", hidden)
+                reload_view("फिर दिखाया: " + t["name"])
+            else:
+                hidden.append(k)
+                write_json("hidden.json", hidden)
+                reload_view("छिपा दिया: %s (मेरे → 🙈 छिपे में मिलेगा)" % t["name"])
+
+        def do_store():
+            try:
+                page.launch_url("https://play.google.com/store/apps/details?id=" + t["pkg"])
+                status.value = "Play Store खुल रहा है: " + t["name"]
+            except Exception as ex:
+                status.value = "नहीं खुला: %s" % ex
+            page.update()
+
+        def do_copy():
+            page.set_clipboard(t["url"])
+            status.value = "लिंक कॉपी हुआ"
+            page.update()
+
+        def do_delete():
+            mine[:] = [m for m in mine if tkey(m) != k]
+            write_json("mine.json", mine)
+            if k in favs:
+                favs.remove(k)
+                write_json("favs.json", favs)
+            reload_view("हटा दिया: " + t["name"])
+
+        def do_rename():
+            nf = ft.TextField(label="नया नाम", value=t["name"], dense=True, autofocus=True)
+
+            def save(ev):
+                nn = (nf.value or "").strip()
+                d2.open = False
+                page.update()
+                if not nn:
+                    return
+                for m in mine:
+                    if tkey(m) == k:
+                        m["name"] = nn
+                write_json("mine.json", mine)
+                if k in favs:
+                    favs[favs.index(k)] = tkey({"name": nn, "url": t["url"]})
+                    write_json("favs.json", favs)
+                reload_view("नाम बदला: " + nn)
+
+            d2 = ft.AlertDialog(title=ft.Text("नाम बदलें"), content=nf,
+                                actions=[ft.TextButton("सेव", on_click=save)])
+            page.open(d2)
+
+        items = [ft.TextButton("⭐ पसंदीदा से हटाओ" if k in favs else "⭐ पसंदीदा बनाओ", on_click=act(do_fav)),
+                 ft.TextButton("👁 फिर दिखाओ" if k in hidden else "🙈 छिपाओ", on_click=act(do_hide))]
+        if t.get("pkg"):
+            items.append(ft.TextButton("⬇ Play Store से ऐप इंस्टॉल/खोलें", on_click=act(do_store)))
+        items.append(ft.TextButton("📋 लिंक कॉपी करो", on_click=act(do_copy)))
+        if is_mine:
+            items.append(ft.TextButton("✏ नाम बदलो", on_click=act(do_rename)))
+            items.append(ft.TextButton("🗑 हटाओ", on_click=act(do_delete)))
+        dlg = ft.AlertDialog(title=ft.Text(t["name"], size=16), content=ft.Column(items, tight=True, spacing=0),
+                             actions=[ft.TextButton("बंद", on_click=lambda ev: close())])
+        page.open(dlg)
+
+    # ---------- backup / restore ----------
+    def do_backup(e=None):
+        page.set_clipboard(json.dumps({"favs": favs, "mine": mine, "hidden": hidden}, ensure_ascii=False))
+        status.value = "बैकअप कॉपी हो गया — कहीं (जैसे WhatsApp 'खुद को संदेश') चिपकाकर रख लीजिए"
+        page.update()
+
+    def do_restore(e=None):
+        tf = ft.TextField(label="बैकअप यहाँ चिपकाइए", multiline=True, min_lines=3, max_lines=6, dense=True)
+
+        def go(ev):
+            dlg.open = False
+            page.update()
+            try:
+                data = json.loads(tf.value or "")
+                for k in data.get("favs", []):
+                    if k not in favs:
+                        favs.append(k)
+                for k in data.get("hidden", []):
+                    if k not in hidden:
+                        hidden.append(k)
+                have = {m["url"] for m in mine}
+                for m in data.get("mine", []):
+                    if m.get("url") not in have and m.get("name"):
+                        mine.append(m)
+                write_json("favs.json", favs)
+                write_json("hidden.json", hidden)
+                write_json("mine.json", mine)
+                reload_view("बैकअप वापस आ गया ✓")
+            except Exception:
+                status.value = "बैकअप पढ़ नहीं पाया — पूरा चिपकाइए"
+                page.update()
+
+        dlg = ft.AlertDialog(title=ft.Text("बैकअप वापस लाएँ"), content=tf,
+                             actions=[ft.TextButton("वापस लाओ", on_click=go)])
+        page.open(dlg)
 
     # ---------- own link ----------
     def add_link(e=None):
@@ -594,7 +728,7 @@ def app(page: ft.Page):
     ], alignment=ft.MainAxisAlignment.CENTER, spacing=6, wrap=True)
     tools = ft.Row([btn("जाँच", doctor, 64), btn("रिपोर्ट", toggle_report, 72), btn("कॉपी", copy_report, 60),
                     btn("अपडेट", lambda: threading.Thread(target=ota, daemon=True).start(), 72),
-                    btn("+ लिंक", add_link, 70)],
+                    btn("+ लिंक", add_link, 70), btn("बैकअप", do_backup, 66), btn("रिस्टोर", do_restore, 72)],
                    alignment=ft.MainAxisAlignment.CENTER, spacing=6, wrap=True)
 
     search = ft.TextField(hint_text="खोजें…", dense=True, height=38, text_size=13, expand=True,
@@ -608,7 +742,7 @@ def app(page: ft.Page):
         ft.Row([ft.Text("TV Hub", size=18, weight=ft.FontWeight.BOLD, color=SEL), search, kids_btn],
                vertical_alignment=ft.CrossAxisAlignment.CENTER, spacing=8),
         group_row, sub_row, filters, grid, status, report_wrap,
-        ft.Text("सिर्फ़ आधिकारिक फ्री ऐप/साइट खुलती हैं। हब में कुछ डाउनलोड या स्ट्रीम नहीं होता। टाइल देर तक दबाएँ = ⭐।",
+        ft.Text("सिर्फ़ आधिकारिक फ्री ऐप/साइट खुलती हैं। हब में कुछ डाउनलोड या स्ट्रीम नहीं होता। टाइल देर तक दबाएँ = मेन्यू (⭐ छिपाओ इंस्टॉल कॉपी)।",
                 size=10, color=DIM),
         tools, remote,
     ], expand=True, spacing=6), expand=True))
