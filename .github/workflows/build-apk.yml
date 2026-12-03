@@ -29,6 +29,23 @@ jobs:
         run: |
           python3 -m pip install -q 'flet==0.25.2'
           flet build apk --project tv_hub --org com.tvhub --product "TV Hub" --build-number ${{ github.run_number }} --build-version 0.1.${{ github.run_number }} --output dist --verbose
+      - name: Sign with permanent key (if secrets are set)
+        env:
+          KS_B64: ${{ secrets.TVHUB_KEYSTORE_BASE64 }}
+          KS_PW: ${{ secrets.TVHUB_KEY_PASSWORD }}
+          EXPECT_SHA256: '90:75:51:D1:79:6B:B9:67:EC:5C:A5:88:62:D3:7D:34:24:9C:F5:E7:19:D4:30:8A:8C:57:D7:F8:02:C7:61:DC'
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PW" ]; then echo "::warning::signing secrets missing; APK stays test-signed"; exit 0; fi
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/tvhub.jks"
+          APK=$(find dist -name '*.apk' | head -1)
+          SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"
+          SIGNER=$(find "$SDK/build-tools" -maxdepth 2 -name apksigner -type f | sort -V | tail -1)
+          "$SIGNER" sign --ks "$RUNNER_TEMP/tvhub.jks" --ks-key-alias tvhub --ks-pass env:KS_PW --key-pass env:KS_PW "$APK"
+          GOT=$("$SIGNER" verify --print-certs "$APK" | grep -m1 'certificate SHA-256 digest' | sed 's/.*: //' | tr -d ':' | tr a-f A-F)
+          WANT=$(echo "$EXPECT_SHA256" | tr -d ':')
+          echo "signer sha256: $GOT"
+          test "$GOT" = "$WANT" || { echo "::error::wrong signing key"; exit 1; }
+          rm -f "$RUNNER_TEMP/tvhub.jks"
       - uses: actions/upload-artifact@v4
         with: {name: tv-hub-apk, path: 'dist/**/*.apk'}
       - name: Publish test release
