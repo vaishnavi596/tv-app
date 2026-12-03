@@ -2432,28 +2432,28 @@
         {
           "name": "MX Player (मैच्योर सीरीज़)",
           "url": "https://www.mxplayer.in/",
-          "tag": "18+ • फ्री • विज्ञापन",
+          "tag": "फ्री • विज्ञापन",
           "lang": "any",
           "pkg": "com.mxtech.videoplayer.ad"
         },
         {
           "name": "Tubi (R-रेटेड)",
           "url": "https://tubitv.com/",
-          "tag": "18+ • फ्री • विज्ञापन",
+          "tag": "फ्री • विज्ञापन",
           "lang": "en",
           "pkg": "com.tubitv"
         },
         {
           "name": "Pluto TV (मैच्योर चैनल)",
           "url": "https://pluto.tv/",
-          "tag": "18+ • फ्री",
+          "tag": "फ्री",
           "lang": "en",
           "pkg": "tv.pluto.android"
         },
         {
           "name": "Plex (R-रेटेड)",
           "url": "https://watch.plex.tv/",
-          "tag": "18+ • फ्री",
+          "tag": "फ्री",
           "lang": "en",
           "pkg": "com.plexapp.android"
         }
@@ -2467,49 +2467,49 @@
         {
           "name": "R-रेटेड फिल्म (फ्री)",
           "url": "https://www.youtube.com/results?search_query=R%20rated%20full%20movie%20free%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "हॉरर फिल्म",
           "url": "https://www.youtube.com/results?search_query=horror%20full%20movie%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "थ्रिलर/क्राइम फिल्म",
           "url": "https://www.youtube.com/results?search_query=crime%20thriller%20full%20movie%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "वॉर फिल्म",
           "url": "https://www.youtube.com/results?search_query=war%20full%20movie%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "हिंदी थ्रिलर",
           "url": "https://www.youtube.com/results?search_query=hindi%20thriller%20full%20movie%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "हिंदी हॉरर",
           "url": "https://www.youtube.com/results?search_query=hindi%20horror%20full%20movie%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "साउथ एक्शन (हिंदी डब)",
           "url": "https://www.youtube.com/results?search_query=south%20action%20hindi%20dubbed%20full%20movie%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "मैच्योर ड्रामा वेब सीरीज़",
           "url": "https://www.youtube.com/results?search_query=mature%20drama%20web%20series%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "any"
         }
       ]
@@ -2522,49 +2522,49 @@
         {
           "name": "स्टैंड-अप कॉमेडी (हिंदी)",
           "url": "https://www.youtube.com/results?search_query=stand%20up%20comedy%20hindi%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "Zakir Khan",
           "url": "https://www.youtube.com/results?search_query=Zakir%20Khan%20stand%20up%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "Vir Das",
           "url": "https://www.youtube.com/results?search_query=Vir%20Das%20stand%20up%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "Anubhav Singh Bassi",
           "url": "https://www.youtube.com/results?search_query=Anubhav%20Singh%20Bassi%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "Netflix Is A Joke",
           "url": "https://www.youtube.com/results?search_query=Netflix%20Is%20A%20Joke%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "Comedy Central",
           "url": "https://www.youtube.com/results?search_query=Comedy%20Central%20stand%20up%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "AIB/Roast (ऑफिशियल)",
           "url": "https://www.youtube.com/results?search_query=comedy%20roast%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "any"
         },
         {
           "name": "Abhishek Upmanyu",
           "url": "https://www.youtube.com/results?search_query=Abhishek%20Upmanyu%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         }
       ]
@@ -2577,49 +2577,49 @@
         {
           "name": "Crime Patrol",
           "url": "https://www.youtube.com/results?search_query=Crime%20Patrol%20full%20episodes%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "Savdhaan India",
           "url": "https://www.youtube.com/results?search_query=Savdhaan%20India%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "True Crime डॉक्यूमेंट्री",
           "url": "https://www.youtube.com/results?search_query=true%20crime%20documentary%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "CID",
           "url": "https://www.youtube.com/results?search_query=CID%20full%20episodes%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "Investigation Discovery",
           "url": "https://www.youtube.com/results?search_query=Investigation%20Discovery%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "Mystery/Unsolved",
           "url": "https://www.youtube.com/results?search_query=unsolved%20mysteries%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "हॉरर कहानियाँ (हिंदी)",
           "url": "https://www.youtube.com/results?search_query=horror%20stories%20hindi%20official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "hi"
         },
         {
           "name": "War डॉक्यूमेंट्री",
           "url": "https://www.youtube.com/results?search_query=war%20documentary%20official%20history",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         }
       ]
@@ -2632,55 +2632,55 @@
         {
           "name": "Adult Swim (फ्री एपिसोड)",
           "url": "https://www.adultswim.com/videos",
-          "tag": "18+ • VPN/US • फ्री",
+          "tag": "VPN/US • फ्री",
           "lang": "en"
         },
         {
           "name": "South Park Studios",
           "url": "https://www.southparkstudios.com/",
-          "tag": "18+ • VPN/US • फ्री",
+          "tag": "VPN/US • फ्री",
           "lang": "en"
         },
         {
           "name": "Vice (YouTube)",
           "url": "https://www.youtube.com/results?search_query=VICE+official",
-          "tag": "18+ • YouTube खोज",
+          "tag": "YouTube खोज",
           "lang": "en"
         },
         {
           "name": "Crunchyroll (मैच्योर एनीमे)",
           "url": "https://www.crunchyroll.com/",
-          "tag": "18+ • फ्री • विज्ञापन",
+          "tag": "फ्री • विज्ञापन",
           "lang": "en"
         },
         {
           "name": "Tubi Horror",
           "url": "https://tubitv.com/category/horror",
-          "tag": "18+ • VPN/US • फ्री",
+          "tag": "VPN/US • फ्री",
           "lang": "en"
         },
         {
           "name": "Tubi Thriller",
           "url": "https://tubitv.com/category/thriller",
-          "tag": "18+ • VPN/US • फ्री",
+          "tag": "VPN/US • फ्री",
           "lang": "en"
         },
         {
           "name": "Tubi Crime",
           "url": "https://tubitv.com/category/crime",
-          "tag": "18+ • VPN/US • फ्री",
+          "tag": "VPN/US • फ्री",
           "lang": "en"
         },
         {
           "name": "Pluto Crime/Mystery",
           "url": "https://pluto.tv/",
-          "tag": "18+ • VPN • फ्री",
+          "tag": "VPN • फ्री",
           "lang": "en"
         },
         {
           "name": "Plex True Crime",
           "url": "https://watch.plex.tv/",
-          "tag": "18+ • VPN • फ्री",
+          "tag": "VPN • फ्री",
           "lang": "en"
         }
       ]
@@ -2866,14 +2866,20 @@
       ]
     },
     {
-      "name": "फिल्म/शो",
+      "name": "प्रीमियम और शो",
       "ids": [
         "movies",
         "hindi_movies",
         "romantic",
         "world_tv",
         "livetv_app",
-        "hindi_free_tv"
+        "hindi_free_tv",
+        "a_ott",
+        "a_movies",
+        "a_comedy",
+        "a_crime",
+        "a_anim",
+        "a_health"
       ]
     },
     {
@@ -2918,17 +2924,6 @@
         "w_neigh",
         "country_free",
         "hindi_abroad"
-      ]
-    },
-    {
-      "name": "18+",
-      "ids": [
-        "a_ott",
-        "a_movies",
-        "a_comedy",
-        "a_crime",
-        "a_anim",
-        "a_health"
       ]
     }
   ],
