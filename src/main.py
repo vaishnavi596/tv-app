@@ -99,13 +99,13 @@ def main(page: ft.Page):
         tiles = cur_tiles()
         for i, t in enumerate(tiles):
             txt, col = tag_for(t)
-            tg = ft.Text(txt, size=10, color=col, max_lines=2)
+            tg = ft.Text(txt, size=10, color=col, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
             tag_texts.append(tg)
             tile_boxes.append(ft.Container(
                 content=ft.Column([
-                    ft.Text(t["name"], size=14, weight=ft.FontWeight.BOLD, color=TXT, max_lines=2), tg,
+                    ft.Text(t["name"], size=13, weight=ft.FontWeight.BOLD, color=TXT, max_lines=2, overflow=ft.TextOverflow.ELLIPSIS), tg,
                 ], alignment=ft.MainAxisAlignment.CENTER, spacing=4),
-                bgcolor=CARD, border_radius=12, padding=10, height=108,
+                bgcolor=CARD, border_radius=12, padding=8, height=84,
                 expand=True, animate_scale=120,
                 on_click=lambda e, i=i: open_tile(i)))
         for r in range(0, len(tile_boxes), COLS):
