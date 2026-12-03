@@ -77,6 +77,90 @@
      "url": "https://www.youtube.com/@DoordarshanNational/live",
      "tag": "सरकारी • फ्री",
      "age": 13
+    },
+    {
+     "name": "Mirror Now",
+     "url": "https://www.youtube.com/results?search_query=Mirror%20Now%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Times Now",
+     "url": "https://www.youtube.com/results?search_query=Times%20Now%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Times Now Navbharat",
+     "url": "https://www.youtube.com/results?search_query=Times%20Now%20Navbharat%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "NDTV 24x7",
+     "url": "https://www.youtube.com/results?search_query=NDTV%2024x7%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "India Today",
+     "url": "https://www.youtube.com/results?search_query=India%20Today%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Hindustan Times",
+     "url": "https://www.youtube.com/results?search_query=Hindustan%20Times%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "The Hindu",
+     "url": "https://www.youtube.com/results?search_query=The%20Hindu%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Zee Business",
+     "url": "https://www.youtube.com/results?search_query=Zee%20Business%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "ET Now",
+     "url": "https://www.youtube.com/results?search_query=ET%20Now%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "News Nation",
+     "url": "https://www.youtube.com/results?search_query=News%20Nation%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "News24",
+     "url": "https://www.youtube.com/results?search_query=News24%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Network18",
+     "url": "https://www.youtube.com/results?search_query=Network18%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Sansad TV",
+     "url": "https://www.youtube.com/results?search_query=Sansad%20TV%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "ANI",
+     "url": "https://www.youtube.com/results?search_query=ANI%20live",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
     }
    ]
   },
@@ -143,6 +227,78 @@
      "name": "Airtel Xstream",
      "url": "https://www.airtelxstream.in/",
      "tag": "कुछ फ्री",
+     "age": 16
+    },
+    {
+     "name": "Hollywood Movies (YouTube)",
+     "url": "https://www.youtube.com/results?search_query=Hollywood%20full%20movie%20free%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Warner Bros. Free",
+     "url": "https://www.youtube.com/results?search_query=Warner%20Bros%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Lionsgate Movies",
+     "url": "https://www.youtube.com/results?search_query=Lionsgate%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Sony Pictures Free",
+     "url": "https://www.youtube.com/results?search_query=Sony%20Pictures%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Full Movie Hindi Dubbed",
+     "url": "https://www.youtube.com/results?search_query=full%20movie%20hindi%20dubbed%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Hollywood Hindi Dubbed",
+     "url": "https://www.youtube.com/results?search_query=hollywood%20hindi%20dubbed%20official%20full%20movie",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "South Hindi Dubbed",
+     "url": "https://www.youtube.com/results?search_query=south%20hindi%20dubbed%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Hungama Play",
+     "url": "https://www.youtube.com/results?search_query=Hungama%20full%20movie",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Vudu Free",
+     "url": "https://www.vudu.com/content/movies/free",
+     "tag": "US • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Archive Feature Films",
+     "url": "https://archive.org/details/feature_films",
+     "tag": "पब्लिक डोमेन",
+     "age": 16
+    },
+    {
+     "name": "Looper/FilmRise",
+     "url": "https://www.filmrise.com/",
+     "tag": "फ्री",
+     "age": 16
+    },
+    {
+     "name": "Screenbound",
+     "url": "https://www.youtube.com/@Screenbound",
+     "tag": "आधिकारिक",
      "age": 16
     }
    ]
@@ -216,6 +372,114 @@
      "name": "Cartoon Network US",
      "url": "https://www.youtube.com/@cartoonnetwork",
      "tag": "आधिकारिक चैनल",
+     "age": 0
+    },
+    {
+     "name": "Doraemon",
+     "url": "https://www.youtube.com/results?search_query=Doraemon%20official%20hindi",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Shinchan",
+     "url": "https://www.youtube.com/results?search_query=Shinchan%20official%20hindi",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Ben 10",
+     "url": "https://www.youtube.com/results?search_query=Ben%2010%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Tom & Jerry",
+     "url": "https://www.youtube.com/results?search_query=Tom%20and%20Jerry%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Oggy and the Cockroaches",
+     "url": "https://www.youtube.com/results?search_query=Oggy%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Mr Bean Animated",
+     "url": "https://www.youtube.com/results?search_query=Mr%20Bean%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Peppa Pig Hindi",
+     "url": "https://www.youtube.com/results?search_query=Peppa%20Pig%20Hindi",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Paw Patrol",
+     "url": "https://www.youtube.com/results?search_query=Paw%20Patrol%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Little Singham",
+     "url": "https://www.youtube.com/results?search_query=Little%20Singham%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Mighty Raju",
+     "url": "https://www.youtube.com/results?search_query=Mighty%20Raju%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Kicko & Super Speedo",
+     "url": "https://www.youtube.com/results?search_query=Kicko%20Super%20Speedo%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Pokemon Hindi",
+     "url": "https://www.youtube.com/results?search_query=Pokemon%20Hindi%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Chacha Chaudhary",
+     "url": "https://www.youtube.com/results?search_query=Chacha%20Chaudhary%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Hungama Kids",
+     "url": "https://www.youtube.com/results?search_query=Hungama%20Kids%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Sonic Nickelodeon",
+     "url": "https://www.youtube.com/results?search_query=Nickelodeon%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "SpongeBob",
+     "url": "https://www.youtube.com/results?search_query=SpongeBob%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Bluey",
+     "url": "https://www.youtube.com/results?search_query=Bluey%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Masha and the Bear",
+     "url": "https://www.youtube.com/results?search_query=Masha%20and%20the%20Bear%20official",
+     "tag": "YouTube खोज • फ्री",
      "age": 0
     }
    ]
@@ -296,6 +560,96 @@
      "url": "https://www.redbull.com/in-en/tv",
      "tag": "फ्री",
      "age": 0
+    },
+    {
+     "name": "Star Sports Hindi",
+     "url": "https://www.youtube.com/results?search_query=Star%20Sports%20Hindi",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Sony Sports Network",
+     "url": "https://www.youtube.com/results?search_query=Sony%20Sports%20Network",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Sports18",
+     "url": "https://www.youtube.com/results?search_query=Sports18%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Eurosport India",
+     "url": "https://www.youtube.com/results?search_query=Eurosport%20India",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "ISL (फुटबॉल)",
+     "url": "https://www.youtube.com/results?search_query=Indian%20Super%20League%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Pro Kabaddi",
+     "url": "https://www.youtube.com/results?search_query=Pro%20Kabaddi%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Asian Games / Olympic",
+     "url": "https://www.youtube.com/results?search_query=Olympic%20Channel%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Cricket Highlights",
+     "url": "https://www.youtube.com/results?search_query=cricket%20highlights%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Cricinfo",
+     "url": "https://www.youtube.com/results?search_query=ESPNcricinfo%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Sky Cricket",
+     "url": "https://www.youtube.com/results?search_query=Sky%20Sports%20Cricket%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Fox Cricket",
+     "url": "https://www.youtube.com/results?search_query=Fox%20Cricket%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Willow TV",
+     "url": "https://www.youtube.com/results?search_query=Willow%20Cricket%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Tennis TV",
+     "url": "https://www.youtube.com/results?search_query=Tennis%20TV%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Golf Channel",
+     "url": "https://www.youtube.com/results?search_query=Golf%20Channel%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "WWE Hindi",
+     "url": "https://www.youtube.com/results?search_query=WWE%20Hindi%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
     }
    ]
   },
@@ -337,6 +691,66 @@
     {
      "name": "Saregama",
      "url": "https://www.youtube.com/results?search_query=Saregama%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Romantic Hindi Songs",
+     "url": "https://www.youtube.com/results?search_query=romantic%20hindi%20songs%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Love Story Movies",
+     "url": "https://www.youtube.com/results?search_query=romantic%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "K-drama Romance",
+     "url": "https://www.youtube.com/results?search_query=korean%20drama%20romance%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Romantic Web Series",
+     "url": "https://www.youtube.com/results?search_query=romantic%20web%20series%20hindi%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Arijit Singh",
+     "url": "https://www.youtube.com/results?search_query=Arijit%20Singh%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Atif Aslam",
+     "url": "https://www.youtube.com/results?search_query=Atif%20Aslam%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Jubin Nautiyal",
+     "url": "https://www.youtube.com/results?search_query=Jubin%20Nautiyal%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Shreya Ghoshal",
+     "url": "https://www.youtube.com/results?search_query=Shreya%20Ghoshal%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "YRF",
+     "url": "https://www.youtube.com/results?search_query=YRF%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Dharma Productions",
+     "url": "https://www.youtube.com/results?search_query=Dharma%20Productions%20official",
      "tag": "YouTube खोज • फ्री",
      "age": 16
     }
@@ -832,6 +1246,78 @@
      "url": "https://www.youtube.com/results?search_query=Saregama%20old%20classic%20songs%20official",
      "tag": "YouTube खोज • फ्री",
      "age": 0
+    },
+    {
+     "name": "Eros Now Movies",
+     "url": "https://www.youtube.com/results?search_query=Eros%20Now%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Venus Movies",
+     "url": "https://www.youtube.com/results?search_query=Venus%20Movies%20full%20movie",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Rajshri",
+     "url": "https://www.youtube.com/results?search_query=Rajshri%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Zee Studio",
+     "url": "https://www.youtube.com/results?search_query=Zee%20Studio%20full%20movie",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "&Pictures",
+     "url": "https://www.youtube.com/results?search_query=andpictures%20full%20movie",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Bollywood Classics",
+     "url": "https://www.youtube.com/results?search_query=Bollywood%20classic%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Punjabi Movies",
+     "url": "https://www.youtube.com/results?search_query=Punjabi%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Bhojpuri Movies",
+     "url": "https://www.youtube.com/results?search_query=Bhojpuri%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Tamil Movies",
+     "url": "https://www.youtube.com/results?search_query=Tamil%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Telugu Movies",
+     "url": "https://www.youtube.com/results?search_query=Telugu%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 16
+    },
+    {
+     "name": "Marathi Movies",
+     "url": "https://www.youtube.com/results?search_query=Marathi%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Bengali Movies",
+     "url": "https://www.youtube.com/results?search_query=Bengali%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
     }
    ]
   },
@@ -1886,6 +2372,255 @@
      "url": "https://www.iwanttfc.com/",
      "tag": "फ़िलीपींस • फ्री (देश-सीमित)",
      "age": 16
+    }
+   ]
+  },
+  {
+   "id": "reels",
+   "name": "रील/शॉर्ट्स",
+   "icon": "VIDEO_LIBRARY",
+   "tiles": [
+    {
+     "name": "YouTube Shorts",
+     "url": "https://www.youtube.com/shorts",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Instagram Reels",
+     "url": "https://www.instagram.com/reels/",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Facebook Reels",
+     "url": "https://www.facebook.com/reel/",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Moj",
+     "url": "https://mojapp.in/",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "ShareChat",
+     "url": "https://sharechat.com/",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Josh",
+     "url": "https://myjosh.in/",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Snapchat Spotlight",
+     "url": "https://www.snapchat.com/spotlight",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "TikTok (सिर्फ़ बाहर)",
+     "url": "https://www.tiktok.com/",
+     "tag": "देश-सीमित",
+     "age": 13
+    },
+    {
+     "name": "Vimeo",
+     "url": "https://vimeo.com/watch",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Dailymotion",
+     "url": "https://www.dailymotion.com/",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Funny Shorts",
+     "url": "https://www.youtube.com/results?search_query=funny%20shorts",
+     "tag": "YouTube खोज • फ्री",
+     "age": 13
+    },
+    {
+     "name": "Cricket Shorts",
+     "url": "https://www.youtube.com/results?search_query=cricket%20shorts",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Cartoon Shorts",
+     "url": "https://www.youtube.com/results?search_query=cartoon%20shorts%20for%20kids",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Motivation Shorts",
+     "url": "https://www.youtube.com/results?search_query=motivation%20shorts%20hindi",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Cooking Shorts",
+     "url": "https://www.youtube.com/results?search_query=cooking%20shorts%20hindi",
+     "tag": "YouTube खोज • फ्री",
+     "age": 0
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "name": "रेडियो",
+   "icon": "RADIO",
+   "tiles": [
+    {
+     "name": "All India Radio",
+     "url": "https://akashvani.gov.in/",
+     "tag": "सरकारी • फ्री",
+     "age": 0
+    },
+    {
+     "name": "Radio Garden",
+     "url": "https://radio.garden/",
+     "tag": "दुनिया के रेडियो • फ्री",
+     "age": 0
+    },
+    {
+     "name": "TuneIn",
+     "url": "https://tunein.com/",
+     "tag": "फ्री",
+     "age": 0
+    },
+    {
+     "name": "JioSaavn Radio",
+     "url": "https://www.jiosaavn.com/radio",
+     "tag": "कुछ फ्री",
+     "age": 0
+    },
+    {
+     "name": "Gaana Radio",
+     "url": "https://gaana.com/radio",
+     "tag": "कुछ फ्री",
+     "age": 0
+    },
+    {
+     "name": "Radio City",
+     "url": "https://www.radiocity.in/",
+     "tag": "फ्री",
+     "age": 0
+    },
+    {
+     "name": "Radio Mirchi",
+     "url": "https://www.radiomirchi.com/",
+     "tag": "फ्री",
+     "age": 0
+    },
+    {
+     "name": "Red FM",
+     "url": "https://redfmindia.in/",
+     "tag": "फ्री",
+     "age": 0
+    },
+    {
+     "name": "Big FM",
+     "url": "https://bigfm.in/",
+     "tag": "फ्री",
+     "age": 0
+    },
+    {
+     "name": "BBC Sounds",
+     "url": "https://www.bbc.co.uk/sounds",
+     "tag": "फ्री • देश-सीमित",
+     "age": 0
+    },
+    {
+     "name": "NPR",
+     "url": "https://www.npr.org/",
+     "tag": "फ्री",
+     "age": 0
+    },
+    {
+     "name": "iHeartRadio",
+     "url": "https://www.iheart.com/",
+     "tag": "देश-सीमित",
+     "age": 0
+    },
+    {
+     "name": "Vividh Bharati",
+     "url": "https://akashvani.gov.in/",
+     "tag": "सरकारी • फ्री",
+     "age": 0
+    }
+   ]
+  },
+  {
+   "id": "podcast",
+   "name": "पॉडकास्ट/ऑडियो",
+   "icon": "HEADPHONES",
+   "tiles": [
+    {
+     "name": "Spotify Podcasts",
+     "url": "https://open.spotify.com/genre/podcasts-web",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "YouTube Podcasts",
+     "url": "https://www.youtube.com/podcasts",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Pocket FM",
+     "url": "https://www.pocketfm.com/",
+     "tag": "कुछ फ्री",
+     "age": 13
+    },
+    {
+     "name": "Kuku FM",
+     "url": "https://kukufm.com/",
+     "tag": "कुछ फ्री",
+     "age": 13
+    },
+    {
+     "name": "Audible Sleep (YouTube)",
+     "url": "https://www.youtube.com/@audible",
+     "tag": "आधिकारिक",
+     "age": 0
+    },
+    {
+     "name": "Apple Podcasts",
+     "url": "https://podcasts.apple.com/",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Google Podcasts/YouTube Music",
+     "url": "https://music.youtube.com/podcasts",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "Gaana Podcasts",
+     "url": "https://gaana.com/podcasts",
+     "tag": "फ्री",
+     "age": 13
+    },
+    {
+     "name": "TED Talks Daily",
+     "url": "https://www.ted.com/podcasts/ted-talks-daily",
+     "tag": "फ्री",
+     "age": 0
+    },
+    {
+     "name": "NPR Podcasts",
+     "url": "https://www.npr.org/podcasts/",
+     "tag": "फ्री",
+     "age": 0
     }
    ]
   }
