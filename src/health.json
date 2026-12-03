@@ -1,0 +1,512 @@
+{
+ "checked": "2026-12-03 13:13 UTC",
+ "urls": {
+  "https://archive.org/details/movies": {
+   "code": 200,
+   "fails": 0,
+   "ms": 311,
+   "s": "ok"
+  },
+  "https://ddnews.gov.in/": {
+   "code": 0,
+   "err": "URLError",
+   "fails": 1,
+   "s": "down"
+  },
+  "https://gaana.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 62,
+   "s": "ok"
+  },
+  "https://gem.cbc.ca/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 117,
+   "s": "ok"
+  },
+  "https://music.youtube.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 90,
+   "s": "ok"
+  },
+  "https://open.spotify.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 161,
+   "s": "ok"
+  },
+  "https://pluto.tv/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 1174,
+   "s": "ok"
+  },
+  "https://rakuten.tv/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 539,
+   "s": "ok"
+  },
+  "https://therokuchannel.roku.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 417,
+   "s": "ok"
+  },
+  "https://tubitv.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 218,
+   "s": "ok"
+  },
+  "https://vimeo.com/channels/staffpicks": {
+   "code": 200,
+   "fails": 0,
+   "ms": 236,
+   "s": "ok"
+  },
+  "https://watch.plex.tv/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 218,
+   "s": "ok"
+  },
+  "https://www.airtelxstream.in/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 55,
+   "s": "ok"
+  },
+  "https://www.arte.tv/en/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 413,
+   "s": "ok"
+  },
+  "https://www.bbc.co.uk/iplayer": {
+   "code": 200,
+   "fails": 0,
+   "ms": 137,
+   "s": "ok"
+  },
+  "https://www.channel4.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 425,
+   "s": "ok"
+  },
+  "https://www.crackle.com/": {
+   "code": 0,
+   "err": "URLError",
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.cricbuzz.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 345,
+   "s": "ok"
+  },
+  "https://www.hotstar.com/in": {
+   "code": 200,
+   "fails": 0,
+   "ms": 311,
+   "s": "ok"
+  },
+  "https://www.hotstar.com/in/kids": {
+   "code": 200,
+   "fails": 0,
+   "ms": 174,
+   "s": "ok"
+  },
+  "https://www.hotstar.com/in/sports": {
+   "code": 200,
+   "fails": 0,
+   "ms": 166,
+   "s": "ok"
+  },
+  "https://www.hungama.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 950,
+   "s": "ok"
+  },
+  "https://www.itv.com/watch": {
+   "code": 0,
+   "err": "TimeoutError",
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.jiosaavn.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 1508,
+   "s": "ok"
+  },
+  "https://www.kanopy.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 293,
+   "s": "ok"
+  },
+  "https://www.khanacademy.org/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 44,
+   "s": "ok"
+  },
+  "https://www.mxplayer.in/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 159,
+   "s": "ok"
+  },
+  "https://www.redbull.com/in-en/tv": {
+   "code": 403,
+   "fails": 0,
+   "s": "warn"
+  },
+  "https://www.sbs.com.au/ondemand/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 516,
+   "s": "ok"
+  },
+  "https://www.shemaroome.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 306,
+   "s": "ok"
+  },
+  "https://www.sonyliv.com/sports": {
+   "code": 0,
+   "err": "TimeoutError",
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.vudu.com/content/movies/free": {
+   "code": 200,
+   "fails": 0,
+   "ms": 1268,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@ABPNEWS/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 731,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@AlJazeeraEnglish/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 104,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@BBCNews/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 95,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@CGTNOfficial/live": {
+   "code": 404,
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.youtube.com/@CNBCTV18/live": {
+   "code": 404,
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.youtube.com/@CartoonNetworkIndia": {
+   "code": 200,
+   "fails": 0,
+   "ms": 108,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@CoComelon": {
+   "code": 200,
+   "fails": 0,
+   "ms": 184,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@DDSports": {
+   "code": 404,
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.youtube.com/@DoordarshanNational/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 245,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@ESPN": {
+   "code": 200,
+   "fails": 0,
+   "ms": 95,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@FIFA": {
+   "code": 200,
+   "fails": 0,
+   "ms": 107,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@FRANCE24English/live": {
+   "code": 404,
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.youtube.com/@GreenGoldTV": {
+   "code": 200,
+   "fails": 0,
+   "ms": 202,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@MotuPatluOfficial": {
+   "code": 404,
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.youtube.com/@NASA/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 99,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@NDTVIndia/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 114,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@News18India/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 114,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@NickIndia": {
+   "code": 404,
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.youtube.com/@PogoChannel": {
+   "code": 200,
+   "fails": 0,
+   "ms": 106,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@RepublicBharat/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 119,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@SkyNews/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 105,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@StarSportsIndia": {
+   "code": 200,
+   "fails": 0,
+   "ms": 103,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@TED": {
+   "code": 200,
+   "fails": 0,
+   "ms": 103,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@TV9Bharatvarsh/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 109,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@UFC": {
+   "code": 200,
+   "fails": 0,
+   "ms": 104,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@Vevo": {
+   "code": 200,
+   "fails": 0,
+   "ms": 117,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@WIONews/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 101,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@ZeeNews/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 98,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@aajtak/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 118,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@abcnewsaustralia/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 97,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@beINSPORTS": {
+   "code": 200,
+   "fails": 0,
+   "ms": 107,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@cartoonnetwork": {
+   "code": 200,
+   "fails": 0,
+   "ms": 141,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@channelnewsasia/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 216,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@discovery": {
+   "code": 200,
+   "fails": 0,
+   "ms": 101,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@disneyjunior": {
+   "code": 200,
+   "fails": 0,
+   "ms": 102,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@dwnews/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 114,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@euronews/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 100,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@icc": {
+   "code": 200,
+   "fails": 0,
+   "ms": 101,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@indiatv/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 118,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@markets/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 103,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@natgeo": {
+   "code": 200,
+   "fails": 0,
+   "ms": 96,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@olympics": {
+   "code": 200,
+   "fails": 0,
+   "ms": 222,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@peppapig": {
+   "code": 200,
+   "fails": 0,
+   "ms": 103,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@sansadtv/live": {
+   "code": 200,
+   "fails": 0,
+   "ms": 250,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@saregama": {
+   "code": 404,
+   "fails": 1,
+   "s": "down"
+  },
+  "https://www.youtube.com/@sonymusicindia": {
+   "code": 200,
+   "fails": 0,
+   "ms": 111,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@tipsofficial": {
+   "code": 200,
+   "fails": 0,
+   "ms": 229,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@tseries": {
+   "code": 200,
+   "fails": 0,
+   "ms": 101,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@veritasium": {
+   "code": 200,
+   "fails": 0,
+   "ms": 121,
+   "s": "ok"
+  },
+  "https://www.youtube.com/@zeemusiccompany": {
+   "code": 200,
+   "fails": 0,
+   "ms": 96,
+   "s": "ok"
+  },
+  "https://www.youtube.com/feed/storefront?bp=ugUGCgRuAAAA": {
+   "code": 200,
+   "fails": 0,
+   "ms": 108,
+   "s": "ok"
+  },
+  "https://www.youtubekids.com/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 144,
+   "s": "ok"
+  },
+  "https://www.zee5.com/": {
+   "code": 403,
+   "fails": 0,
+   "s": "warn"
+  },
+  "https://www3.nhk.or.jp/nhkworld/en/live/": {
+   "code": 200,
+   "fails": 0,
+   "ms": 691,
+   "s": "ok"
+  }
+ }
+}
