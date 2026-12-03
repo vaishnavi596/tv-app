@@ -1,0 +1,47 @@
+{
+  "note": "Only official, free apps/sites. Nothing is downloaded or re-streamed by this hub; each tile just opens the owner's own app or site.",
+  "categories": [
+    {"id": "news", "name": "भारतीय न्यूज़", "icon": "NEWSPAPER", "tiles": [
+      {"name": "Aaj Tak LIVE", "url": "https://www.youtube.com/@aajtak/live", "tag": "YouTube • फ्री"},
+      {"name": "ABP News LIVE", "url": "https://www.youtube.com/@ABPNEWS/live", "tag": "YouTube • फ्री"},
+      {"name": "NDTV India LIVE", "url": "https://www.youtube.com/@NDTVIndia/live", "tag": "YouTube • फ्री"},
+      {"name": "India TV LIVE", "url": "https://www.youtube.com/@indiatv/live", "tag": "YouTube • फ्री"},
+      {"name": "Zee News LIVE", "url": "https://www.youtube.com/@ZeeNews/live", "tag": "YouTube • फ्री"},
+      {"name": "News18 India LIVE", "url": "https://www.youtube.com/@News18India/live", "tag": "YouTube • फ्री"},
+      {"name": "DD News", "url": "https://ddnews.gov.in/", "tag": "सरकारी • फ्री"},
+      {"name": "CNBC-TV18", "url": "https://www.youtube.com/@CNBCTV18/live", "tag": "बाज़ार • फ्री"}
+    ]},
+    {"id": "movies", "name": "इंग्लिश मूवी", "icon": "MOVIE", "tiles": [
+      {"name": "YouTube Free Movies", "url": "https://www.youtube.com/feed/storefront?bp=ugUGCgRuAAAA", "tag": "विज्ञापन के साथ फ्री"},
+      {"name": "Amazon MX Player", "url": "https://www.mxplayer.in/", "tag": "फ्री • विज्ञापन"},
+      {"name": "JioHotstar", "url": "https://www.hotstar.com/in", "tag": "कुछ फ्री"},
+      {"name": "Pluto TV", "url": "https://pluto.tv/", "tag": "फ्री (देश अनुसार)"},
+      {"name": "Plex Free", "url": "https://watch.plex.tv/", "tag": "फ्री (देश अनुसार)"},
+      {"name": "Internet Archive Films", "url": "https://archive.org/details/movies", "tag": "पब्लिक डोमेन"}
+    ]},
+    {"id": "cartoon", "name": "कार्टून", "icon": "CHILD_CARE", "tiles": [
+      {"name": "YouTube Kids", "url": "https://www.youtubekids.com/", "tag": "बच्चों के लिए • फ्री"},
+      {"name": "Chhota Bheem", "url": "https://www.youtube.com/@GreenGoldTV", "tag": "आधिकारिक चैनल"},
+      {"name": "Cartoon Network India", "url": "https://www.youtube.com/@CartoonNetworkIndia", "tag": "आधिकारिक चैनल"},
+      {"name": "Pogo", "url": "https://www.youtube.com/@PogoChannel", "tag": "आधिकारिक चैनल"},
+      {"name": "Disney Hotstar Kids", "url": "https://www.hotstar.com/in/kids", "tag": "कुछ फ्री"},
+      {"name": "Motu Patlu", "url": "https://www.youtube.com/@MotuPatluOfficial", "tag": "आधिकारिक चैनल"}
+    ]},
+    {"id": "sports", "name": "स्पोर्ट्स", "icon": "SPORTS_CRICKET", "tiles": [
+      {"name": "JioHotstar Sports", "url": "https://www.hotstar.com/in/sports", "tag": "कुछ फ्री"},
+      {"name": "Sony LIV", "url": "https://www.sonyliv.com/sports", "tag": "कुछ फ्री"},
+      {"name": "DD Sports", "url": "https://www.youtube.com/@DDSports", "tag": "सरकारी • फ्री"},
+      {"name": "ICC", "url": "https://www.youtube.com/@icc", "tag": "आधिकारिक चैनल"},
+      {"name": "Star Sports", "url": "https://www.youtube.com/@StarSportsIndia", "tag": "हाइलाइट्स • फ्री"},
+      {"name": "Cricbuzz", "url": "https://www.cricbuzz.com/", "tag": "स्कोर • फ्री"}
+    ]},
+    {"id": "romantic", "name": "रोमांटिक", "icon": "FAVORITE", "tiles": [
+      {"name": "T-Series", "url": "https://www.youtube.com/@tseries", "tag": "गाने • फ्री"},
+      {"name": "Zee Music", "url": "https://www.youtube.com/@zeemusiccompany", "tag": "गाने • फ्री"},
+      {"name": "Zee5", "url": "https://www.zee5.com/", "tag": "कुछ फ्री"},
+      {"name": "MX Player रोमांस", "url": "https://www.mxplayer.in/", "tag": "फ्री • विज्ञापन"},
+      {"name": "YouTube Movies", "url": "https://www.youtube.com/feed/storefront?bp=ugUGCgRuAAAA", "tag": "कुछ फ्री"},
+      {"name": "Saregama", "url": "https://www.youtube.com/@saregama", "tag": "पुराने गाने • फ्री"}
+    ]}
+  ]
+}

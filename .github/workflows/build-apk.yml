@@ -1,0 +1,35 @@
+name: Build TV Hub APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: '3.24.5', channel: stable, cache: true}
+      - name: Check sources
+        run: |
+          python3 -c "import ast,json;ast.parse(open('src/main.py').read());d=json.load(open('src/catalog.json'));print(sum(len(c['tiles']) for c in d['categories']),'tiles')"
+      - name: Build APK
+        run: |
+          python3 -m pip install -q 'flet==0.25.2'
+          flet build apk --project tv_hub --org com.tvhub --product "TV Hub" --build-number ${{ github.run_number }} --build-version 0.1.${{ github.run_number }} --output dist --verbose
+      - uses: actions/upload-artifact@v4
+        with: {name: tv-hub-apk, path: 'dist/**/*.apk'}
+      - name: Publish test release
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          APK=$(find dist -name '*.apk' | head -1)
+          cp "$APK" tv-hub.apk
+          gh release delete test-latest --yes --cleanup-tag || true
+          gh release create test-latest tv-hub.apk --prerelease --title "TV Hub test build ${{ github.run_number }}" --notes "Test APK"

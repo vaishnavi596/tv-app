@@ -1,0 +1,14 @@
+[project]
+name = "tv-hub"
+version = "0.1.0"
+dependencies = ["flet==0.25.2"]
+requires-python = ">=3.11"
+
+[tool.flet]
+product = "TV Hub"
+org = "com.tvhub"
+company = "TV Hub"
+
+[tool.flet.app]
+path = "src"
+module = "main"
