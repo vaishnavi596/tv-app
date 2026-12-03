@@ -3432,6 +3432,83 @@
           "lang": "hi"
         }
       ]
+    },
+    {
+      "id": "hindi_abroad",
+      "name": "विदेश से हिंदी चैनल",
+      "icon": "PUBLIC",
+      "tiles": [
+        {
+          "name": "Aaj Tak LIVE – Worldwide",
+          "url": "https://www.youtube.com/@aajtak/live",
+          "tag": "आधिकारिक YouTube • फ्री • विदेश में उपलब्ध",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "ABP News LIVE – Worldwide",
+          "url": "https://www.youtube.com/@ABPNEWS/live",
+          "tag": "आधिकारिक YouTube • फ्री",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "NDTV India LIVE – Worldwide",
+          "url": "https://www.youtube.com/@NDTVIndia/live",
+          "tag": "आधिकारिक YouTube • फ्री",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "India TV LIVE – Worldwide",
+          "url": "https://www.youtube.com/@indiatv/live",
+          "tag": "आधिकारिक YouTube • फ्री",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "Zee News LIVE – Worldwide",
+          "url": "https://www.youtube.com/@ZeeNews/live",
+          "tag": "आधिकारिक YouTube • फ्री",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "News18 India LIVE – Worldwide",
+          "url": "https://www.youtube.com/@News18India/live",
+          "tag": "आधिकारिक YouTube • फ्री",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "Republic Bharat LIVE – Worldwide",
+          "url": "https://www.youtube.com/@RepublicBharat/live",
+          "tag": "आधिकारिक YouTube • फ्री",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "TV9 Bharatvarsh LIVE – Worldwide",
+          "url": "https://www.youtube.com/@TV9Bharatvarsh/live",
+          "tag": "आधिकारिक YouTube • फ्री",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "Sansad TV LIVE",
+          "url": "https://www.youtube.com/@sansadtv/live",
+          "tag": "आधिकारिक • फ्री",
+          "age": 0,
+          "lang": "hi"
+        },
+        {
+          "name": "WAVES – Prasar Bharati",
+          "url": "https://wavespb.com/",
+          "tag": "सरकारी OTT • मुफ्त चैनल",
+          "age": 0,
+          "lang": "hi"
+        }
+      ]
     }
   ],
   "groups": [
@@ -3495,7 +3572,8 @@
         "w_me",
         "w_latam",
         "w_neigh",
-        "country_free"
+        "country_free",
+        "hindi_abroad"
       ]
     },
     {
