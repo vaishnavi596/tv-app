@@ -518,6 +518,234 @@
      "tag": "आधिकारिक चैनल"
     }
    ]
+  },
+  {
+   "id": "regional",
+   "name": "क्षेत्रीय न्यूज़",
+   "icon": "NEWSPAPER",
+   "tiles": [
+    {
+     "name": "ABP Majha (मराठी)",
+     "url": "https://www.youtube.com/results?search_query=ABP%20Majha%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "TV9 Marathi",
+     "url": "https://www.youtube.com/results?search_query=TV9%20Marathi%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "ABP Ananda (বাংলা)",
+     "url": "https://www.youtube.com/results?search_query=ABP%20Ananda%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "TV9 Gujarati",
+     "url": "https://www.youtube.com/results?search_query=TV9%20Gujarati%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Sun News (தமிழ்)",
+     "url": "https://www.youtube.com/results?search_query=Sun%20News%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Polimer News",
+     "url": "https://www.youtube.com/results?search_query=Polimer%20News%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "TV9 Telugu",
+     "url": "https://www.youtube.com/results?search_query=TV9%20Telugu%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "NTV Telugu",
+     "url": "https://www.youtube.com/results?search_query=NTV%20Telugu%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Asianet News (മലയാളം)",
+     "url": "https://www.youtube.com/results?search_query=Asianet%20News%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Public TV (ಕನ್ನಡ)",
+     "url": "https://www.youtube.com/results?search_query=Public%20TV%20Kannada%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "News18 Bihar Jharkhand",
+     "url": "https://www.youtube.com/results?search_query=News18%20Bihar%20Jharkhand%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Zee Rajasthan",
+     "url": "https://www.youtube.com/results?search_query=Zee%20Rajasthan%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "News18 MP Chhattisgarh",
+     "url": "https://www.youtube.com/results?search_query=News18%20MP%20Chhattisgarh%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "News18 UP Uttarakhand",
+     "url": "https://www.youtube.com/results?search_query=News18%20UP%20Uttarakhand%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Punjab Kesari TV",
+     "url": "https://www.youtube.com/results?search_query=Punjab%20Kesari%20TV%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Jan TV",
+     "url": "https://www.youtube.com/results?search_query=Jan%20TV%20live",
+     "tag": "YouTube खोज • फ्री"
+    }
+   ]
+  },
+  {
+   "id": "bhakti",
+   "name": "भक्ति",
+   "icon": "TEMPLE_HINDU",
+   "tiles": [
+    {
+     "name": "Aastha Channel",
+     "url": "https://www.youtube.com/results?search_query=Aastha%20TV%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Sadhna TV",
+     "url": "https://www.youtube.com/results?search_query=Sadhna%20TV%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Shemaroo Bhakti",
+     "url": "https://www.youtube.com/results?search_query=Shemaroo%20Bhakti",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "T-Series Bhakti Sagar",
+     "url": "https://www.youtube.com/results?search_query=T-Series%20Bhakti%20Sagar",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Sanskar TV",
+     "url": "https://www.youtube.com/results?search_query=Sanskar%20TV%20live",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Hanuman Chalisa",
+     "url": "https://www.youtube.com/results?search_query=Hanuman%20Chalisa%20official",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Mahabharat (Star)",
+     "url": "https://www.youtube.com/results?search_query=Mahabharat%20full%20episodes%20official",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Ramayan (Ramanand Sagar)",
+     "url": "https://www.youtube.com/results?search_query=Ramayan%20Ramanand%20Sagar%20official",
+     "tag": "YouTube खोज • फ्री"
+    }
+   ]
+  },
+  {
+   "id": "hindi_movies",
+   "name": "हिंदी फिल्म/कॉमेडी",
+   "icon": "MOVIE",
+   "tiles": [
+    {
+     "name": "Shemaroo Movies",
+     "url": "https://www.youtube.com/results?search_query=Shemaroo%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Goldmines",
+     "url": "https://www.youtube.com/results?search_query=Goldmines%20full%20movie%20official",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Ultra Movie Parlour",
+     "url": "https://www.youtube.com/results?search_query=Ultra%20Movie%20Parlour%20full%20movie",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Tips Films",
+     "url": "https://www.youtube.com/results?search_query=Tips%20Films%20full%20movie",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Zee Cinema",
+     "url": "https://www.youtube.com/results?search_query=Zee%20Cinema%20full%20movie",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Pen Movies",
+     "url": "https://www.youtube.com/results?search_query=Pen%20Movies%20full%20movie",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "The Viral Fever (TVF)",
+     "url": "https://www.youtube.com/results?search_query=TVF%20official",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Comedy Nights",
+     "url": "https://www.youtube.com/results?search_query=best%20comedy%20shows%20official",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Tarak Mehta",
+     "url": "https://www.youtube.com/results?search_query=Taarak%20Mehta%20Ka%20Ooltah%20Chashmah%20official",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Old Classic Songs",
+     "url": "https://www.youtube.com/results?search_query=Saregama%20old%20classic%20songs%20official",
+     "tag": "YouTube खोज • फ्री"
+    }
+   ]
+  },
+  {
+   "id": "kids_edu",
+   "name": "बच्चे: पढ़ाई",
+   "icon": "SCHOOL",
+   "tiles": [
+    {
+     "name": "Khan Academy Hindi",
+     "url": "https://www.youtube.com/results?search_query=Khan%20Academy%20Hindi",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Vedantu Kids",
+     "url": "https://www.youtube.com/results?search_query=Vedantu%20kids",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "ChuChu TV",
+     "url": "https://www.youtube.com/results?search_query=ChuChu%20TV%20official",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Kids Hut Hindi",
+     "url": "https://www.youtube.com/results?search_query=Kids%20Hut%20Hindi",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Pinkfong",
+     "url": "https://www.youtube.com/results?search_query=Pinkfong%20official",
+     "tag": "YouTube खोज • फ्री"
+    },
+    {
+     "name": "Bheem Bedtime Stories",
+     "url": "https://www.youtube.com/results?search_query=Chhota%20Bheem%20official",
+     "tag": "YouTube खोज • फ्री"
+    }
+   ]
   }
  ]
 }
