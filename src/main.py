@@ -58,9 +58,21 @@ def write_json(name, obj):
         pass
 
 
+def load_data():
+    return read_json(STORE / "catalog.json") or read_json(HERE / "catalog.json") or {}
+
+
 def load_catalog():
-    d = read_json(STORE / "catalog.json") or read_json(HERE / "catalog.json")
-    return (d or {}).get("categories", [])
+    return load_data().get("categories", [])
+
+
+def groups_from(data, cats):
+    g = [(x["name"], x["ids"]) for x in data.get("groups", [])] or list(GROUPS)
+    used = {i for _, ids in g for i in ids}
+    rest = [c["id"] for c in cats if c["id"] not in used]
+    if rest:
+        g.append(("अन्य", rest))
+    return g
 
 
 def fetch(name):
@@ -107,6 +119,7 @@ def tkey(t):
 
 def app(page: ft.Page):
     cats = load_catalog()
+    groups = groups_from(load_data(), cats)
     page.title = "TV Hub"
     page.bgcolor = BG
     page.padding = 10
@@ -159,14 +172,14 @@ def app(page: ft.Page):
                                            if q in t["name"].lower() or q in t.get("tag", "").lower()]}
 
     def group_names():
-        return ["मेरे"] + [g[0] for g in GROUPS]
+        return ["मेरे"] + [g[0] for g in groups]
 
     def subcats():
         if st["q"].strip():
             return [virtual("search")]
         if st["g"] == 0:
             return [virtual("fav"), virtual("recent"), virtual("mine")]
-        ids = GROUPS[st["g"] - 1][1]
+        ids = groups[st["g"] - 1][1]
         out = []
         for cid in ids:
             for c in cats:
@@ -493,6 +506,7 @@ def app(page: ft.Page):
             if d.get("categories"):
                 write_json("catalog.json", d)
                 cats[:] = d["categories"]
+                groups[:] = groups_from(d, cats)
                 msg.append("सूची अपडेट ✓ (%d टाइल)" % sum(len(c["tiles"]) for c in cats))
         except Exception as ex:
             msg.append("सूची अपडेट नहीं हुई (%s)" % type(ex).__name__)

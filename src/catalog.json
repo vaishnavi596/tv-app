@@ -1055,6 +1055,41 @@
      "tag": "US • फ्री",
      "age": 16,
      "lang": "en"
+    },
+    {
+     "name": "Sling Freestream",
+     "url": "https://www.sling.com/freestream",
+     "tag": "US • फ्री",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "LG Channels",
+     "url": "https://lgchannels.com/",
+     "tag": "फ्री लाइव TV",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Google TV Freeplay",
+     "url": "https://tv.google/",
+     "tag": "फ्री लाइव TV",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Fandango at Home Free",
+     "url": "https://www.fandangoathome.com/free",
+     "tag": "फ्री मूवी",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Crunchyroll Free",
+     "url": "https://www.crunchyroll.com/",
+     "tag": "एनीमे • विज्ञापन",
+     "age": 13,
+     "lang": "en"
     }
    ]
   },
@@ -3030,6 +3065,468 @@
      "age": 0,
      "lang": "any"
     }
+   ]
+  },
+  {
+   "id": "social",
+   "name": "सोशल/मैसेज",
+   "icon": "CHAT",
+   "tiles": [
+    {
+     "name": "WhatsApp Web",
+     "url": "https://web.whatsapp.com/",
+     "tag": "अपने अकाउंट से लॉगिन",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Telegram Web",
+     "url": "https://web.telegram.org/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Instagram",
+     "url": "https://www.instagram.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Facebook",
+     "url": "https://www.facebook.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Messenger",
+     "url": "https://www.messenger.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "X (Twitter)",
+     "url": "https://x.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Threads",
+     "url": "https://www.threads.net/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Snapchat",
+     "url": "https://www.snapchat.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "LinkedIn",
+     "url": "https://www.linkedin.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Pinterest",
+     "url": "https://www.pinterest.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Reddit",
+     "url": "https://www.reddit.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Discord",
+     "url": "https://discord.com/app",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Quora",
+     "url": "https://www.quora.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Yahoo",
+     "url": "https://www.yahoo.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Yahoo Mail",
+     "url": "https://mail.yahoo.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Gmail",
+     "url": "https://mail.google.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Google",
+     "url": "https://www.google.com/",
+     "tag": "सर्च",
+     "age": 0,
+     "lang": "any"
+    },
+    {
+     "name": "Bing",
+     "url": "https://www.bing.com/",
+     "tag": "सर्च",
+     "age": 0,
+     "lang": "any"
+    },
+    {
+     "name": "Wikipedia",
+     "url": "https://www.wikipedia.org/",
+     "tag": "फ्री ज्ञान",
+     "age": 0,
+     "lang": "any"
+    },
+    {
+     "name": "Google Maps",
+     "url": "https://maps.google.com/",
+     "tag": "नक्शा",
+     "age": 0,
+     "lang": "any"
+    },
+    {
+     "name": "Google Drive",
+     "url": "https://drive.google.com/",
+     "tag": "लॉगिन चाहिए",
+     "age": 0,
+     "lang": "any"
+    }
+   ]
+  },
+  {
+   "id": "newssites",
+   "name": "न्यूज़ साइट/ऐप",
+   "icon": "NEWSPAPER",
+   "tiles": [
+    {
+     "name": "Dailyhunt",
+     "url": "https://m.dailyhunt.in/",
+     "tag": "न्यूज़ + लाइव TV",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "InShorts",
+     "url": "https://inshorts.com/",
+     "tag": "60 शब्द की ख़बरें",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Google News",
+     "url": "https://news.google.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "any"
+    },
+    {
+     "name": "Dainik Bhaskar",
+     "url": "https://www.bhaskar.com/",
+     "tag": "हिंदी",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "Amar Ujala",
+     "url": "https://www.amarujala.com/",
+     "tag": "हिंदी",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "Dainik Jagran",
+     "url": "https://www.jagran.com/",
+     "tag": "हिंदी",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "Navbharat Times",
+     "url": "https://navbharattimes.indiatimes.com/",
+     "tag": "हिंदी",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "Aaj Tak (साइट)",
+     "url": "https://www.aajtak.in/",
+     "tag": "हिंदी",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "NDTV",
+     "url": "https://www.ndtv.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Times of India",
+     "url": "https://timesofindia.indiatimes.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Hindustan Times",
+     "url": "https://www.hindustantimes.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "The Hindu",
+     "url": "https://www.thehindu.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Indian Express",
+     "url": "https://indianexpress.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "BBC Hindi",
+     "url": "https://www.bbc.com/hindi",
+     "tag": "हिंदी",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "BBC News",
+     "url": "https://www.bbc.com/news",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Yahoo News",
+     "url": "https://news.yahoo.com/",
+     "tag": "फ्री",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "PIB (सरकार)",
+     "url": "https://pib.gov.in/",
+     "tag": "सरकारी",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "Prasar Bharati News on AIR",
+     "url": "https://newsonair.gov.in/",
+     "tag": "सरकारी",
+     "age": 0,
+     "lang": "hi"
+    }
+   ]
+  },
+  {
+   "id": "livetv_app",
+   "name": "भारत लाइव TV ऐप",
+   "icon": "LIVE_TV",
+   "tiles": [
+    {
+     "name": "WAVES (Prasar Bharati)",
+     "url": "https://www.waves.pbs.in/",
+     "tag": "सरकारी OTT • फ्री",
+     "age": 0,
+     "lang": "hi"
+    },
+    {
+     "name": "Dailyhunt Live TV",
+     "url": "https://m.dailyhunt.in/",
+     "tag": "130+ फ्री चैनल",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "JioTV",
+     "url": "https://www.jio.com/jiotv",
+     "tag": "कुछ फ्री",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "Airtel Xstream",
+     "url": "https://www.airtelxstream.in/",
+     "tag": "कुछ फ्री",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "Sun NXT",
+     "url": "https://www.sunnxt.com/",
+     "tag": "कुछ फ्री",
+     "age": 13,
+     "lang": "reg"
+    },
+    {
+     "name": "Aha (तेलुगु)",
+     "url": "https://www.aha.video/",
+     "tag": "कुछ फ्री",
+     "age": 13,
+     "lang": "reg"
+    },
+    {
+     "name": "TVF Play",
+     "url": "https://tvfplay.com/",
+     "tag": "फ्री शो",
+     "age": 16,
+     "lang": "hi"
+    },
+    {
+     "name": "Lionsgate Play",
+     "url": "https://www.lionsgateplay.com/",
+     "tag": "कुछ फ्री",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Eros Now",
+     "url": "https://erosnow.com/",
+     "tag": "कुछ फ्री",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "Hungama",
+     "url": "https://www.hungama.com/",
+     "tag": "कुछ फ्री",
+     "age": 13,
+     "lang": "hi"
+    },
+    {
+     "name": "DD Free Dish",
+     "url": "https://ddfreedish.in/",
+     "tag": "सरकारी जानकारी",
+     "age": 0,
+     "lang": "hi"
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "न्यूज़",
+   "ids": [
+    "news",
+    "regional",
+    "newssites"
+   ]
+  },
+  {
+   "name": "फिल्म/शो",
+   "ids": [
+    "movies",
+    "hindi_movies",
+    "romantic",
+    "world_tv",
+    "livetv_app"
+   ]
+  },
+  {
+   "name": "बच्चे",
+   "ids": [
+    "cartoon",
+    "kids_edu"
+   ]
+  },
+  {
+   "name": "खेल",
+   "ids": [
+    "sports",
+    "w_sports"
+   ]
+  },
+  {
+   "name": "संगीत/ऑडियो",
+   "ids": [
+    "music",
+    "bhakti",
+    "radio",
+    "podcast",
+    "reels"
+   ]
+  },
+  {
+   "name": "ज्ञान",
+   "ids": [
+    "know",
+    "w_docs"
+   ]
+  },
+  {
+   "name": "सोशल",
+   "ids": [
+    "social"
+   ]
+  },
+  {
+   "name": "दुनिया",
+   "ids": [
+    "world_news",
+    "w_us",
+    "w_eu",
+    "w_asia",
+    "w_me",
+    "w_latam",
+    "w_neigh",
+    "country_free"
    ]
   }
  ]
