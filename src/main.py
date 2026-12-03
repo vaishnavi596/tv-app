@@ -51,7 +51,7 @@ def main(page: ft.Page):
     page.bgcolor = BG
     page.padding = 10
     page.theme_mode = ft.ThemeMode.DARK
-    st = {"c": 0, "t": 0, "zone": "grid"}
+    st = {"c": 0, "t": 0, "zone": "grid", "age": 16}
     health = {}  # url -> status
     cat_row = ft.Row(spacing=8, scroll=ft.ScrollMode.AUTO)
     grid = ft.Column(spacing=10, expand=True, scroll=ft.ScrollMode.AUTO)
@@ -64,8 +64,18 @@ def main(page: ft.Page):
     cat_boxes, tile_boxes, tag_texts = [], [], []
     last_report = {"text": ""}
 
+    def ok_age(t):
+        return t.get("age", 16) <= st["age"]
+
+    def vcats():
+        return [c for c in cats if any(ok_age(t) for t in c["tiles"])]
+
     def cur_tiles():
-        return cats[st["c"]]["tiles"] if cats else []
+        v = vcats()
+        if not v:
+            return []
+        st["c"] = min(st["c"], len(v) - 1)
+        return [t for t in v[st["c"]]["tiles"] if ok_age(t)]
 
     def paint():
         for i, b in enumerate(cat_boxes):
@@ -81,11 +91,12 @@ def main(page: ft.Page):
 
     def tag_for(t):
         s = health.get(t["url"])
-        return (MARK.get(s, "") + t.get("tag", "")), (MCOL.get(s, DIM))
+        a = t.get("age", 16)
+        return (MARK.get(s, "") + ("%d+ " % a if a else "") + t.get("tag", "")), (MCOL.get(s, DIM))
 
     def build_cats():
         cat_boxes.clear()
-        for i, c in enumerate(cats):
+        for i, c in enumerate(vcats()):
             cat_boxes.append(ft.Container(
                 content=ft.Text(c["name"], size=15, weight=ft.FontWeight.BOLD, color=TXT),
                 padding=ft.padding.symmetric(horizontal=14, vertical=10), border_radius=20,
@@ -141,8 +152,8 @@ def main(page: ft.Page):
     def move(dx, dy):
         n = len(cur_tiles())
         if st["zone"] == "cat":
-            if dx and cats:
-                st["c"] = (st["c"] + dx) % len(cats)
+            if dx and vcats():
+                st["c"] = (st["c"] + dx) % len(vcats())
                 st["t"] = 0
                 build_grid()
             elif dy > 0 and n:
@@ -180,7 +191,6 @@ def main(page: ft.Page):
             if d.get("categories"):
                 (STORE / "catalog.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
                 cats[:] = d["categories"]
-                st["c"] = min(st["c"], len(cats) - 1)
                 build_cats()
                 build_grid()
                 msg.append("सूची अपडेट ✓ (%d टाइल)" % sum(len(c["tiles"]) for c in cats))
@@ -245,6 +255,24 @@ def main(page: ft.Page):
         report_wrap.visible = not report_wrap.visible
         page.update()
 
+    age_boxes = []
+
+    def set_age(a):
+        st["age"], st["c"], st["t"] = a, 0, 0
+        build_cats()
+        build_grid()
+        for (v, b) in age_boxes:
+            b.bgcolor = SEL if v == a else CARD
+            b.content.color = "#000000" if v == a else TXT
+        paint()
+
+    for lab, v in (("16 तक", 16), ("13 तक", 13), ("7 तक", 7), ("सभी उम्र", 0)):
+        bx = ft.Container(ft.Text(lab, size=12, weight=ft.FontWeight.BOLD, color="#000000" if v == 16 else TXT),
+                          padding=ft.padding.symmetric(horizontal=10, vertical=6), border_radius=14,
+                          bgcolor=SEL if v == 16 else CARD, on_click=lambda e, v=v: set_age(v))
+        age_boxes.append((v, bx))
+    age_row = ft.Row([ft.Text("उम्र:", size=12, color=DIM)] + [b for _, b in age_boxes], spacing=6, wrap=True)
+
     def btn(label, fn, w=56):
         return ft.Container(ft.Text(label, size=18 if len(label) < 3 else 13, color=TXT, weight=ft.FontWeight.BOLD),
                             width=w, height=44, alignment=ft.alignment.center,
@@ -260,7 +288,7 @@ def main(page: ft.Page):
 
     page.add(ft.SafeArea(ft.Column([
         ft.Text("TV Hub", size=20, weight=ft.FontWeight.BOLD, color=SEL),
-        cat_row, grid, status, report_wrap,
+        cat_row, age_row, grid, status, report_wrap,
         ft.Text("सिर्फ़ आधिकारिक फ्री ऐप/साइट खुलती हैं। हब में कुछ डाउनलोड या स्ट्रीम नहीं होता।",
                 size=10, color=DIM),
         tools, remote,
