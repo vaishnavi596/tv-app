@@ -1,20 +1,20 @@
 """TV Hub: category-wise tiles that open official free apps/sites.
-Nothing is downloaded or re-streamed here. D-pad / keyboard friendly.
-OTA: catalog.json + health.json are refreshed from GitHub at start (no reinstall).
-Doctor: "जाँच" button tests every link from THIS device's network and reports."""
+Nothing is downloaded or re-streamed here. Groups, search, favourites, recent,
+kids mode, language/age filters, own links, OTA catalog, link doctor."""
 import json
 import os
 import pathlib
 import tempfile
 import threading
 import time
+import traceback
 import urllib.request
 
 import flet as ft
 
 try:
     import check_links
-except Exception:  # keep the app usable even if the helper is missing
+except Exception:
     check_links = None
 
 HERE = pathlib.Path(__file__).parent
@@ -25,6 +25,19 @@ BG, CARD, SEL, TXT, DIM = "#0d1117", "#1b2230", "#ffb300", "#ffffff", "#9aa4b2"
 GOOD, WARN, BAD = "#3fb950", "#d29922", "#f85149"
 MARK = {"ok": "✓ ", "warn": "? ", "down": "✗ "}
 MCOL = {"ok": GOOD, "warn": WARN, "down": BAD}
+HIDE_AFTER_FAILS = 6  # server doctor runs every 6h -> ~1.5 days of failures
+
+GROUPS = [
+    ("न्यूज़", ["news", "regional"]),
+    ("फिल्म/शो", ["movies", "hindi_movies", "romantic", "world_tv"]),
+    ("बच्चे", ["cartoon", "kids_edu"]),
+    ("खेल", ["sports", "w_sports"]),
+    ("संगीत/ऑडियो", ["music", "bhakti", "radio", "podcast", "reels"]),
+    ("ज्ञान", ["know", "w_docs"]),
+    ("दुनिया", ["world_news", "w_us", "w_eu", "w_asia", "w_me", "w_latam", "w_neigh", "country_free"]),
+]
+LANGS = [("सभी भाषा", "all"), ("हिंदी", "hi"), ("अंग्रेज़ी", "en"), ("क्षेत्रीय/अन्य", "reg")]
+AGES = [("16 तक", 16), ("13 तक", 13), ("7 तक", 7), ("सभी उम्र", 0)]
 
 
 def read_json(path):
@@ -32,6 +45,13 @@ def read_json(path):
         return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     except Exception:
         return None
+
+
+def write_json(name, obj):
+    try:
+        (STORE / name).write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
 
 
 def load_catalog():
@@ -45,63 +65,131 @@ def fetch(name):
         return json.loads(r.read().decode("utf-8"))
 
 
-def main(page: ft.Page):
+def tkey(t):
+    return t["name"] + "|" + t["url"]
+
+
+def app(page: ft.Page):
     cats = load_catalog()
     page.title = "TV Hub"
     page.bgcolor = BG
     page.padding = 10
     page.theme_mode = ft.ThemeMode.DARK
-    st = {"c": 0, "t": 0, "zone": "grid", "age": 16}
-    health = {}  # url -> status
-    cat_row = ft.Row(spacing=8, scroll=ft.ScrollMode.AUTO)
+    st = {"g": 0, "c": 0, "t": 0, "zone": "grid", "age": 16, "lang": "all", "kids": False, "q": ""}
+    health, hfails = {}, {}
+    favs = list(read_json(STORE / "favs.json") or [])
+    recent = list(read_json(STORE / "recent.json") or [])
+    mine = list(read_json(STORE / "mine.json") or [])
+    last_report = {"text": ""}
+
+    group_row = ft.Row(spacing=6, scroll=ft.ScrollMode.AUTO)
+    sub_row = ft.Row(spacing=6, scroll=ft.ScrollMode.AUTO)
     grid = ft.Column(spacing=10, expand=True, scroll=ft.ScrollMode.AUTO)
     status = ft.Text("", color=DIM, size=12)
     report_box = ft.Text("", size=11, color=TXT, selectable=True)
-    report_wrap = ft.Container(report_box, visible=False, bgcolor=CARD, border_radius=10,
-                               padding=10, height=200)
-    report_col = ft.Column([report_box], scroll=ft.ScrollMode.AUTO)
-    report_wrap.content = report_col
-    cat_boxes, tile_boxes, tag_texts = [], [], []
-    last_report = {"text": ""}
+    report_wrap = ft.Container(ft.Column([report_box], scroll=ft.ScrollMode.AUTO), visible=False,
+                               bgcolor=CARD, border_radius=10, padding=10, height=200)
+    group_boxes, sub_boxes, tile_boxes, tag_texts = [], [], [], []
+    age_boxes, lang_boxes = [], []
 
-    def ok_age(t):
-        return t.get("age", 16) <= st["age"]
+    # ---------- data helpers ----------
+    def all_tiles():
+        d = {}
+        for c in cats:
+            for t in c["tiles"]:
+                d[tkey(t)] = t
+        for t in mine:
+            d[tkey(t)] = t
+        return d
 
-    def vcats():
-        return [c for c in cats if any(ok_age(t) for t in c["tiles"])]
+    def tile_ok(t):
+        if hfails.get(t["url"], 0) >= HIDE_AFTER_FAILS:
+            return False
+        if t.get("age", 16) > st["age"]:
+            return False
+        lg = t.get("lang", "any")
+        return st["lang"] == "all" or lg in ("any", st["lang"])
+
+    def virtual(cid):
+        at = all_tiles()
+        if cid == "fav":
+            return {"name": "⭐ पसंदीदा", "tiles": [at[k] for k in favs if k in at]}
+        if cid == "recent":
+            return {"name": "🕘 हाल में", "tiles": [at[k] for k in reversed(recent) if k in at]}
+        if cid == "mine":
+            return {"name": "➕ मेरे लिंक", "tiles": list(mine)}
+        q = st["q"].strip().lower()
+        return {"name": "🔍 खोज", "tiles": [t for t in at.values()
+                                           if q in t["name"].lower() or q in t.get("tag", "").lower()]}
+
+    def group_names():
+        return ["मेरे"] + [g[0] for g in GROUPS]
+
+    def subcats():
+        if st["q"].strip():
+            return [virtual("search")]
+        if st["g"] == 0:
+            return [virtual("fav"), virtual("recent"), virtual("mine")]
+        ids = GROUPS[st["g"] - 1][1]
+        out = []
+        for cid in ids:
+            for c in cats:
+                if c["id"] == cid and any(tile_ok(t) for t in c["tiles"]):
+                    out.append(c)
+        return out
 
     def cur_tiles():
-        v = vcats()
-        if not v:
+        sc = subcats()
+        if not sc:
             return []
-        st["c"] = min(st["c"], len(v) - 1)
-        return [t for t in v[st["c"]]["tiles"] if ok_age(t)]
+        st["c"] = min(st["c"], len(sc) - 1)
+        return [t for t in sc[st["c"]]["tiles"] if tile_ok(t)]
 
+    def tag_for(t):
+        s = health.get(t["url"])
+        a = t.get("age", 16)
+        return (MARK.get(s, "") + ("%d+ " % a if a else "") + t.get("tag", "")), MCOL.get(s, DIM)
+
+    # ---------- painting ----------
     def paint():
-        for i, b in enumerate(cat_boxes):
-            on = i == st["c"]
+        for i, b in enumerate(group_boxes):
+            on = i == st["g"] and not st["q"].strip()
             b.bgcolor = SEL if on else CARD
+            b.content.color = "#000000" if on else TXT
+        for i, b in enumerate(sub_boxes):
+            on = i == st["c"]
+            b.bgcolor = SEL if on else "#2a3345"
             b.border = ft.border.all(3, SEL if (on and st["zone"] == "cat") else "transparent")
             b.content.color = "#000000" if on else TXT
         for i, b in enumerate(tile_boxes):
             on = st["zone"] == "grid" and i == st["t"]
             b.border = ft.border.all(4, SEL if on else "transparent")
             b.scale = 1.04 if on else 1.0
+        for v, b in age_boxes:
+            b.bgcolor = SEL if v == st["age"] else CARD
+            b.content.color = "#000000" if v == st["age"] else TXT
+        for v, b in lang_boxes:
+            b.bgcolor = SEL if v == st["lang"] else CARD
+            b.content.color = "#000000" if v == st["lang"] else TXT
         page.update()
 
-    def tag_for(t):
-        s = health.get(t["url"])
-        a = t.get("age", 16)
-        return (MARK.get(s, "") + ("%d+ " % a if a else "") + t.get("tag", "")), (MCOL.get(s, DIM))
+    def build_groups():
+        group_boxes.clear()
+        for i, n in enumerate(group_names()):
+            group_boxes.append(ft.Container(
+                ft.Text(n, size=14, weight=ft.FontWeight.BOLD, color=TXT),
+                padding=ft.padding.symmetric(horizontal=12, vertical=8), border_radius=18,
+                bgcolor=CARD, on_click=lambda e, i=i: pick_group(i)))
+        group_row.controls = group_boxes
 
-    def build_cats():
-        cat_boxes.clear()
-        for i, c in enumerate(vcats()):
-            cat_boxes.append(ft.Container(
-                content=ft.Text(c["name"], size=15, weight=ft.FontWeight.BOLD, color=TXT),
-                padding=ft.padding.symmetric(horizontal=14, vertical=10), border_radius=20,
-                bgcolor=CARD, on_click=lambda e, i=i: pick_cat(i)))
-        cat_row.controls = cat_boxes
+    def build_subs():
+        sub_boxes.clear()
+        for i, c in enumerate(subcats()):
+            sub_boxes.append(ft.Container(
+                ft.Text(c["name"], size=12, weight=ft.FontWeight.BOLD, color=TXT),
+                padding=ft.padding.symmetric(horizontal=10, vertical=6), border_radius=14,
+                bgcolor="#2a3345", on_click=lambda e, i=i: pick_sub(i)))
+        sub_row.controls = sub_boxes
 
     def build_grid():
         tile_boxes.clear()
@@ -110,37 +198,75 @@ def main(page: ft.Page):
         tiles = cur_tiles()
         for i, t in enumerate(tiles):
             txt, col = tag_for(t)
+            star = "⭐ " if tkey(t) in favs else ""
             tg = ft.Text(txt, size=10, color=col, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
             tag_texts.append(tg)
             tile_boxes.append(ft.Container(
                 content=ft.Column([
-                    ft.Text(t["name"], size=13, weight=ft.FontWeight.BOLD, color=TXT, max_lines=2, overflow=ft.TextOverflow.ELLIPSIS), tg,
+                    ft.Text(star + t["name"], size=13, weight=ft.FontWeight.BOLD, color=TXT,
+                            max_lines=2, overflow=ft.TextOverflow.ELLIPSIS), tg,
                 ], alignment=ft.MainAxisAlignment.CENTER, spacing=4),
                 bgcolor=CARD, border_radius=12, padding=8, height=84,
                 expand=True, animate_scale=120,
-                on_click=lambda e, i=i: open_tile(i)))
+                on_click=lambda e, i=i: open_tile(i),
+                on_long_press=lambda e, i=i: toggle_fav(i)))
         for r in range(0, len(tile_boxes), COLS):
             row = tile_boxes[r:r + COLS]
             while len(row) < COLS:
                 row = row + [ft.Container(expand=True)]
             grid.controls.append(ft.Row(row, spacing=10))
+        if not tiles:
+            grid.controls.append(ft.Text("यहाँ कुछ नहीं है। (फ़िल्टर बदलिए, या टाइल को देर तक दबाकर ⭐ बनाइए)",
+                                         size=12, color=DIM))
         st["t"] = min(st["t"], max(0, len(tiles) - 1))
+
+    def rebuild(reset=True):
+        if reset:
+            st["c"], st["t"] = 0, 0
+        build_groups()
+        build_subs()
+        build_grid()
+        paint()
 
     def refresh_tags():
         for t, tg in zip(cur_tiles(), tag_texts):
             tg.value, tg.color = tag_for(t)
 
-    def pick_cat(i):
+    # ---------- actions ----------
+    def pick_group(i):
+        st["g"], st["q"] = i, ""
+        search.value = ""
+        rebuild()
+
+    def pick_sub(i):
         st["c"], st["t"] = i, 0
         build_grid()
         paint()
 
+    def set_age(a):
+        st["age"] = a
+        rebuild()
+
+    def set_lang(v):
+        st["lang"] = v
+        rebuild()
+
+    def on_search(e):
+        st["q"] = search.value or ""
+        rebuild()
+
     def open_tile(i):
         tiles = cur_tiles()
-        if not tiles:
+        if not tiles or i >= len(tiles):
             return
         st["t"], st["zone"] = i, "grid"
         t = tiles[i]
+        k = tkey(t)
+        if k in recent:
+            recent.remove(k)
+        recent.append(k)
+        del recent[:-30]
+        write_json("recent.json", recent)
         status.value = "खुल रहा है: " + t["name"]
         paint()
         try:
@@ -149,11 +275,27 @@ def main(page: ft.Page):
             status.value = "नहीं खुला: %s" % ex
             page.update()
 
+    def toggle_fav(i):
+        tiles = cur_tiles()
+        if not tiles or i >= len(tiles):
+            return
+        k = tkey(tiles[i])
+        if k in favs:
+            favs.remove(k)
+            status.value = "पसंदीदा से हटाया: " + tiles[i]["name"]
+        else:
+            favs.append(k)
+            status.value = "⭐ पसंदीदा में जोड़ा: " + tiles[i]["name"]
+        write_json("favs.json", favs)
+        build_grid()
+        paint()
+
     def move(dx, dy):
         n = len(cur_tiles())
         if st["zone"] == "cat":
-            if dx and vcats():
-                st["c"] = (st["c"] + dx) % len(vcats())
+            sc = subcats()
+            if dx and sc:
+                st["c"] = (st["c"] + dx) % len(sc)
                 st["t"] = 0
                 build_grid()
             elif dy > 0 and n:
@@ -179,51 +321,125 @@ def main(page: ft.Page):
         elif k == "Arrow Right": move(1, 0)
         elif k == "Arrow Up": move(0, -1)
         elif k == "Arrow Down": move(0, 1)
-        elif k in ("Enter", "Select", " "): ok()
+        elif k in ("Enter", "Select"): ok()
 
     page.on_keyboard_event = on_key
 
-    # ---- OTA: refresh catalog + server health in the background ----
+    # ---------- own link ----------
+    def add_link(e=None):
+        nm = ft.TextField(label="नाम", dense=True)
+        ur = ft.TextField(label="लिंक (https://…)", dense=True)
+
+        def save(ev):
+            u = (ur.value or "").strip()
+            n = (nm.value or "").strip()
+            if not n or not u.startswith("http"):
+                status.value = "नाम और https:// वाला लिंक चाहिए"
+                dlg.open = False
+                page.update()
+                return
+            mine.append({"name": n, "url": u, "tag": "मेरा लिंक", "age": 0, "lang": "any"})
+            write_json("mine.json", mine)
+            dlg.open = False
+            status.value = "जोड़ दिया (मेरे → ➕ मेरे लिंक में)"
+            rebuild(False)
+
+        dlg = ft.AlertDialog(title=ft.Text("अपना लिंक जोड़ें"), content=ft.Column([nm, ur], tight=True),
+                             actions=[ft.TextButton("सेव", on_click=save)])
+        page.open(dlg)
+
+    # ---------- kids mode (PIN) ----------
+    def pin_dialog(title, done):
+        pf = ft.TextField(label="4 अंक का PIN", password=True, keyboard_type=ft.KeyboardType.NUMBER,
+                          max_length=4, dense=True)
+
+        def go(ev):
+            v = (pf.value or "").strip()
+            dlg.open = False
+            page.update()
+            if len(v) == 4 and v.isdigit():
+                done(v)
+            else:
+                status.value = "PIN 4 अंक का होना चाहिए"
+                page.update()
+
+        dlg = ft.AlertDialog(title=ft.Text(title), content=pf, actions=[ft.TextButton("ठीक", on_click=go)])
+        page.open(dlg)
+
+    def apply_kids(on):
+        st["kids"] = on
+        if on:
+            st["age"], st["lang"] = 7, "all"
+        else:
+            st["age"] = 16
+        filters.visible = not on
+        tools.visible = not on
+        kids_btn.content.value = "बच्चे: चालू" if on else "बच्चे मोड"
+        kids_btn.bgcolor = GOOD if on else CARD
+        st["g"] = 3 if on else 0
+        rebuild()
+
+    def kids_click(e=None):
+        pin = (STORE / "pin.txt")
+        if not st["kids"]:
+            if pin.exists():
+                apply_kids(True)
+            else:
+                def setp(v):
+                    pin.write_text(v, encoding="utf-8")
+                    status.value = "PIN सेव हुआ — बच्चे मोड बंद करने के लिए यही PIN चाहिए"
+                    apply_kids(True)
+                pin_dialog("बच्चों के लिए नया PIN बनाइए", setp)
+        else:
+            def chk(v):
+                try:
+                    good = pin.read_text(encoding="utf-8").strip()
+                except Exception:
+                    good = ""
+                if v == good:
+                    apply_kids(False)
+                else:
+                    status.value = "गलत PIN"
+                    page.update()
+            pin_dialog("बच्चे मोड बंद करने का PIN", chk)
+
+    # ---------- OTA + doctor ----------
     def ota():
         msg = []
         try:
             d = fetch("catalog.json")
             if d.get("categories"):
-                (STORE / "catalog.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                write_json("catalog.json", d)
                 cats[:] = d["categories"]
-                build_cats()
-                build_grid()
                 msg.append("सूची अपडेट ✓ (%d टाइल)" % sum(len(c["tiles"]) for c in cats))
         except Exception as ex:
             msg.append("सूची अपडेट नहीं हुई (%s)" % type(ex).__name__)
         try:
             h = fetch("health.json")
             for u, r in h.get("urls", {}).items():
-                # server-side result is only a hint; the device check overrides it
+                hfails[u] = r.get("fails", 0)
                 health.setdefault(u, "down" if r.get("fails", 0) >= 3 else r.get("s"))
             msg.append("सर्वर जाँच: " + str(h.get("checked", "")))
-            refresh_tags()
         except Exception:
             pass
         status.value = " • ".join(msg)
-        paint()
+        rebuild(False)
 
-    # ---- Doctor: test every link from this device ----
     def doctor(e=None):
         if check_links is None:
             status.value = "जाँच मॉड्यूल नहीं मिला"
             page.update()
             return
-        status.value = "जाँच चल रही है… (1-2 मिनट)"
+        status.value = "जाँच चल रही है… (2-3 मिनट)"
         page.update()
 
         def work():
-            res = check_links.run(cats)
+            allc = cats + [{"name": "मेरे लिंक", "tiles": mine}]
+            res = check_links.run(allc)
             for u, r in res.items():
                 health[u] = r["s"]
-            refresh_tags()
             down, warn, okc = [], [], 0
-            for c in cats:
+            for c in allc:
                 for t in c["tiles"]:
                     s = health.get(t["url"])
                     if s == "down":
@@ -233,14 +449,15 @@ def main(page: ft.Page):
                     else:
                         okc += 1
             lines = ["डॉक्टर रिपोर्ट %s" % time.strftime("%d-%m %H:%M"),
-                     "ठीक: %d  |  शायद ठीक(?): %d  |  नहीं चले(✗): %d" % (okc, len(warn), len(down))]
-            lines += ["", "--- नहीं चले ---"] + (down or ["कोई नहीं"])
-            lines += ["", "--- ? (साइट ने जाँच रोकी, ऐप में खुल सकती है) ---"] + (warn or ["कोई नहीं"])
-            lines += ["", "ध्यान: YouTube LIVE लिंक हमेशा ✓ दिखेंगे; चैनल उस समय लाइव है या नहीं यह जाँच से नहीं पता चलता."]
+                     "ठीक: %d  |  शायद ठीक(?): %d  |  नहीं चले(✗): %d" % (okc, len(warn), len(down)),
+                     "", "--- नहीं चले ---"] + (down or ["कोई नहीं"]) + \
+                    ["", "--- ? (साइट ने जाँच रोकी, ऐप में खुल सकती है) ---"] + (warn or ["कोई नहीं"]) + \
+                    ["", "ध्यान: YouTube LIVE/खोज लिंक हमेशा ✓ दिखेंगे; चैनल लाइव है या नहीं यह जाँच से नहीं पता चलता."]
             last_report["text"] = "\n".join(lines)
             report_box.value = last_report["text"]
             report_wrap.visible = True
             status.value = "जाँच पूरी: %d ✗, %d ?" % (len(down), len(warn))
+            refresh_tags()
             paint()
 
         threading.Thread(target=work, daemon=True).start()
@@ -255,51 +472,61 @@ def main(page: ft.Page):
         report_wrap.visible = not report_wrap.visible
         page.update()
 
-    age_boxes = []
+    # ---------- layout ----------
+    def chip(label, fn, size=12):
+        return ft.Container(ft.Text(label, size=size, weight=ft.FontWeight.BOLD, color=TXT),
+                            padding=ft.padding.symmetric(horizontal=10, vertical=6), border_radius=14,
+                            bgcolor=CARD, on_click=lambda e: fn())
 
-    def set_age(a):
-        st["age"], st["c"], st["t"] = a, 0, 0
-        build_cats()
-        build_grid()
-        for (v, b) in age_boxes:
-            b.bgcolor = SEL if v == a else CARD
-            b.content.color = "#000000" if v == a else TXT
-        paint()
-
-    for lab, v in (("16 तक", 16), ("13 तक", 13), ("7 तक", 7), ("सभी उम्र", 0)):
-        bx = ft.Container(ft.Text(lab, size=12, weight=ft.FontWeight.BOLD, color="#000000" if v == 16 else TXT),
-                          padding=ft.padding.symmetric(horizontal=10, vertical=6), border_radius=14,
-                          bgcolor=SEL if v == 16 else CARD, on_click=lambda e, v=v: set_age(v))
-        age_boxes.append((v, bx))
-    age_row = ft.Row([ft.Text("उम्र:", size=12, color=DIM)] + [b for _, b in age_boxes], spacing=6, wrap=True)
+    for lab, v in AGES:
+        age_boxes.append((v, chip(lab, lambda v=v: set_age(v))))
+    for lab, v in LANGS:
+        lang_boxes.append((v, chip(lab, lambda v=v: set_lang(v))))
+    filters = ft.Column([
+        ft.Row([ft.Text("उम्र:", size=12, color=DIM)] + [b for _, b in age_boxes], spacing=6, wrap=True),
+        ft.Row([ft.Text("भाषा:", size=12, color=DIM)] + [b for _, b in lang_boxes], spacing=6, wrap=True),
+    ], spacing=4)
 
     def btn(label, fn, w=56):
         return ft.Container(ft.Text(label, size=18 if len(label) < 3 else 13, color=TXT, weight=ft.FontWeight.BOLD),
                             width=w, height=44, alignment=ft.alignment.center,
-                            bgcolor=CARD, border_radius=24, on_click=lambda e: fn())
+                            bgcolor=CARD, border_radius=22, on_click=lambda e: fn())
 
     remote = ft.Row([
         btn("‹", lambda: move(-1, 0)), btn("˄", lambda: move(0, -1)),
         btn("OK", ok), btn("˅", lambda: move(0, 1)), btn("›", lambda: move(1, 0)),
     ], alignment=ft.MainAxisAlignment.CENTER, spacing=6, wrap=True)
-    tools = ft.Row([btn("जाँच", doctor, 70), btn("रिपोर्ट", toggle_report, 76),
-                    btn("कॉपी", copy_report, 66), btn("अपडेट", lambda: threading.Thread(target=ota, daemon=True).start(), 76)],
+    tools = ft.Row([btn("जाँच", doctor, 64), btn("रिपोर्ट", toggle_report, 72), btn("कॉपी", copy_report, 60),
+                    btn("अपडेट", lambda: threading.Thread(target=ota, daemon=True).start(), 72),
+                    btn("+ लिंक", add_link, 70)],
                    alignment=ft.MainAxisAlignment.CENTER, spacing=6, wrap=True)
 
+    search = ft.TextField(hint_text="खोजें…", dense=True, height=38, text_size=13, expand=True,
+                          content_padding=ft.padding.symmetric(horizontal=10, vertical=4),
+                          on_change=on_search, border_radius=18)
+    kids_btn = ft.Container(ft.Text("बच्चे मोड", size=12, weight=ft.FontWeight.BOLD, color=TXT),
+                            padding=ft.padding.symmetric(horizontal=10, vertical=8), border_radius=16,
+                            bgcolor=CARD, on_click=kids_click)
+
     page.add(ft.SafeArea(ft.Column([
-        ft.Text("TV Hub", size=20, weight=ft.FontWeight.BOLD, color=SEL),
-        cat_row, age_row, grid, status, report_wrap,
-        ft.Text("सिर्फ़ आधिकारिक फ्री ऐप/साइट खुलती हैं। हब में कुछ डाउनलोड या स्ट्रीम नहीं होता।",
+        ft.Row([ft.Text("TV Hub", size=18, weight=ft.FontWeight.BOLD, color=SEL), search, kids_btn],
+               vertical_alignment=ft.CrossAxisAlignment.CENTER, spacing=8),
+        group_row, sub_row, filters, grid, status, report_wrap,
+        ft.Text("सिर्फ़ आधिकारिक फ्री ऐप/साइट खुलती हैं। हब में कुछ डाउनलोड या स्ट्रीम नहीं होता। टाइल देर तक दबाएँ = ⭐।",
                 size=10, color=DIM),
         tools, remote,
-    ], expand=True, spacing=8), expand=True))
-    build_cats()
-    if cats:
-        build_grid()
-    else:
-        status.value = "catalog.json नहीं मिला"
-    paint()
+    ], expand=True, spacing=6), expand=True))
+    st["g"] = 1  # start on News
+    rebuild()
     threading.Thread(target=ota, daemon=True).start()
+
+
+def main(page: ft.Page):
+    try:
+        app(page)
+    except Exception:
+        page.add(ft.SafeArea(ft.Text("ऐप में गड़बड़ी:\n" + traceback.format_exc(), size=11, color="#f85149", selectable=True)))
+        page.update()
 
 
 ft.app(target=main)
