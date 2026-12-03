@@ -612,12 +612,50 @@ def app(page: ft.Page):
                       size=12, color=DIM)
 
         def run(save):
-            raw = inp.value or ""
+            raw = (inp.value or "").strip()
+            if not raw:
+                msg.value = "पहले लिंक या साइट का नाम लिखिए"
+                page.update()
+                return
+
+            # A pasted URL is a user-supplied destination: save/open it directly.
+            # Do not require the app server to fetch it first; many legitimate sites
+            # block automated requests (403/anti-bot) while still opening in a browser.
+            import urllib.parse as up
+            is_url = (" " not in raw and ("." in raw or raw.lower().startswith(("http://", "https://", "www."))))
+            if is_url:
+                cleaned = raw.strip().strip("\\\"'<>()[]")
+                if cleaned.lower().startswith("www."):
+                    cleaned = "https://" + cleaned
+                elif not cleaned.lower().startswith(("http://", "https://")):
+                    cleaned = "https://" + cleaned
+                parsed = up.urlsplit(cleaned)
+                if parsed.scheme not in ("http", "https") or not parsed.netloc or "." not in parsed.netloc:
+                    msg.value = "लिंक सही नहीं है — पूरा https:// वाला लिंक डालें"
+                    page.update()
+                    return
+                if save:
+                    if not any(m.get("url") == cleaned for m in mine):
+                        mine.append({"name": parsed.netloc.replace("www.", ""), "url": cleaned,
+                                     "tag": "मेरा लिंक", "age": 0, "lang": "any", "icon": ""})
+                        sv("mine.json", mine)
+                    msg.value = "✓ लिंक जुड़ गया — मेरे → ➕ मेरे लिंक में देखें"
+                    rebuild(False)
+                else:
+                    msg.value = "ब्राउज़र में खोल रहा हूँ: " + parsed.netloc
+                    page.update()
+                    try:
+                        page.launch_url(cleaned)
+                    except Exception as ex:
+                        msg.value = "लिंक खोलने में ऐप त्रुटि: %s" % ex
+                        page.update()
+                return
+
             if smartlink is None:
                 msg.value = "स्मार्ट-लिंक मॉड्यूल नहीं मिला"
                 page.update()
                 return
-            msg.value = "देख रहा हूँ…"
+            msg.value = "नाम से आधिकारिक साइट खोज रहा हूँ…"
             page.update()
 
             def work():
