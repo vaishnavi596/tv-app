@@ -749,7 +749,7 @@ def app(page: ft.Page):
 
     for lab, v in AGES:
         age_boxes.append((v, chip(lab, lambda v=v: set_age(v))))
-    for lab, v in LANGS:
+    for lab, v in (load_data().get("langs") or LANGS):
         lang_boxes.append((v, chip(lab, lambda v=v: set_lang(v))))
     filters = ft.Column([
         ft.Row([ft.Text("उम्र:", size=12, color=DIM)] + [b for _, b in age_boxes], spacing=6, wrap=True),

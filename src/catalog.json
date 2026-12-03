@@ -1019,14 +1019,6 @@
      "pkg": "com.plexapp.android"
     },
     {
-     "name": "Kanopy",
-     "url": "https://www.kanopy.com/",
-     "tag": "लाइब्रेरी कार्ड से फ्री",
-     "age": 16,
-     "lang": "en",
-     "pkg": "com.kanopy"
-    },
-    {
      "name": "BBC iPlayer",
      "url": "https://www.bbc.co.uk/iplayer",
      "tag": "सिर्फ़ UK",
@@ -1059,13 +1051,6 @@
      "name": "CBC Gem",
      "url": "https://gem.cbc.ca/",
      "tag": "सिर्फ़ कनाडा • फ्री",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "Rakuten TV Free",
-     "url": "https://rakuten.tv/",
-     "tag": "यूरोप • फ्री",
      "age": 16,
      "lang": "en"
     },
@@ -1243,125 +1228,6 @@
      "tag": "आधिकारिक चैनल",
      "age": 13,
      "lang": "any"
-    }
-   ]
-  },
-  {
-   "id": "regional",
-   "name": "क्षेत्रीय न्यूज़",
-   "icon": "NEWSPAPER",
-   "tiles": [
-    {
-     "name": "ABP Majha (मराठी)",
-     "url": "https://www.youtube.com/results?search_query=ABP%20Majha%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "TV9 Marathi",
-     "url": "https://www.youtube.com/results?search_query=TV9%20Marathi%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "ABP Ananda (বাংলা)",
-     "url": "https://www.youtube.com/results?search_query=ABP%20Ananda%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "TV9 Gujarati",
-     "url": "https://www.youtube.com/results?search_query=TV9%20Gujarati%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Sun News (தமிழ்)",
-     "url": "https://www.youtube.com/results?search_query=Sun%20News%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Polimer News",
-     "url": "https://www.youtube.com/results?search_query=Polimer%20News%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "TV9 Telugu",
-     "url": "https://www.youtube.com/results?search_query=TV9%20Telugu%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "NTV Telugu",
-     "url": "https://www.youtube.com/results?search_query=NTV%20Telugu%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Asianet News (മലയാളം)",
-     "url": "https://www.youtube.com/results?search_query=Asianet%20News%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Public TV (ಕನ್ನಡ)",
-     "url": "https://www.youtube.com/results?search_query=Public%20TV%20Kannada%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "News18 Bihar Jharkhand",
-     "url": "https://www.youtube.com/results?search_query=News18%20Bihar%20Jharkhand%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Zee Rajasthan",
-     "url": "https://www.youtube.com/results?search_query=Zee%20Rajasthan%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "News18 MP Chhattisgarh",
-     "url": "https://www.youtube.com/results?search_query=News18%20MP%20Chhattisgarh%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "News18 UP Uttarakhand",
-     "url": "https://www.youtube.com/results?search_query=News18%20UP%20Uttarakhand%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Punjab Kesari TV",
-     "url": "https://www.youtube.com/results?search_query=Punjab%20Kesari%20TV%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Jan TV",
-     "url": "https://www.youtube.com/results?search_query=Jan%20TV%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
     }
    ]
   },
@@ -1544,48 +1410,6 @@
      "tag": "YouTube खोज • फ्री",
      "age": 13,
      "lang": "hi"
-    },
-    {
-     "name": "Punjabi Movies",
-     "url": "https://www.youtube.com/results?search_query=Punjabi%20full%20movie%20official",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Bhojpuri Movies",
-     "url": "https://www.youtube.com/results?search_query=Bhojpuri%20full%20movie%20official",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Tamil Movies",
-     "url": "https://www.youtube.com/results?search_query=Tamil%20full%20movie%20official",
-     "tag": "YouTube खोज • फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "Telugu Movies",
-     "url": "https://www.youtube.com/results?search_query=Telugu%20full%20movie%20official",
-     "tag": "YouTube खोज • फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "Marathi Movies",
-     "url": "https://www.youtube.com/results?search_query=Marathi%20full%20movie%20official",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Bengali Movies",
-     "url": "https://www.youtube.com/results?search_query=Bengali%20full%20movie%20official",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
     }
    ]
   },
@@ -1758,14 +1582,6 @@
      "lang": "en"
     },
     {
-     "name": "Hoopla",
-     "url": "https://www.hoopladigital.com/",
-     "tag": "लाइब्रेरी कार्ड से फ्री",
-     "age": 16,
-     "lang": "en",
-     "pkg": "com.hoopladigital.android"
-    },
-    {
      "name": "PBS",
      "url": "https://www.pbs.org/watch/",
      "tag": "फ्री • US",
@@ -1791,140 +1607,63 @@
      "url": "https://www.youtube.com/results?search_query=Euronews%20Hindi%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "TRT World",
      "url": "https://www.youtube.com/results?search_query=TRT%20World%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Deutsche Welle हिंदी",
      "url": "https://www.youtube.com/results?search_query=DW%20Hindi",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "France 24 Español",
-     "url": "https://www.youtube.com/results?search_query=France%2024%20Espa%C3%B1ol%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Tagesschau (DE)",
-     "url": "https://www.youtube.com/results?search_query=tagesschau%2024%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "RAI News (IT)",
-     "url": "https://www.youtube.com/results?search_query=Rai%20News%2024%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Euronews Español",
-     "url": "https://www.youtube.com/results?search_query=Euronews%20Espa%C3%B1ol%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Sky News UK",
      "url": "https://www.youtube.com/results?search_query=Sky%20News%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "GB News",
      "url": "https://www.youtube.com/results?search_query=GB%20News%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Channel 5 (UK)",
      "url": "https://www.youtube.com/results?search_query=Channel%205%20official",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Freeview UK",
      "url": "https://www.freeview.co.uk/",
      "tag": "सिर्फ़ UK",
      "age": 16,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "My5",
      "url": "https://www.channel5.com/",
      "tag": "सिर्फ़ UK",
      "age": 16,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "UKTV Play",
      "url": "https://uktvplay.co.uk/",
      "tag": "सिर्फ़ UK",
      "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "ZDF Mediathek",
-     "url": "https://www.zdf.de/",
-     "tag": "जर्मनी • फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "ARD Mediathek",
-     "url": "https://www.ardmediathek.de/",
-     "tag": "जर्मनी • फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "France.tv",
-     "url": "https://www.france.tv/",
-     "tag": "फ्रांस • फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "RaiPlay",
-     "url": "https://www.raiplay.it/",
-     "tag": "इटली • फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "RTVE Play",
-     "url": "https://www.rtve.es/play/",
-     "tag": "स्पेन • फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "NPO",
-     "url": "https://www.npo.nl/",
-     "tag": "नीदरलैंड • फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "SVT Play",
-     "url": "https://www.svtplay.se/",
-     "tag": "स्वीडन • फ्री",
-     "age": 16,
-     "lang": "reg"
+     "lang": "en"
     }
    ]
   },
@@ -1938,63 +1677,63 @@
      "url": "https://www.youtube.com/results?search_query=NHK%20World%20Japan%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Arirang (कोरिया)",
      "url": "https://www.youtube.com/results?search_query=Arirang%20TV%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "KBS World",
      "url": "https://www.youtube.com/results?search_query=KBS%20World%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "CCTV/CGTN",
      "url": "https://www.youtube.com/results?search_query=CGTN%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Channel NewsAsia",
      "url": "https://www.youtube.com/results?search_query=CNA%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Nikkei Asia",
      "url": "https://www.youtube.com/results?search_query=Nikkei%20Asia%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Ani-One Asia (एनीमे)",
      "url": "https://www.youtube.com/results?search_query=Ani-One%20Asia",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Muse Asia (एनीमे)",
      "url": "https://www.youtube.com/results?search_query=Muse%20Asia",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Crunchyroll",
      "url": "https://www.youtube.com/results?search_query=Crunchyroll%20official",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg",
+     "lang": "en",
      "pkg": "com.crunchyroll.crunchyroid"
     },
     {
@@ -2002,57 +1741,43 @@
      "url": "https://www.viki.com/",
      "tag": "कुछ फ्री",
      "age": 16,
-     "lang": "reg",
+     "lang": "en",
      "pkg": "com.viki.android"
-    },
-    {
-     "name": "KBS World TV",
-     "url": "https://kbsworld.kbs.co.kr/",
-     "tag": "कोरिया • फ्री",
-     "age": 16,
-     "lang": "reg"
     },
     {
      "name": "NHK World",
      "url": "https://www3.nhk.or.jp/nhkworld/",
      "tag": "जापान • फ्री",
      "age": 0,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "WeTV",
      "url": "https://wetv.vip/",
      "tag": "कुछ फ्री",
      "age": 16,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "iQIYI",
      "url": "https://www.iq.com/",
      "tag": "कुछ फ्री",
      "age": 16,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Bilibili",
      "url": "https://www.bilibili.tv/",
      "tag": "कुछ फ्री",
      "age": 16,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Viu",
      "url": "https://www.viu.com/",
      "tag": "कुछ फ्री",
      "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "Mediacorp",
-     "url": "https://www.mediacorp.sg/",
-     "tag": "सिंगापुर",
-     "age": 16,
-     "lang": "reg"
+     "lang": "en"
     }
    ]
   },
@@ -2062,193 +1787,53 @@
    "icon": "PUBLIC",
    "tiles": [
     {
-     "name": "Al Jazeera Arabic",
-     "url": "https://www.youtube.com/results?search_query=Al%20Jazeera%20Arabic%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Al Arabiya",
-     "url": "https://www.youtube.com/results?search_query=Al%20Arabiya%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Sky News Arabia",
-     "url": "https://www.youtube.com/results?search_query=Sky%20News%20Arabia%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "TRT Arabi",
-     "url": "https://www.youtube.com/results?search_query=TRT%20Arabi%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
      "name": "i24NEWS",
      "url": "https://www.youtube.com/results?search_query=i24NEWS%20English%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Africanews",
      "url": "https://www.youtube.com/results?search_query=Africanews%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "SABC News (SA)",
      "url": "https://www.youtube.com/results?search_query=SABC%20News%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "eNCA (SA)",
      "url": "https://www.youtube.com/results?search_query=eNCA%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Channels TV (नाइजीरिया)",
      "url": "https://www.youtube.com/results?search_query=Channels%20Television%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "NTV Kenya",
      "url": "https://www.youtube.com/results?search_query=NTV%20Kenya%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "Citizen TV Kenya",
      "url": "https://www.youtube.com/results?search_query=Citizen%20TV%20Kenya%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "ONTV Egypt",
-     "url": "https://www.youtube.com/results?search_query=On%20E%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Shahid (कुछ फ्री)",
-     "url": "https://shahid.mbc.net/",
-     "tag": "कुछ फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "DStv Stream",
-     "url": "https://www.dstv.com/",
-     "tag": "कुछ फ्री",
-     "age": 16,
-     "lang": "reg"
-    }
-   ]
-  },
-  {
-   "id": "w_latam",
-   "name": "लैटिन अमेरिका",
-   "icon": "PUBLIC",
-   "tiles": [
-    {
-     "name": "Telemundo",
-     "url": "https://www.youtube.com/results?search_query=Telemundo%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Univision Noticias",
-     "url": "https://www.youtube.com/results?search_query=Univision%20Noticias%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Globo News (ब्राज़ील)",
-     "url": "https://www.youtube.com/results?search_query=GloboNews%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Record News (ब्राज़ील)",
-     "url": "https://www.youtube.com/results?search_query=Record%20News%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "TN Todo Noticias (अर्जेंटीना)",
-     "url": "https://www.youtube.com/results?search_query=TN%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "C5N (अर्जेंटीना)",
-     "url": "https://www.youtube.com/results?search_query=C5N%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Canal 13 Chile",
-     "url": "https://www.youtube.com/results?search_query=Canal%2013%20Chile%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Caracol (कोलंबिया)",
-     "url": "https://www.youtube.com/results?search_query=Caracol%20Noticias%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Televisa",
-     "url": "https://www.youtube.com/results?search_query=Televisa%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Pluto TV Latino",
-     "url": "https://pluto.tv/latam",
-     "tag": "फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "Vix",
-     "url": "https://vix.com/",
-     "tag": "कुछ फ्री",
-     "age": 16,
-     "lang": "reg"
-    },
-    {
-     "name": "RTP Play (पुर्तगाल)",
-     "url": "https://www.rtp.pt/play/",
-     "tag": "फ्री",
-     "age": 16,
-     "lang": "reg"
+     "lang": "en"
     }
    ]
   },
@@ -2258,95 +1843,18 @@
    "icon": "PUBLIC",
    "tiles": [
     {
-     "name": "Geo News (पाकिस्तान)",
-     "url": "https://www.youtube.com/results?search_query=Geo%20News%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "ARY News (पाकिस्तान)",
-     "url": "https://www.youtube.com/results?search_query=ARY%20News%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
      "name": "Dawn News (पाकिस्तान)",
      "url": "https://www.youtube.com/results?search_query=Dawn%20News%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 13,
-     "lang": "reg"
+     "lang": "en"
     },
     {
      "name": "PTV Sports",
      "url": "https://www.youtube.com/results?search_query=PTV%20Sports%20live",
      "tag": "YouTube खोज • फ्री",
      "age": 0,
-     "lang": "reg"
-    },
-    {
-     "name": "Jamuna TV (बांग्लादेश)",
-     "url": "https://www.youtube.com/results?search_query=Jamuna%20TV%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Channel i (बांग्लादेश)",
-     "url": "https://www.youtube.com/results?search_query=Channel%20i%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Somoy TV (बांग्लादेश)",
-     "url": "https://www.youtube.com/results?search_query=Somoy%20TV%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Kantipur (नेपाल)",
-     "url": "https://www.youtube.com/results?search_query=Kantipur%20TV%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Himalaya TV (नेपाल)",
-     "url": "https://www.youtube.com/results?search_query=Himalaya%20TV%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Ada Derana (श्रीलंका)",
-     "url": "https://www.youtube.com/results?search_query=Ada%20Derana%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Hiru News (श्रीलंका)",
-     "url": "https://www.youtube.com/results?search_query=Hiru%20News%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "Tolo News (अफ़ग़ानिस्तान)",
-     "url": "https://www.youtube.com/results?search_query=Tolo%20News%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
-    },
-    {
-     "name": "BTV (भूटान)",
-     "url": "https://www.youtube.com/results?search_query=Bhutan%20Broadcasting%20Service%20live",
-     "tag": "YouTube खोज • फ्री",
-     "age": 13,
-     "lang": "reg"
+     "lang": "en"
     }
    ]
   },
@@ -2590,7 +2098,7 @@
   },
   {
    "id": "country_free",
-   "name": "देश-सीमित फ्री",
+   "name": "VPN वाले देश-सीमित फ्री",
    "icon": "PUBLIC",
    "tiles": [
     {
@@ -2715,83 +2223,6 @@
      "lang": "en"
     },
     {
-     "name": "TVer",
-     "url": "https://tver.jp/",
-     "tag": "जापान • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "ABEMA",
-     "url": "https://abema.tv/",
-     "tag": "जापान • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "TF1+",
-     "url": "https://www.tf1.fr/",
-     "tag": "फ्रांस • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "Atresplayer",
-     "url": "https://www.atresplayer.com/",
-     "tag": "स्पेन • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "Mediaset Infinity",
-     "url": "https://www.mediasetinfinity.it/",
-     "tag": "इटली • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "NRK TV",
-     "url": "https://tv.nrk.no/",
-     "tag": "नॉर्वे • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "DR TV",
-     "url": "https://www.dr.dk/drtv",
-     "tag": "डेनमार्क • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "Yle Areena",
-     "url": "https://areena.yle.fi/",
-     "tag": "फ़िनलैंड • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "SRF Play",
-     "url": "https://www.srf.ch/play",
-     "tag": "स्विट्ज़रलैंड • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "VRT MAX",
-     "url": "https://www.vrt.be/vrtmax/",
-     "tag": "बेल्जियम • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
-     "name": "TVP VOD",
-     "url": "https://vod.tvp.pl/",
-     "tag": "पोलैंड • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
      "name": "meWATCH",
      "url": "https://www.mewatch.sg/",
      "tag": "सिंगापुर • फ्री (देश-सीमित)",
@@ -2799,10 +2230,227 @@
      "lang": "en"
     },
     {
-     "name": "iWantTFC",
-     "url": "https://www.iwanttfc.com/",
-     "tag": "फ़िलीपींस • फ्री (देश-सीमित)",
+     "name": "CBS News 24/7",
+     "url": "https://www.cbsnews.com/live/",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "ABC News Live",
+     "url": "https://abcnews.go.com/Live",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "NBC News NOW",
+     "url": "https://www.nbcnews.com/now",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Scripps News",
+     "url": "https://www.scrippsnews.com/live",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Fox Weather",
+     "url": "https://www.foxweather.com/watch",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "Bloomberg TV",
+     "url": "https://www.bloomberg.com/live",
+     "tag": "US/वैश्विक • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Sky News Live",
+     "url": "https://news.sky.com/watch-live",
+     "tag": "UK • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Channel 4 News",
+     "url": "https://www.channel4.com/news/",
+     "tag": "UK • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "CBC News Network",
+     "url": "https://www.cbc.ca/watch/",
+     "tag": "कनाडा • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "Global News Live",
+     "url": "https://globalnews.ca/live/",
+     "tag": "कनाडा • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "CTV News",
+     "url": "https://www.ctvnews.ca/video/",
+     "tag": "कनाडा • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "ABC News Australia",
+     "url": "https://www.abc.net.au/news/",
+     "tag": "ऑस्ट्रेलिया • फ्री • VPN/देश-सीमित",
+     "age": 13,
+     "lang": "en"
+    },
+    {
+     "name": "ABC Kids",
+     "url": "https://iview.abc.net.au/kids",
+     "tag": "ऑस्ट्रेलिया • फ्री • VPN/देश-सीमित",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "CBS Sports HQ",
+     "url": "https://www.cbssports.com/watch/cbs-sports-hq/",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "NFL (फ्री वीडियो)",
+     "url": "https://www.nfl.com/videos/",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "NBC Sports",
+     "url": "https://www.nbcsports.com/watch",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "Tubi Sports/Kids",
+     "url": "https://tubitv.com/category/kids",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "Pluto TV UK",
+     "url": "https://pluto.tv/gb",
+     "tag": "UK • फ्री • VPN/देश-सीमित",
      "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Pluto TV Canada",
+     "url": "https://pluto.tv/ca",
+     "tag": "कनाडा • फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "The Roku Channel (US)",
+     "url": "https://therokuchannel.roku.com/",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Tubi (US)",
+     "url": "https://tubitv.com/",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Plex Live TV",
+     "url": "https://watch.plex.tv/live-tv",
+     "tag": "फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Samsung TV Plus",
+     "url": "https://www.samsungtvplus.com/",
+     "tag": "फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Xumo Play",
+     "url": "https://play.xumo.com/",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Local Now",
+     "url": "https://localnow.com/",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Freevee-शैली: Fawesome",
+     "url": "https://fawesome.tv/",
+     "tag": "फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Popcornflix",
+     "url": "https://www.popcornflix.com/",
+     "tag": "फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "PBS (US)",
+     "url": "https://www.pbs.org/watch/",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "PBS Kids Video",
+     "url": "https://pbskids.org/video",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "ITVX",
+     "url": "https://www.itv.com/",
+     "tag": "UK • फ्री • VPN/देश-सीमित",
+     "age": 16,
+     "lang": "en"
+    },
+    {
+     "name": "BBC Sounds",
+     "url": "https://www.bbc.co.uk/sounds",
+     "tag": "UK • फ्री • VPN/देश-सीमित",
+     "age": 0,
+     "lang": "en"
+    },
+    {
+     "name": "Smithsonian Channel",
+     "url": "https://www.smithsonianchannel.com/",
+     "tag": "US • फ्री • VPN/देश-सीमित",
+     "age": 0,
      "lang": "en"
     }
    ]
@@ -3278,22 +2926,6 @@
      "pkg": "tv.accedo.airtel.wynk"
     },
     {
-     "name": "Sun NXT",
-     "url": "https://www.sunnxt.com/",
-     "tag": "कुछ फ्री",
-     "age": 13,
-     "lang": "reg",
-     "pkg": "com.suryatv.sunnxt"
-    },
-    {
-     "name": "Aha (तेलुगु)",
-     "url": "https://www.aha.video/",
-     "tag": "कुछ फ्री",
-     "age": 13,
-     "lang": "reg",
-     "pkg": "ahaflix.tv"
-    },
-    {
      "name": "TVF Play",
      "url": "https://tvfplay.com/",
      "tag": "फ्री शो",
@@ -3339,22 +2971,6 @@
    "icon": "MOVIE",
    "tiles": [
     {
-     "name": "Netflix",
-     "url": "https://www.netflix.com/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "any",
-     "pkg": "com.netflix.mediaclient"
-    },
-    {
-     "name": "Prime Video",
-     "url": "https://www.primevideo.com/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "any",
-     "pkg": "com.amazon.avod.thirdpartyclient"
-    },
-    {
      "name": "JioHotstar (A शो)",
      "url": "https://www.hotstar.com/in",
      "tag": "18+ • कुछ फ्री",
@@ -3387,35 +3003,6 @@
      "pkg": "com.mxtech.videoplayer.ad"
     },
     {
-     "name": "ALTT",
-     "url": "https://www.altt.com/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "any"
-    },
-    {
-     "name": "Lionsgate Play",
-     "url": "https://www.lionsgateplay.com/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "any"
-    },
-    {
-     "name": "Hoichoi (बांग्ला)",
-     "url": "https://www.hoichoi.tv/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "reg"
-    },
-    {
-     "name": "Aha (तेलुगु)",
-     "url": "https://www.aha.video/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "reg",
-     "pkg": "ahaflix.tv"
-    },
-    {
      "name": "Tubi (R-रेटेड)",
      "url": "https://tubitv.com/",
      "tag": "18+ • फ्री • विज्ञापन",
@@ -3438,34 +3025,6 @@
      "age": 18,
      "lang": "en",
      "pkg": "com.plexapp.android"
-    },
-    {
-     "name": "Max (HBO)",
-     "url": "https://www.max.com/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "en"
-    },
-    {
-     "name": "Apple TV+",
-     "url": "https://tv.apple.com/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "en"
-    },
-    {
-     "name": "MUBI",
-     "url": "https://mubi.com/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "en"
-    },
-    {
-     "name": "Shudder (हॉरर)",
-     "url": "https://www.shudder.com/",
-     "tag": "18+ • सब्सक्रिप्शन",
-     "age": 18,
-     "lang": "en"
     }
    ]
   },
@@ -3657,6 +3216,83 @@
      "lang": "en"
     }
    ]
+  },
+  {
+   "id": "a_anim",
+   "name": "18+ एनीमेशन/शो",
+   "icon": "MOVIE",
+   "tiles": [
+    {
+     "name": "Adult Swim (फ्री एपिसोड)",
+     "url": "https://www.adultswim.com/videos",
+     "tag": "18+ • VPN/US • फ्री",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "South Park Studios",
+     "url": "https://www.southparkstudios.com/",
+     "tag": "18+ • VPN/US • फ्री",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Comedy Central (US)",
+     "url": "https://www.cc.com/",
+     "tag": "18+ • VPN/US • कुछ फ्री",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Vice (YouTube)",
+     "url": "https://www.youtube.com/results?search_query=VICE+official",
+     "tag": "18+ • YouTube खोज",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Crunchyroll (मैच्योर एनीमे)",
+     "url": "https://www.crunchyroll.com/",
+     "tag": "18+ • फ्री • विज्ञापन",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Tubi Horror",
+     "url": "https://tubitv.com/category/horror",
+     "tag": "18+ • VPN/US • फ्री",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Tubi Thriller",
+     "url": "https://tubitv.com/category/thriller",
+     "tag": "18+ • VPN/US • फ्री",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Tubi Crime",
+     "url": "https://tubitv.com/category/crime",
+     "tag": "18+ • VPN/US • फ्री",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Pluto Crime/Mystery",
+     "url": "https://pluto.tv/",
+     "tag": "18+ • VPN • फ्री",
+     "age": 18,
+     "lang": "en"
+    },
+    {
+     "name": "Plex True Crime",
+     "url": "https://watch.plex.tv/",
+     "tag": "18+ • VPN • फ्री",
+     "age": 18,
+     "lang": "en"
+    }
+   ]
   }
  ],
  "groups": [
@@ -3728,8 +3364,23 @@
     "a_ott",
     "a_movies",
     "a_comedy",
-    "a_crime"
+    "a_crime",
+    "a_anim"
    ]
   }
+ ],
+ "langs": [
+  [
+   "सभी भाषा",
+   "all"
+  ],
+  [
+   "हिंदी",
+   "hi"
+  ],
+  [
+   "अंग्रेज़ी",
+   "en"
+  ]
  ]
 }
