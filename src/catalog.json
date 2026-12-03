@@ -3052,16 +3052,16 @@
    "icon": "CHAT",
    "tiles": [
     {
-     "name": "WhatsApp Web",
-     "url": "https://web.whatsapp.com/",
-     "tag": "अपने अकाउंट से लॉगिन",
+     "name": "WhatsApp",
+     "url": "https://wa.me/",
+     "tag": "ऐप खुलेगा • लॉगिन पहले से",
      "age": 13,
      "lang": "any"
     },
     {
-     "name": "Telegram Web",
-     "url": "https://web.telegram.org/",
-     "tag": "लॉगिन चाहिए",
+     "name": "Telegram",
+     "url": "https://t.me/",
+     "tag": "ऐप खुलेगा • लॉगिन पहले से",
      "age": 13,
      "lang": "any"
     },
@@ -3081,8 +3081,8 @@
     },
     {
      "name": "Messenger",
-     "url": "https://www.messenger.com/",
-     "tag": "लॉगिन चाहिए",
+     "url": "https://m.me/",
+     "tag": "ऐप खुलेगा • लॉगिन पहले से",
      "age": 13,
      "lang": "any"
     },
