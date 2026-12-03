@@ -13,7 +13,7 @@ def check(url, timeout=10):
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return {"s": "ok", "code": r.status, "ms": int((time.time() - t0) * 1000)}
     except urllib.error.HTTPError as e:
-        if e.code in (401, 403, 429, 999):
+        if e.code in (400, 401, 403, 429, 452, 999):
             return {"s": "warn", "code": e.code}
         return {"s": "down", "code": e.code}
     except Exception as e:

@@ -2569,13 +2569,6 @@
      "lang": "en"
     },
     {
-     "name": "ITVX",
-     "url": "https://www.itv.com/",
-     "tag": "UK • फ्री (देश-सीमित)",
-     "age": 16,
-     "lang": "en"
-    },
-    {
      "name": "Channel 4",
      "url": "https://www.channel4.com/",
      "tag": "UK • फ्री (देश-सीमित)",
@@ -2835,13 +2828,6 @@
      "lang": "any"
     },
     {
-     "name": "TikTok (सिर्फ़ बाहर)",
-     "url": "https://www.tiktok.com/",
-     "tag": "देश-सीमित",
-     "age": 13,
-     "lang": "any"
-    },
-    {
      "name": "Vimeo",
      "url": "https://vimeo.com/watch",
      "tag": "फ्री",
@@ -2955,8 +2941,8 @@
     },
     {
      "name": "Big FM",
-     "url": "https://bigfm.in/",
-     "tag": "फ्री",
+     "url": "https://www.youtube.com/results?search_query=Big%20FM%20live",
+     "tag": "YouTube खोज • फ्री",
      "age": 0,
      "lang": "any"
     },
@@ -3021,13 +3007,6 @@
      "url": "https://kukufm.com/",
      "tag": "कुछ फ्री",
      "age": 13,
-     "lang": "any"
-    },
-    {
-     "name": "Audible Sleep (YouTube)",
-     "url": "https://www.youtube.com/@audible",
-     "tag": "आधिकारिक",
-     "age": 0,
      "lang": "any"
     },
     {
@@ -3382,8 +3361,8 @@
    "tiles": [
     {
      "name": "WAVES (Prasar Bharati)",
-     "url": "https://www.waves.pbs.in/",
-     "tag": "सरकारी OTT • फ्री",
+     "url": "https://www.bing.com/search?q=WAVES%20OTT%20Prasar%20Bharati%20official",
+     "tag": "सरकारी OTT • वेब खोज",
      "age": 0,
      "lang": "hi"
     },

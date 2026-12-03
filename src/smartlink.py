@@ -9,7 +9,7 @@ import urllib.parse
 import urllib.request
 
 UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36"
-BLOCKED = (401, 403, 405, 429, 999)
+BLOCKED = (400, 401, 403, 405, 429, 452, 999)
 
 
 def looks_like_url(s):
