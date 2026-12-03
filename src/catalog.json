@@ -528,6 +528,13 @@
           "tag": "YouTube खोज • फ्री",
           "age": 0,
           "lang": "any"
+        },
+        {
+          "name": "PBS KIDS – फ्री कार्टून/शिक्षा",
+          "url": "https://www.youtube.com/@PBSKIDS",
+          "tag": "आधिकारिक • फ्री • बच्चों के लिए",
+          "age": 0,
+          "lang": "en"
         }
       ]
     },
@@ -1112,6 +1119,13 @@
           "age": 0,
           "lang": "en",
           "pkg": "org.khanacademy.android"
+        },
+        {
+          "name": "NASA+ – फ्री अंतरिक्ष वीडियो",
+          "url": "https://plus.nasa.gov/",
+          "tag": "NASA आधिकारिक • फ्री स्ट्रीमिंग",
+          "age": 0,
+          "lang": "en"
         }
       ]
     },
@@ -1328,6 +1342,20 @@
           "name": "Bollywood Classics",
           "url": "https://www.youtube.com/results?search_query=Bollywood%20classic%20full%20movie%20official",
           "tag": "YouTube खोज • फ्री",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "B4U Movies – फ्री हिंदी फिल्में",
+          "url": "https://www.youtube.com/@B4UMovies",
+          "tag": "आधिकारिक YouTube • फ्री फिल्में • विज्ञापन",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "Pen Movies – आधिकारिक फिल्में",
+          "url": "https://www.youtube.com/@PenMovies",
+          "tag": "आधिकारिक YouTube • फ्री चयनित फिल्में • विज्ञापन",
           "age": 13,
           "lang": "hi"
         }
