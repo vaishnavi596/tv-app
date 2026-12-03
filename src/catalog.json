@@ -2894,6 +2894,147 @@
           "pkg": "com.sonyliv"
         }
       ]
+    },
+    {
+      "id": "hindi_entertainment_tv",
+      "name": "हिंदी मनोरंजन चैनल",
+      "icon": "LIVE_TV",
+      "tiles": [
+        {
+          "name": "Dangal TV – हिंदी शो",
+          "url": "https://www.youtube.com/@DangalTVChannel",
+          "tag": "आधिकारिक चैनल • मुफ्त एपिसोड/क्लिप",
+          "lang": "hi"
+        },
+        {
+          "name": "Shemaroo Umang",
+          "url": "https://www.youtube.com/results?search_query=Shemaroo+Umang+official",
+          "tag": "आधिकारिक शो खोज • उपलब्धता अलग-अलग",
+          "lang": "hi"
+        },
+        {
+          "name": "Big Magic",
+          "url": "https://www.youtube.com/results?search_query=Big+Magic+TV+official",
+          "tag": "आधिकारिक शो खोज • उपलब्धता अलग-अलग",
+          "lang": "hi"
+        },
+        {
+          "name": "Sony SAB",
+          "url": "https://www.youtube.com/@sonysab",
+          "tag": "आधिकारिक चैनल • शो क्लिप/एपिसोड",
+          "lang": "hi"
+        },
+        {
+          "name": "Star Bharat",
+          "url": "https://www.youtube.com/results?search_query=Star+Bharat+official",
+          "tag": "आधिकारिक शो खोज • उपलब्धता अलग-अलग",
+          "lang": "hi"
+        },
+        {
+          "name": "DD Bihar – क्षेत्रीय कार्यक्रम",
+          "url": "https://wavespb.com/",
+          "tag": "Prasar Bharati • फ्री प्लेटफॉर्म",
+          "lang": "hi"
+        },
+        {
+          "name": "DD National – हिंदी कार्यक्रम",
+          "url": "https://wavespb.com/",
+          "tag": "Prasar Bharati • फ्री प्लेटफॉर्म",
+          "lang": "hi"
+        }
+      ]
+    },
+    {
+      "id": "hindi_music_tv",
+      "name": "हिंदी म्यूजिक चैनल",
+      "icon": "MUSIC_NOTE",
+      "tiles": [
+        {
+          "name": "B4U Music",
+          "url": "https://www.youtube.com/results?search_query=B4U+Music+official",
+          "tag": "म्यूजिक चैनल • आधिकारिक वीडियो खोज",
+          "lang": "hi"
+        },
+        {
+          "name": "9XM",
+          "url": "https://www.youtube.com/results?search_query=9XM+official+music",
+          "tag": "म्यूजिक चैनल • आधिकारिक वीडियो खोज",
+          "lang": "hi"
+        },
+        {
+          "name": "Mastiii",
+          "url": "https://www.youtube.com/results?search_query=Mastiii+TV+official",
+          "tag": "म्यूजिक चैनल • आधिकारिक वीडियो खोज",
+          "lang": "hi"
+        },
+        {
+          "name": "Zing",
+          "url": "https://www.youtube.com/results?search_query=Zing+TV+music+official",
+          "tag": "म्यूजिक चैनल • आधिकारिक वीडियो खोज",
+          "lang": "hi"
+        },
+        {
+          "name": "MTV Beats",
+          "url": "https://www.youtube.com/results?search_query=MTV+Beats+India+official",
+          "tag": "म्यूजिक चैनल • आधिकारिक वीडियो खोज",
+          "lang": "hi"
+        },
+        {
+          "name": "Zoom Music",
+          "url": "https://www.youtube.com/results?search_query=Zoom+TV+India+official",
+          "tag": "म्यूजिक/मनोरंजन • आधिकारिक वीडियो खोज",
+          "lang": "hi"
+        }
+      ]
+    },
+    {
+      "id": "bhojpuri_music",
+      "name": "भोजपुरी चैनल और संगीत",
+      "icon": "MUSIC_NOTE",
+      "tiles": [
+        {
+          "name": "Wave Music Bhojpuri",
+          "url": "https://www.youtube.com/@WaveMusicRecordsIndia",
+          "tag": "आधिकारिक भोजपुरी म्यूजिक • फ्री वीडियो",
+          "lang": "hi"
+        },
+        {
+          "name": "Wave Music Audio",
+          "url": "https://www.youtube.com/@wavemusicaudio2681",
+          "tag": "आधिकारिक भोजपुरी ऑडियो/लोकगीत",
+          "lang": "hi"
+        },
+        {
+          "name": "T-Series Hamaar Bhojpuri",
+          "url": "https://www.youtube.com/@hamaarbhojpuri",
+          "tag": "आधिकारिक भोजपुरी गाने/फिल्म संगीत",
+          "lang": "hi"
+        },
+        {
+          "name": "Worldwide Records Bhojpuri",
+          "url": "https://www.youtube.com/@worldwiderecordsbhojpuri",
+          "tag": "भोजपुरी म्यूजिक लेबल • वीडियो",
+          "lang": "hi"
+        },
+        {
+          "name": "Saregama Hum Bhojpuri",
+          "url": "https://www.youtube.com/results?search_query=Saregama+Hum+Bhojpuri+official",
+          "tag": "आधिकारिक भोजपुरी गाने खोज",
+          "lang": "hi"
+        },
+        {
+          "name": "B4U Bhojpuri",
+          "url": "https://www.youtube.com/results?search_query=B4U+Bhojpuri+official",
+          "tag": "भोजपुरी मनोरंजन • आधिकारिक वीडियो खोज",
+          "lang": "hi"
+        },
+        {
+          "name": "भोजपुरी लाइव संगीत/स्टेज शो",
+          "url": "https://www.youtube.com/results?search_query=Bhojpuri+live+music+stage+show+official",
+          "tag": "लाइव कार्यक्रम • चैनल के अनुसार",
+          "lang": "hi"
+        }
+      ]
     }
   ],
   "groups": [
@@ -2919,7 +3060,8 @@
         "a_crime",
         "a_anim",
         "a_health",
-        "free_ott_india"
+        "free_ott_india",
+        "hindi_entertainment_tv"
       ]
     },
     {
@@ -2943,7 +3085,9 @@
         "bhakti",
         "radio",
         "podcast",
-        "reels"
+        "reels",
+        "hindi_music_tv",
+        "bhojpuri_music"
       ]
     },
     {
