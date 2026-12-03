@@ -409,9 +409,24 @@ def app(page: ft.Page):
             dlg.open = False
             page.update()
 
+        def web(engine):
+            q = (inp.value or "").strip()
+            if not q:
+                msg.value = "पहले कुछ लिखिए"
+                page.update()
+                return
+            import urllib.parse as up
+            u = (("https://www.google.com/search?q=" if engine == "g" else "https://www.bing.com/search?q=")
+                 + up.quote(q + " official website"))
+            msg.value = "खोज खुल रही है — सही साइट का लिंक कॉपी करके यहाँ चिपकाइए"
+            page.update()
+            page.launch_url(u)
+
         dlg = ft.AlertDialog(title=ft.Text("लिंक जोड़ें / खोलें"), content=ft.Column([inp, msg], tight=True),
-                             actions=[ft.TextButton("सिर्फ़ खोलो", on_click=lambda ev: run(False)),
+                             actions=[ft.TextButton("खोलो", on_click=lambda ev: run(False)),
                                       ft.TextButton("जोड़ो", on_click=lambda ev: run(True)),
+                                      ft.TextButton("Google", on_click=lambda ev: web("g")),
+                                      ft.TextButton("Bing", on_click=lambda ev: web("b")),
                                       ft.TextButton("बंद", on_click=close)])
         page.open(dlg)
 

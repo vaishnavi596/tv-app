@@ -1,6 +1,7 @@
 """Smart link helper: turns whatever the user typed (broken link, bare domain, or just a name)
 into a working link + name + logo. Pure python (urllib) so it can be tested offline."""
 import difflib
+import json
 import html as _html
 import re
 import urllib.error
@@ -104,7 +105,37 @@ def yt_search(q):
     return "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q)
 
 
-def resolve(raw, known_names=None, fetch_fn=None):
+def _get_json(url, timeout=8):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read(400000).decode("utf-8", "replace"))
+
+
+def web_lookup(name, get_json=None):
+    """Name -> official website via Wikidata (free, official API, no key). Returns (site, label) or None."""
+    get_json = get_json or _get_json
+    q = urllib.parse.quote(name)
+    for lang in ("en", "hi"):
+        try:
+            d = get_json("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&limit=4"
+                         "&language=%s&uselang=%s&search=%s" % (lang, lang, q))
+        except Exception:
+            continue
+        for hit in d.get("search", []):
+            try:
+                e = get_json("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json"
+                             "&props=claims|labels&ids=%s" % hit["id"])
+                claims = e["entities"][hit["id"]]["claims"].get("P856", [])
+                for c in claims:
+                    site = c["mainsnak"]["datavalue"]["value"]
+                    if site.startswith("http"):
+                        return site, hit.get("label") or name
+            except Exception:
+                continue
+    return None
+
+
+def resolve(raw, known_names=None, fetch_fn=None, get_json=None):
     """-> dict(ok, url, name, icon, note). known_names: {name: url} of catalog tiles for fuzzy match."""
     fetch_fn = fetch_fn or fetch
     raw = (raw or "").strip()
@@ -128,8 +159,16 @@ def resolve(raw, known_names=None, fetch_fn=None):
             if hit:
                 return {"ok": True, "url": known_names[hit], "name": hit, "icon": "",
                         "note": "सूची में मिल गया: " + hit}
+        found = web_lookup(raw, get_json)
+        if found:
+            site, label = found
+            r = resolve(site, None, fetch_fn)
+            if r.get("ok"):
+                r["name"] = label
+                r["note"] = "वेब से आधिकारिक साइट मिली: " + r["url"]
+                return r
         return {"ok": True, "url": yt_search(raw + " live"), "name": raw, "icon": "",
-                "note": "लिंक नहीं था, इसलिए '%s' की YouTube खोज बना दी" % raw}
+                "note": "वेब पर साइट नहीं मिली, इसलिए '%s' की YouTube खोज बना दी (Google/Bing बटन से खुद खोज सकते हैं)" % raw}
     cands = candidates(raw)
     fixed_from = normalize(raw)
     last = None
