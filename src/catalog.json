@@ -199,7 +199,7 @@
     },
     {
      "name": "Sony LIV",
-     "url": "https://www.sonyliv.com/sports",
+     "url": "https://www.sonyliv.com/",
      "tag": "कुछ फ्री"
     },
     {
@@ -392,11 +392,6 @@
      "name": "BBC iPlayer",
      "url": "https://www.bbc.co.uk/iplayer",
      "tag": "सिर्फ़ UK"
-    },
-    {
-     "name": "ITVX",
-     "url": "https://www.itv.com/watch",
-     "tag": "सिर्फ़ UK • फ्री"
     },
     {
      "name": "Channel 4",
