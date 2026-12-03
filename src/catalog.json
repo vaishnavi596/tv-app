@@ -3265,7 +3265,6 @@
       "name": "न्यूज़",
       "ids": [
         "news",
-        "regional",
         "newssites"
       ]
     },
@@ -3319,7 +3318,6 @@
         "w_eu",
         "w_asia",
         "w_me",
-        "w_latam",
         "w_neigh",
         "country_free",
         "hindi_abroad"
@@ -3333,8 +3331,7 @@
         "a_comedy",
         "a_crime",
         "a_anim",
-        "a_health",
-        "a_explicit"
+        "a_health"
       ]
     }
   ],
