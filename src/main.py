@@ -16,6 +16,10 @@ try:
     import check_links
 except Exception:
     check_links = None
+try:
+    import smartlink
+except Exception:
+    smartlink = None
 
 HERE = pathlib.Path(__file__).parent
 RAW = "https://raw.githubusercontent.com/vaishnavi596/tv-app/main/src/"
@@ -63,6 +67,38 @@ def fetch(name):
     req = urllib.request.Request(RAW + name + "?t=%d" % time.time(), headers={"User-Agent": "tv-hub"})
     with urllib.request.urlopen(req, timeout=12) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def icon_src(t):
+    if t.get("icon"):
+        return t["icon"]
+    try:
+        import urllib.parse as up
+        host = up.urlsplit(t["url"]).netloc
+    except Exception:
+        return ""
+    if not host or "youtube.com" in host or "youtu.be" in host:
+        return ""
+    return "https://www.google.com/s2/favicons?domain=%s&sz=64" % host
+
+
+def avatar(name):
+    colors = ["#e53935", "#8e24aa", "#3949ab", "#00897b", "#f4511e", "#6d4c41", "#1e88e5", "#43a047"]
+    ch = (name.strip()[:1] or "?").upper()
+    return ft.Container(ft.Text(ch, size=11, weight=ft.FontWeight.BOLD, color="#ffffff"), width=20, height=20,
+                        border_radius=10, alignment=ft.alignment.center,
+                        bgcolor=colors[sum(map(ord, name)) % len(colors)])
+
+
+def logo(t):
+    src = icon_src(t)
+    if not src:
+        return avatar(t["name"])
+    try:
+        return ft.Image(src=src, width=20, height=20, fit=ft.ImageFit.CONTAIN, border_radius=4,
+                        error_content=avatar(t["name"]))
+    except Exception:
+        return avatar(t["name"])
 
 
 def tkey(t):
@@ -203,10 +239,11 @@ def app(page: ft.Page):
             tag_texts.append(tg)
             tile_boxes.append(ft.Container(
                 content=ft.Column([
+                    logo(t),
                     ft.Text(star + t["name"], size=13, weight=ft.FontWeight.BOLD, color=TXT,
                             max_lines=2, overflow=ft.TextOverflow.ELLIPSIS), tg,
                 ], alignment=ft.MainAxisAlignment.CENTER, spacing=4),
-                bgcolor=CARD, border_radius=12, padding=8, height=84,
+                bgcolor=CARD, border_radius=12, padding=8, height=100,
                 expand=True, animate_scale=120,
                 on_click=lambda e, i=i: open_tile(i),
                 on_long_press=lambda e, i=i: toggle_fav(i)))
@@ -327,25 +364,55 @@ def app(page: ft.Page):
 
     # ---------- own link ----------
     def add_link(e=None):
-        nm = ft.TextField(label="नाम", dense=True)
-        ur = ft.TextField(label="लिंक (https://…)", dense=True)
+        inp = ft.TextField(label="लिंक या चैनल का नाम (जैसा भी हो)", dense=True, autofocus=True)
+        msg = ft.Text("टूटा-फूटा लिंक भी चलेगा; मैं सुधार दूँगा। सिर्फ़ नाम लिखें तो खोज बना दूँगा।",
+                      size=12, color=DIM)
 
-        def save(ev):
-            u = (ur.value or "").strip()
-            n = (nm.value or "").strip()
-            if not n or not u.startswith("http"):
-                status.value = "नाम और https:// वाला लिंक चाहिए"
-                dlg.open = False
+        def run(save):
+            raw = inp.value or ""
+            if smartlink is None:
+                msg.value = "स्मार्ट-लिंक मॉड्यूल नहीं मिला"
                 page.update()
                 return
-            mine.append({"name": n, "url": u, "tag": "मेरा लिंक", "age": 0, "lang": "any"})
-            write_json("mine.json", mine)
-            dlg.open = False
-            status.value = "जोड़ दिया (मेरे → ➕ मेरे लिंक में)"
-            rebuild(False)
+            msg.value = "देख रहा हूँ…"
+            page.update()
 
-        dlg = ft.AlertDialog(title=ft.Text("अपना लिंक जोड़ें"), content=ft.Column([nm, ur], tight=True),
-                             actions=[ft.TextButton("सेव", on_click=save)])
+            def work():
+                known = {t["name"]: t["url"] for c in cats for t in c["tiles"]}
+                try:
+                    r = smartlink.resolve(raw, known)
+                except Exception as ex:
+                    r = {"ok": False, "note": "गड़बड़ी: %s" % type(ex).__name__}
+                if not r.get("ok"):
+                    msg.value = r.get("note", "")
+                    page.update()
+                    return
+                if save:
+                    if not any(m["url"] == r["url"] for m in mine):
+                        mine.append({"name": r["name"], "url": r["url"], "tag": "मेरा लिंक", "age": 0,
+                                     "lang": "any", "icon": r.get("icon", "")})
+                        write_json("mine.json", mine)
+                    msg.value = "✓ जुड़ गया: %s — %s  (मेरे → ➕ मेरे लिंक)" % (r["name"], r["note"])
+                    rebuild(False)
+                else:
+                    msg.value = "खोल रहा हूँ: %s — %s" % (r["name"], r["note"])
+                    page.update()
+                    try:
+                        page.launch_url(r["url"])
+                    except Exception as ex:
+                        msg.value = "नहीं खुला: %s" % ex
+                        page.update()
+
+            threading.Thread(target=work, daemon=True).start()
+
+        def close(ev):
+            dlg.open = False
+            page.update()
+
+        dlg = ft.AlertDialog(title=ft.Text("लिंक जोड़ें / खोलें"), content=ft.Column([inp, msg], tight=True),
+                             actions=[ft.TextButton("सिर्फ़ खोलो", on_click=lambda ev: run(False)),
+                                      ft.TextButton("जोड़ो", on_click=lambda ev: run(True)),
+                                      ft.TextButton("बंद", on_click=close)])
         page.open(dlg)
 
     # ---------- kids mode (PIN) ----------

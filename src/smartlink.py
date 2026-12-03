@@ -1,0 +1,150 @@
+"""Smart link helper: turns whatever the user typed (broken link, bare domain, or just a name)
+into a working link + name + logo. Pure python (urllib) so it can be tested offline."""
+import difflib
+import html as _html
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+
+UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36"
+BLOCKED = (401, 403, 405, 429, 999)
+
+
+def looks_like_url(s):
+    s = s.strip()
+    return bool(s) and " " not in s and ("." in s or s.lower().startswith(("http", "www")))
+
+
+def normalize(raw):
+    """Fix typos in the scheme, stray spaces/quotes, missing https://."""
+    s = (raw or "").strip().strip("\"'<>()[]").replace("\u200b", "")
+    s = re.sub(r"\s+", "", s)
+    s = re.sub(r"^(?i:(https?|htps?|ttps?|http|hhtps?|htttps?))[:;]?/{0,3}", "", s)
+    return s
+
+
+def candidates(raw):
+    s = normalize(raw)
+    if not s:
+        return []
+    p = urllib.parse.urlsplit("https://" + s)
+    host, path, query = p.netloc, p.path, p.query
+    hosts = [host]
+    if host.startswith("www."):
+        hosts.append(host[4:])
+    else:
+        hosts.append("www." + host)
+    paths = [path + ("?" + query if query else "")]
+    segs = [x for x in path.split("/") if x]
+    while segs:
+        segs.pop()
+        paths.append("/" + "/".join(segs))
+    out = []
+    for sch in ("https", "http"):
+        for pa in paths:
+            for h in hosts:
+                u = "%s://%s%s" % (sch, h, pa)
+                if u not in out:
+                    out.append(u)
+    return out
+
+
+def fetch(url, timeout=8):
+    """-> (final_url, status, html_text). Raises on DNS/timeouts/404."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en,hi"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read(300000)
+            ct = r.headers.get_content_charset() or "utf-8"
+            return r.geturl(), r.status, body.decode(ct, "replace")
+    except urllib.error.HTTPError as e:
+        if e.code in BLOCKED:
+            return url, e.code, ""
+        raise
+
+
+def meta(htm, base):
+    name = None
+    m = re.search(r'<meta[^>]+property=["\']og:site_name["\'][^>]+content=["\']([^"\']+)', htm, re.I) or \
+        re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:site_name', htm, re.I)
+    if m:
+        name = _html.unescape(m.group(1)).strip()
+    if not name:
+        m = re.search(r"<title[^>]*>(.*?)</title>", htm, re.I | re.S)
+        if m:
+            t = _html.unescape(re.sub(r"\s+", " ", m.group(1))).strip()
+            parts = [x.strip() for x in re.split(r"\s[|\-–—:·»]\s", t) if x.strip()]
+            if parts:
+                name = min(parts, key=lambda x: (len(x) < 3, len(x)))
+                if len(name) > 40:
+                    name = parts[0][:40]
+    icon = None
+    best = 0
+    for tag in re.findall(r"<link\b[^>]*>", htm, re.I):
+        if not re.search(r'rel=["\'][^"\']*icon', tag, re.I):
+            continue
+        h = re.search(r'href=["\']([^"\']+)', tag, re.I)
+        if not h:
+            continue
+        score = 3 if "apple-touch" in tag.lower() else 1
+        sz = re.search(r'sizes=["\'](\d+)x', tag, re.I)
+        score = score * 1000 + (int(sz.group(1)) if sz else 0)
+        if score > best:
+            best, icon = score, urllib.parse.urljoin(base, _html.unescape(h.group(1)))
+    return name, icon
+
+
+def favicon_for(url):
+    host = urllib.parse.urlsplit(url).netloc
+    return "https://www.google.com/s2/favicons?domain=%s&sz=128" % host if host else ""
+
+
+def yt_search(q):
+    return "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q)
+
+
+def resolve(raw, known_names=None, fetch_fn=None):
+    """-> dict(ok, url, name, icon, note). known_names: {name: url} of catalog tiles for fuzzy match."""
+    fetch_fn = fetch_fn or fetch
+    raw = (raw or "").strip()
+    if not raw:
+        return {"ok": False, "note": "कुछ लिखिए: लिंक या चैनल का नाम"}
+    if not looks_like_url(raw) and not looks_like_url(normalize(raw)):
+        # a plain name: first look in our own list, else a YouTube search tile
+        if known_names:
+            def k(x):
+                return re.sub(r"[\W_]+", "", x.lower())
+            keys = {k(n): n for n in known_names}
+            q = k(raw)
+            hit = None
+            if len(q) >= 3:
+                subs = [kn for kn in keys if q in kn or kn in q]
+                if subs:
+                    hit = keys[min(subs, key=len)]
+                else:
+                    m = difflib.get_close_matches(q, list(keys), n=1, cutoff=0.7)
+                    hit = keys[m[0]] if m else None
+            if hit:
+                return {"ok": True, "url": known_names[hit], "name": hit, "icon": "",
+                        "note": "सूची में मिल गया: " + hit}
+        return {"ok": True, "url": yt_search(raw + " live"), "name": raw, "icon": "",
+                "note": "लिंक नहीं था, इसलिए '%s' की YouTube खोज बना दी" % raw}
+    cands = candidates(raw)
+    fixed_from = normalize(raw)
+    last = None
+    for i, u in enumerate(cands):
+        try:
+            final, code, htm = fetch_fn(u)
+        except Exception as ex:
+            last = ex
+            continue
+        name, icon = meta(htm, final) if htm else (None, None)
+        host = urllib.parse.urlsplit(final).netloc.replace("www.", "")
+        name = name or host.split(".")[0].title()
+        note = "लिंक सही था" if i == 0 and final.rstrip("/") == ("https://" + fixed_from).rstrip("/") else \
+            "लिंक सुधारा: %s" % final
+        if code in BLOCKED:
+            note += " (साइट ने जाँच रोकी, पर ऐप में खुल सकती है)"
+        return {"ok": True, "url": final, "name": name, "icon": icon or favicon_for(final), "note": note}
+    return {"ok": False, "note": "लिंक नहीं खुला (%s). नाम लिखकर देखिए, मैं खोज बना दूँगा." % type(last).__name__}
