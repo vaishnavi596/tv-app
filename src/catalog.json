@@ -43,8 +43,8 @@
     },
     {
      "name": "CNBC-TV18",
-     "url": "https://www.youtube.com/@CNBCTV18/live",
-     "tag": "बाज़ार • फ्री"
+     "url": "https://www.youtube.com/results?search_query=CNBC%20TV18%20live",
+     "tag": "YouTube खोज • फ्री"
     },
     {
      "name": "Republic Bharat",
@@ -157,13 +157,13 @@
     },
     {
      "name": "Motu Patlu",
-     "url": "https://www.youtube.com/@MotuPatluOfficial",
-     "tag": "आधिकारिक चैनल"
+     "url": "https://www.youtube.com/results?search_query=Motu%20Patlu%20official",
+     "tag": "YouTube खोज • फ्री"
     },
     {
      "name": "Nick India",
-     "url": "https://www.youtube.com/@NickIndia",
-     "tag": "आधिकारिक चैनल"
+     "url": "https://www.youtube.com/results?search_query=Nick%20India%20official",
+     "tag": "YouTube खोज • फ्री"
     },
     {
      "name": "Disney Junior",
@@ -204,8 +204,8 @@
     },
     {
      "name": "DD Sports",
-     "url": "https://www.youtube.com/@DDSports",
-     "tag": "सरकारी • फ्री"
+     "url": "https://www.youtube.com/results?search_query=DD%20Sports%20live",
+     "tag": "YouTube खोज • फ्री"
     },
     {
      "name": "ICC",
@@ -286,8 +286,8 @@
     },
     {
      "name": "Saregama",
-     "url": "https://www.youtube.com/@saregama",
-     "tag": "पुराने गाने • फ्री"
+     "url": "https://www.youtube.com/results?search_query=Saregama%20official",
+     "tag": "YouTube खोज • फ्री"
     }
    ]
   },
@@ -318,8 +318,8 @@
     },
     {
      "name": "France 24 English",
-     "url": "https://www.youtube.com/@FRANCE24English/live",
-     "tag": "फ्रांस • फ्री"
+     "url": "https://www.youtube.com/results?search_query=France%2024%20English%20live",
+     "tag": "YouTube खोज • फ्री"
     },
     {
      "name": "Euronews English",
@@ -353,8 +353,8 @@
     },
     {
      "name": "CGTN",
-     "url": "https://www.youtube.com/@CGTNOfficial/live",
-     "tag": "चीन • फ्री"
+     "url": "https://www.youtube.com/results?search_query=CGTN%20live",
+     "tag": "YouTube खोज • फ्री"
     }
    ]
   },
@@ -382,11 +382,6 @@
      "name": "Plex Free",
      "url": "https://watch.plex.tv/",
      "tag": "फ्री • विज्ञापन"
-    },
-    {
-     "name": "Crackle",
-     "url": "https://www.crackle.com/",
-     "tag": "US • फ्री"
     },
     {
      "name": "Kanopy",
