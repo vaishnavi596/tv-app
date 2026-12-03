@@ -3355,6 +3355,83 @@
       "name": "Explicit 18+ (लाइसेंस प्राप्त पार्टनर)",
       "icon": "LOCK",
       "tiles": []
+    },
+    {
+      "id": "hindi_free_tv",
+      "name": "हिंदी फ्री TV",
+      "icon": "LIVE_TV",
+      "tiles": [
+        {
+          "name": "WAVES – सभी फ्री लाइव चैनल",
+          "url": "https://wavespb.com/",
+          "tag": "Prasar Bharati • फ्री लाइव TV",
+          "age": 0,
+          "lang": "hi"
+        },
+        {
+          "name": "DD National LIVE",
+          "url": "https://wavespb.com/",
+          "tag": "सरकारी • WAVES पर फ्री",
+          "age": 0,
+          "lang": "hi"
+        },
+        {
+          "name": "DD Sports LIVE",
+          "url": "https://wavespb.com/",
+          "tag": "खेल • WAVES पर फ्री",
+          "age": 0,
+          "lang": "hi"
+        },
+        {
+          "name": "DD Bihar",
+          "url": "https://wavespb.com/",
+          "tag": "बिहार/क्षेत्रीय • फ्री",
+          "age": 0,
+          "lang": "hi"
+        },
+        {
+          "name": "DD Kisan",
+          "url": "https://wavespb.com/",
+          "tag": "कृषि • फ्री",
+          "age": 0,
+          "lang": "hi"
+        },
+        {
+          "name": "DD Bharati",
+          "url": "https://wavespb.com/",
+          "tag": "संस्कृति • फ्री",
+          "age": 0,
+          "lang": "hi"
+        },
+        {
+          "name": "DD Urdu",
+          "url": "https://wavespb.com/",
+          "tag": "भाषा/मनोरंजन • फ्री",
+          "age": 0,
+          "lang": "hi"
+        },
+        {
+          "name": "DD India",
+          "url": "https://wavespb.com/",
+          "tag": "समाचार/दुनिया • फ्री",
+          "age": 0,
+          "lang": "hi"
+        },
+        {
+          "name": "Dangal TV – पूरे हिंदी एपिसोड",
+          "url": "https://www.youtube.com/@DangalTVChannel",
+          "tag": "आधिकारिक YouTube • फ्री एपिसोड",
+          "age": 13,
+          "lang": "hi"
+        },
+        {
+          "name": "DD Free Dish – फ्री चैनल सूची",
+          "url": "https://prasarbharati.gov.in/en/free-dish/",
+          "tag": "आधिकारिक FTA चैनल सूची • फ्री",
+          "age": 0,
+          "lang": "hi"
+        }
+      ]
     }
   ],
   "groups": [
@@ -3373,7 +3450,8 @@
         "hindi_movies",
         "romantic",
         "world_tv",
-        "livetv_app"
+        "livetv_app",
+        "hindi_free_tv"
       ]
     },
     {
