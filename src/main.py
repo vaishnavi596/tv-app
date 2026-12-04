@@ -185,13 +185,38 @@ def app(page: ft.Page):
     def pf_(n):
         return n if prof["p"] == PROFILES[0] else "%d_%s" % (PROFILES.index(prof["p"]), n)
 
+    def cs_get(key):
+        try:
+            v = page.client_storage.get("tvhub." + key)
+            return json.loads(v) if isinstance(v, str) and v else None
+        except Exception:
+            return None
+
+    def cs_set(key, obj):
+        try:
+            page.client_storage.set("tvhub." + key, json.dumps(obj, ensure_ascii=False))
+        except Exception:
+            pass
+
+    save_err = {"e": ""}
+
     def sv(n, obj):
-        write_json(pf_(n), obj)
+        # two independent stores: a file in app storage AND the phone's own key-value store
+        try:
+            STORE.mkdir(parents=True, exist_ok=True)
+            (STORE / pf_(n)).write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+        except Exception as ex:
+            save_err["e"] = "फ़ाइल-सेव नहीं हुई (%s)" % type(ex).__name__
+        cs_set(pf_(n), obj)
+
+    def ld(n):
+        v = read_json(STORE / pf_(n))
+        return v if v is not None else cs_get(pf_(n))
 
     def load_prof():
-        return (list(read_json(STORE / pf_("favs.json")) or []), list(read_json(STORE / pf_("recent.json")) or []),
-                list(read_json(STORE / pf_("mine.json")) or []), list(read_json(STORE / pf_("hidden.json")) or []),
-                dict(read_json(STORE / pf_("counts.json")) or {}))
+        return (list(ld("favs.json") or []), list(ld("recent.json") or []),
+                list(ld("mine.json") or []), list(ld("hidden.json") or []),
+                dict(ld("counts.json") or {}))
 
     favs, recent, mine, hidden, counts = [], [], [], [], {}
     favs[:], recent[:], mine[:], hidden[:] = load_prof()[:4]
@@ -641,7 +666,10 @@ def app(page: ft.Page):
                                      "tag": "मेरा लिंक", "age": 0, "lang": "any", "icon": ""})
                         sv("mine.json", mine)
                     msg.value = "✓ लिंक जुड़ गया — 📁 मेरे लिंक में सबसे ऊपर है"
+                    dlg.open = False
                     goto_mine()
+                    status.value = save_err["e"] or "✓ लिंक सेव हुआ — 📁 मेरे लिंक में सबसे ऊपर"
+                    page.update()
                 else:
                     msg.value = "ब्राउज़र में खोल रहा हूँ: " + parsed.netloc
                     page.update()
@@ -675,7 +703,10 @@ def app(page: ft.Page):
                                      "lang": "any", "icon": r.get("icon", "")})
                         sv("mine.json", mine)
                     msg.value = "✓ जुड़ गया: %s — %s  (📁 मेरे लिंक में सबसे ऊपर)" % (r["name"], r["note"])
+                    dlg.open = False
                     goto_mine()
+                    status.value = save_err["e"] or "✓ %s सेव हुआ — 📁 मेरे लिंक में सबसे ऊपर" % r["name"]
+                    page.update()
                 else:
                     msg.value = "खोल रहा हूँ: %s — %s" % (r["name"], r["note"])
                     page.update()
@@ -704,12 +735,25 @@ def app(page: ft.Page):
             page.update()
             page.launch_url(u)
 
-        dlg = ft.AlertDialog(title=ft.Text("लिंक जोड़ें / खोलें"), content=ft.Column([inp, msg], tight=True),
-                             actions=[ft.TextButton("खोलो", on_click=lambda ev: run(False)),
-                                      ft.TextButton("जोड़ो", on_click=lambda ev: run(True)),
-                                      ft.TextButton("Google", on_click=lambda ev: web("g")),
-                                      ft.TextButton("Bing", on_click=lambda ev: web("b")),
-                                      ft.TextButton("बंद", on_click=close)])
+        def mkb(label, fn):
+            return ft.Container(ft.Text(label, size=14, weight=ft.FontWeight.BOLD, color="#000000"),
+                                padding=ft.padding.symmetric(horizontal=14, vertical=9), border_radius=16,
+                                bgcolor=SEL if label in ("जोड़ो", "खोलो") else "#8ab4f8", on_click=lambda ev: fn())
+
+        inp.filled = True
+        inp.bgcolor = "#1b2230"
+        inp.border_color = SEL
+        inp.color = TXT
+        inp.text_size = 14
+        inp.width = 300
+        dlg = ft.AlertDialog(
+            title=ft.Text("लिंक जोड़ें / खोलें", size=18),
+            content=ft.Column([inp, msg,
+                               ft.Row([mkb("जोड़ो", lambda: run(True)), mkb("खोलो", lambda: run(False)),
+                                       mkb("Google", lambda: web("g")), mkb("Bing", lambda: web("b")),
+                                       mkb("बंद", lambda: close(None))], spacing=8, run_spacing=8, wrap=True)],
+                              tight=True, spacing=10, scroll=ft.ScrollMode.AUTO, width=300),
+            inset_padding=ft.padding.symmetric(horizontal=16, vertical=10), scrollable=True)
         page.open(dlg)
 
     # ---------- kids mode (PIN) ----------
@@ -959,7 +1003,9 @@ def app(page: ft.Page):
                 size=10, color=DIM),
         tools, remote,
     ], expand=True, spacing=6), expand=True))
-    st["g"] = 1  # start on News
+    st["g"] = 0 if mine else 1  # saved links exist -> open on "मेरे / 📁 मेरे लिंक"; else News
+    if mine:
+        status.value = "📁 %d लिंक सेव हैं" % len(mine)
     rebuild()
     threading.Thread(target=ota, daemon=True).start()
 
