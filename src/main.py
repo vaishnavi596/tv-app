@@ -240,7 +240,7 @@ def app(page: ft.Page):
         if cid == "recent":
             return {"name": "🕘 हाल में", "tiles": [at[k] for k in reversed(recent) if k in at]}
         if cid == "mine":
-            return {"name": "➕ मेरे लिंक", "tiles": list(mine)}
+            return {"name": "📁 मेरे लिंक", "tiles": list(reversed(mine))}
         if cid == "today":
             pool = sorted((t for t in at.values() if tile_ok(t)), key=tkey)
             rg = random.Random(time.strftime("%Y-%m-%d") + prof["p"])
@@ -269,8 +269,8 @@ def app(page: ft.Page):
         if st["q"].strip():
             return [virtual("search")]
         if st["g"] == 0:
-            return [virtual("today"), virtual("fav"), virtual("recent"), virtual("top"), virtual("new"),
-                    virtual("mine"), virtual("hidden")]
+            return [virtual("mine"), virtual("today"), virtual("fav"), virtual("recent"), virtual("top"),
+                    virtual("new"), virtual("hidden")]
         vg = vgroups()
         if st["g"] - 1 >= len(vg):
             st["g"] = 1
@@ -361,7 +361,8 @@ def app(page: ft.Page):
                 row = row + [ft.Container(expand=True)]
             grid.controls.append(ft.Row(row, spacing=10))
         if not tiles:
-            grid.controls.append(ft.Text("यहाँ कुछ नहीं है। (फ़िल्टर बदलिए, या टाइल को देर तक दबाकर मेन्यू से ⭐ बनाइए)",
+            grid.controls.append(ft.Text(("यहाँ अभी कोई लिंक नहीं। नीचे '+ लिंक' दबाकर जोड़िए" if st["g"] == 0 and st["c"] == 0 and not st["q"].strip()
+                                          else "यहाँ कुछ नहीं है। (फ़िल्टर बदलिए, या टाइल को देर तक दबाकर मेन्यू से ⭐ बनाइए)"),
                                          size=12, color=DIM))
         st["t"] = min(st["t"], max(0, len(tiles) - 1))
 
@@ -639,8 +640,8 @@ def app(page: ft.Page):
                         mine.append({"name": parsed.netloc.replace("www.", ""), "url": cleaned,
                                      "tag": "मेरा लिंक", "age": 0, "lang": "any", "icon": ""})
                         sv("mine.json", mine)
-                    msg.value = "✓ लिंक जुड़ गया — मेरे → ➕ मेरे लिंक में देखें"
-                    rebuild(False)
+                    msg.value = "✓ लिंक जुड़ गया — 📁 मेरे लिंक में सबसे ऊपर है"
+                    goto_mine()
                 else:
                     msg.value = "ब्राउज़र में खोल रहा हूँ: " + parsed.netloc
                     page.update()
@@ -673,8 +674,8 @@ def app(page: ft.Page):
                         mine.append({"name": r["name"], "url": r["url"], "tag": "मेरा लिंक", "age": 0,
                                      "lang": "any", "icon": r.get("icon", "")})
                         sv("mine.json", mine)
-                    msg.value = "✓ जुड़ गया: %s — %s  (मेरे → ➕ मेरे लिंक)" % (r["name"], r["note"])
-                    rebuild(False)
+                    msg.value = "✓ जुड़ गया: %s — %s  (📁 मेरे लिंक में सबसे ऊपर)" % (r["name"], r["note"])
+                    goto_mine()
                 else:
                     msg.value = "खोल रहा हूँ: %s — %s" % (r["name"], r["note"])
                     page.update()
@@ -767,6 +768,11 @@ def app(page: ft.Page):
             pin_dialog("बच्चे मोड बंद करने का PIN", chk)
 
     # ---------- profiles / view mode / app update ----------
+    def goto_mine():
+        st["g"], st["q"], st["zone"] = 0, "", "grid"
+        search.value = ""
+        rebuild()
+
     def switch_profile(e=None):
         i = (PROFILES.index(prof["p"]) + 1) % len(PROFILES)
         prof["p"] = PROFILES[i]
