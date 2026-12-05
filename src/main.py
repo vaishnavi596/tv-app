@@ -915,31 +915,54 @@ def app(page: ft.Page):
         page.update()
 
         def work():
-            allc = cats + [{"name": "मेरे लिंक", "tiles": mine}]
-            res = check_links.run(allc)
-            for u, r in res.items():
-                health[u] = r["s"]
-            down, warn, okc = [], [], 0
-            for c in allc:
-                for t in c["tiles"]:
-                    s = health.get(t["url"])
-                    if s == "down":
-                        down.append("✗ %s / %s  [%s]" % (c["name"], t["name"], res[t["url"]].get("code") or res[t["url"]].get("err")))
-                    elif s == "warn":
-                        warn.append("? %s / %s" % (c["name"], t["name"]))
-                    else:
-                        okc += 1
-            lines = ["डॉक्टर रिपोर्ट %s" % time.strftime("%d-%m %H:%M"),
-                     "ठीक: %d  |  शायद ठीक(?): %d  |  नहीं चले(✗): %d" % (okc, len(warn), len(down)),
-                     "", "--- नहीं चले ---"] + (down or ["कोई नहीं"]) + \
-                    ["", "--- ? (साइट ने जाँच रोकी, ऐप में खुल सकती है) ---"] + (warn or ["कोई नहीं"]) + \
-                    ["", "ध्यान: YouTube LIVE/खोज लिंक हमेशा ✓ दिखेंगे; चैनल लाइव है या नहीं यह जाँच से नहीं पता चलता."]
-            last_report["text"] = "\n".join(lines)
-            report_box.value = last_report["text"]
-            report_wrap.visible = True
-            status.value = "जाँच पूरी: %d ✗, %d ?" % (len(down), len(warn))
-            refresh_tags()
-            paint()
+            try:
+                allc = cats + [{"name": "मेरे लिंक", "tiles": mine}]
+                res = check_links.run(allc)
+                for url, result in res.items():
+                    health[url] = result.get("s", "warn")
+                down, warn, okc = [], [], 0
+                for category in allc:
+                    for tile in category.get("tiles", []):
+                        url = (tile.get("url") or "").strip()
+                        result = res.get(url, {"s": "warn", "reason": "जाँच परिणाम नहीं मिला"})
+                        state = result.get("s", "warn")
+                        label = "%s / %s" % (category.get("name", "—"), tile.get("name", "—"))
+                        detail = result.get("reason") or ("HTTP " + str(result.get("code")))
+                        if state == "down":
+                            down.append("✗ %s  [%s]" % (label, detail))
+                        elif state == "warn":
+                            warn.append("? %s  [%s]" % (label, detail))
+                        else:
+                            okc += 1
+                duplicates = check_links.duplicate_urls(allc)
+                unique_count = len(res)
+                tile_count = sum(len(c.get("tiles", [])) for c in allc)
+                duplicate_lines = []
+                for url, names in list(duplicates.items())[:30]:
+                    duplicate_lines.append("• %s — %s" % (url, "; ".join(names)))
+                lines = [
+                    "डॉक्टर रिपोर्ट %s" % time.strftime("%d-%m %H:%M"),
+                    "टाइल: %d | अलग URL: %d | डुप्लिकेट URL: %d" % (tile_count, unique_count, len(duplicates)),
+                    "ठीक टाइल: %d | जाँच-अनिश्चित(?): %d | निश्चित रूप से अनुपलब्ध(✗): %d" %
+                    (okc, len(warn), len(down)),
+                    "", "--- निश्चित रूप से अनुपलब्ध (404/410) ---"
+                ] + (down or ["कोई नहीं"]) + [
+                    "", "--- जाँच-अनिश्चित (ब्लॉक/टाइमआउट/सर्वर त्रुटि) ---"
+                ] + (warn or ["कोई नहीं"]) + [
+                    "", "--- डुप्लिकेट URL ---"
+                ] + (duplicate_lines or ["कोई नहीं"]) + [
+                    "", "ध्यान: HTTP जाँच केवल वेबसाइट तक पहुँच बताती है; इससे लाइव चैनल/वीडियो चलने की पुष्टि नहीं होती।"
+                ]
+                last_report["text"] = "\n".join(lines)
+                report_box.value = last_report["text"]
+                report_wrap.visible = True
+                status.value = "जाँच पूरी: %d अनुपलब्ध, %d अनिश्चित, %d डुप्लिकेट" % (
+                    len(down), len(warn), len(duplicates))
+                refresh_tags()
+                paint()
+            except Exception as ex:
+                status.value = "Link Doctor विफल: %s" % type(ex).__name__
+                page.update()
 
         threading.Thread(target=work, daemon=True).start()
 
