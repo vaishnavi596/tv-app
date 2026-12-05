@@ -1,0 +1,42 @@
+name: TV Hub Tests
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "src/**"
+      - "tools/check_links.py"
+      - "tests/**"
+      - ".github/workflows/tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tools/check_links.py"
+      - "tests/**"
+      - ".github/workflows/tests.yml"
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Python and catalog
+        run: |
+          python3 - <<'PY'
+          import ast, json
+          from pathlib import Path
+          for path in (Path("src/main.py"), Path("src/check_links.py"), Path("tools/check_links.py")):
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          data = json.loads(Path("src/catalog.json").read_text(encoding="utf-8"))
+          assert data.get("categories"), "catalog categories missing"
+          assert all(tile.get("url") for cat in data["categories"] for tile in cat.get("tiles", [])), "tile URL missing"
+          print("Python syntax and catalog validation passed")
+          PY
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python3 -m unittest discover -s tests -v
