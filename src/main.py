@@ -953,7 +953,7 @@ def app(page: ft.Page):
                 ] + (duplicate_lines or ["कोई नहीं"]) + [
                     "", "ध्यान: HTTP जाँच केवल वेबसाइट तक पहुँच बताती है; इससे लाइव चैनल/वीडियो चलने की पुष्टि नहीं होती।"
                 ]
-                last_report["text"] = "\\n".join(lines)
+                last_report["text"] = "\n".join(lines)
                 report_box.value = last_report["text"]
                 report_wrap.visible = True
                 status.value = "जाँच पूरी: %d अनुपलब्ध, %d अनिश्चित, %d डुप्लिकेट" % (
