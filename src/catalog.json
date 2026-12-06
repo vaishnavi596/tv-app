@@ -1,5 +1,5 @@
 {
-  "note": "Official provider websites and broadcaster-published streams only. This hub opens each provider's own app or website; it does not host, download, proxy, or re-stream content. The PIN-protected 18+ section currently contains public celebrity glamour galleries and interviews only, not verified age-rated live TV. No international adult-TV channel is listed unless a free, official, direct-play live stream is independently verified. Separate adult video platforms may be listed only with clear disclosure when free public content coexists with paid rooms or locked content. Provider age checks, territory rules and local law still apply. VPN connectivity does not override licensing, geo-blocks, or provider terms. No leaked, private, non-consensual, or deepfake intimate material is allowed. App PIN is a local content filter, not legal age verification.",
+  "note": "Official provider websites and broadcaster-published streams only. This hub opens each provider's own app or website; it does not host, download, proxy, or re-stream content. The PIN-protected 18+ section lists the SWAG public live/video service; some rooms or content may require payment, so only items explicitly marked free should be treated as free. Provider age checks, territory rules and local law still apply. VPN connectivity does not override licensing, geo-blocks, or provider terms. No leaked, private, non-consensual, or deepfake intimate material is allowed. App PIN is a local content filter, not legal age verification.",
   "categories": [
     {
       "id": "news",
@@ -3056,62 +3056,6 @@
       ]
     },
     {
-      "id": "celebrity_glamour",
-      "name": "सेलिब्रिटी ग्लैमर • 18+ PIN",
-      "icon": "PHOTO_CAMERA",
-      "tiles": [
-        {
-          "name": "Bollywood Hungama – Celebrity Photos",
-          "url": "https://www.bollywoodhungama.com/photos/celeb-photos/",
-          "tag": "फ्री • सार्वजनिक सेलिब्रिटी फोटो",
-          "lang": "hi",
-          "age": 18
-        },
-        {
-          "name": "Bollywood Hungama – Celebrity Wallpapers",
-          "url": "https://www.bollywoodhungama.com/photos/celeb-wallpapers/",
-          "tag": "फ्री • ग्लैमर/फैशन फोटो",
-          "lang": "hi",
-          "age": 18
-        },
-        {
-          "name": "India Today – Celebrity Photos",
-          "url": "https://www.indiatoday.in/photo",
-          "tag": "फ्री • सेलिब्रिटी और इवेंट गैलरी",
-          "lang": "hi",
-          "age": 18
-        },
-        {
-          "name": "Times of India – Photogallery",
-          "url": "https://photogallery.indiatimes.com/",
-          "tag": "फ्री • बॉलीवुड/इंटरनेशनल फोटो",
-          "lang": "hi",
-          "age": 18
-        },
-        {
-          "name": "Indian Express – Entertainment Gallery",
-          "url": "https://indianexpress.com/photos/entertainment-gallery/",
-          "tag": "फ्री • फिल्म/रेड कार्पेट",
-          "lang": "hi",
-          "age": 18
-        },
-        {
-          "name": "IndiaForums – Celebrity Galleries",
-          "url": "https://www.indiaforums.com/gallery",
-          "tag": "फ्री • इवेंट/फैशन फोटो",
-          "lang": "hi",
-          "age": 18
-        },
-        {
-          "name": "Bollywood Hungama – Official Videos",
-          "url": "https://www.youtube.com/@BollywoodHungama",
-          "tag": "फ्री • आधिकारिक इंटरव्यू/वीडियो",
-          "lang": "hi",
-          "age": 18
-        }
-      ]
-    },
-    {
       "id": "global_adult_video",
       "name": "ग्लोबल 18+ लाइव वीडियो • PIN",
       "icon": "LIVE_TV",
@@ -3203,7 +3147,6 @@
     {
       "name": "18+ मनोरंजन",
       "ids": [
-        "celebrity_glamour",
         "global_adult_video"
       ]
     }
