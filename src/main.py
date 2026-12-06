@@ -782,6 +782,43 @@ def app(page: ft.Page):
             inset_padding=ft.padding.symmetric(horizontal=16, vertical=10), scrollable=True)
         page.open(dlg)
 
+    # ---------- 18+ discovery and improvement ----------
+    def adult_discovery(e=None):
+        q = ft.TextField(label="चैनल / वेबसाइट / देश खोजें", hint_text="उदा. official adult TV streaming Europe",
+                         dense=True, autofocus=True, expand=True)
+        info = ft.Text("यह खोज आधिकारिक वेबसाइटें ढूँढने में मदद करेगी। मुफ्त, पेड, देश-उपलब्धता और ब्राउज़र प्लेबैक अलग से जाँचें।",
+                       size=12, color=DIM)
+        checklist = ft.Text("जोड़ने से पहले जाँचें: आधिकारिक डोमेन • सार्वजनिक वेब प्लेयर • मुफ्त/पेड • देश की उपलब्धता • 18+ नियम",
+                            size=11, color=TXT)
+        def search_web(engine):
+            term = (q.value or "").strip()
+            if not term:
+                info.value = "पहले चैनल, वेबसाइट या देश लिखें"
+                page.update()
+                return
+            import urllib.parse as up
+            suffix = " official website streaming live TV subscription availability"
+            base = "https://www.google.com/search?q=" if engine == "g" else "https://www.bing.com/search?q="
+            page.launch_url(base + up.quote(term + suffix))
+            info.value = "ब्राउज़र में खोज खुली। सही आधिकारिक लिंक मिलने पर '+ लिंक' से अपने लिंक में जोड़ें।"
+            page.update()
+        def add_candidate(ev):
+            dlg.open = False
+            page.update()
+            add_link()
+        def close(ev):
+            dlg.open = False
+            page.update()
+        dlg = ft.AlertDialog(title=ft.Text("18+ चैनल खोजें और सुधारें"),
+            content=ft.Column([q, info, checklist,
+                ft.Text("आगे क्या जोड़ना चाहिए", weight=ft.FontWeight.BOLD, color=SEL),
+                ft.Text("1. मुफ्त आधिकारिक लाइव टीवी\n2. आधिकारिक पेड टीवी प्लेयर\n3. वीडियो ऑन डिमांड\n4. देश के अनुसार उपलब्ध सेवाएँ\n5. टूटे/रीडायरेक्ट लिंक का सुधार", size=12, color=TXT),
+                ft.Row([chip("Google", lambda: search_web("g")), chip("Bing", lambda: search_web("b"))], wrap=True),
+                ft.Row([chip("+ लिंक जोड़ें", add_candidate), chip("बंद", close)], wrap=True)
+            ], tight=True, spacing=9, scroll=ft.ScrollMode.AUTO, width=320),
+            inset_padding=ft.padding.symmetric(horizontal=16, vertical=10), scrollable=True)
+        page.open(dlg)
+
     # ---------- kids mode (PIN) ----------
     def pin_dialog(title, done):
         pf = ft.TextField(label="4 अंक का PIN", password=True, keyboard_type=ft.KeyboardType.NUMBER,
@@ -1024,7 +1061,7 @@ def app(page: ft.Page):
     ], alignment=ft.MainAxisAlignment.CENTER, spacing=6, wrap=True)
     tools = ft.Row([btn("जाँच", doctor, 64), btn("रिपोर्ट", toggle_report, 72), btn("कॉपी", copy_report, 60),
                     btn("अपडेट", lambda: threading.Thread(target=ota, daemon=True).start(), 72),
-                    btn("+ लिंक", add_link, 70), btn("बैकअप", do_backup, 66), btn("रिस्टोर", do_restore, 72)],
+                    btn("18+ खोज", adult_discovery, 76), btn("+ लिंक", add_link, 70), btn("बैकअप", do_backup, 66), btn("रिस्टोर", do_restore, 72)],
                    alignment=ft.MainAxisAlignment.CENTER, spacing=6, wrap=True)
 
     search = ft.TextField(hint_text="खोजें…", dense=True, height=38, text_size=13, expand=True,
