@@ -1,5 +1,5 @@
 {
-  "note": "Official provider websites and broadcaster-published streams only. This hub opens each provider's own app or website; it does not host, download, proxy, or re-stream content. The PIN-protected 18+ section lists the SWAG public live/video service; some rooms or content may require payment, so only items explicitly marked free should be treated as free. Provider age checks, territory rules and local law still apply. VPN connectivity does not override licensing, geo-blocks, or provider terms. No leaked, private, non-consensual, or deepfake intimate material is allowed. App PIN is a local content filter, not legal age verification.",
+  "note": "Official provider websites only. The hub opens each provider's own app or website and does not host, download, proxy, or re-stream content. The PIN-protected 18+ section contains third-party adult live webcam platforms. Public rooms may be free, while tips, tokens, private shows, messaging, memberships or some videos can cost money; check the price shown by the provider before selecting any paid feature. SWAG registration is free but exclusive content and some streams are paid. Provider age checks, territory rules and local law apply; the app PIN is a local content filter, not legal age verification. No leaked, private, non-consensual, or deepfake intimate material is allowed.",
   "categories": [
     {
       "id": "news",
@@ -3064,6 +3064,27 @@
           "name": "SWAG – Free Public Live & Videos",
           "url": "https://swag.live/en/",
           "tag": "ताइवान • मुफ्त पब्लिक लाइव/वीडियो; कुछ रूम/कंटेंट paid",
+          "lang": "en",
+          "age": 18
+        },
+        {
+          "name": "BongaCams – Free Public Live Cams",
+          "url": "https://bongacams.com/",
+          "tag": "अंतरराष्ट्रीय • पब्लिक लाइव रूम मुफ्त; टिप्स/प्राइवेट शो paid हो सकते हैं",
+          "lang": "en",
+          "age": 18
+        },
+        {
+          "name": "MyFreeCams – Free Live Webcam Rooms",
+          "url": "https://www.myfreecams.com/",
+          "tag": "अंतरराष्ट्रीय • गेस्ट को लाइव रूम देखना मुफ्त; चैट/प्राइवेट फीचर अलग",
+          "lang": "en",
+          "age": 18
+        },
+        {
+          "name": "CAM4 – Live Adult Webcam Shows",
+          "url": "https://www.cam4.com/",
+          "tag": "अंतरराष्ट्रीय • लाइव पब्लिक ब्रॉडकास्ट; अकाउंट मुफ्त; टोकन/टिप्स वैकल्पिक",
           "lang": "en",
           "age": 18
         }
