@@ -1,5 +1,5 @@
 {
-  "note": "Official apps/sites only. This hub opens each provider's own app or website; it does not download, proxy, or re-stream content. Availability, age ratings, subscriptions and territory rules are controlled by each provider. VPN connectivity does not override licensing, geo-blocks, or provider terms. Explicit 18+ playback remains disabled until a verified provider supplies lawful distribution rights for the target territory.",
+  "note": "Official apps/sites and broadcaster-published streams only. This hub opens each provider's own app or website; it does not download, proxy, or re-stream content. Availability, age ratings, subscriptions and territory rules are controlled by each provider. VPN connectivity does not override licensing, geo-blocks, or provider terms. Use only free/ad-supported content; paid-only content is excluded. Explicit 18+ playback remains disabled until a verified provider supplies lawful distribution rights for the target territory.",
   "categories": [
     {
       "id": "news",
@@ -3034,6 +3034,26 @@
           "lang": "hi"
         }
       ]
+    },
+    {
+      "id": "global_free_live_tv",
+      "name": "दुनिया के मुफ्त लाइव TV",
+      "icon": "PUBLIC",
+      "tiles": [
+        {
+          "name": "GlobeNow – 64 देशों के लाइव चैनल",
+          "url": "https://globenow.tv/tv",
+          "tag": "फ्री • आधिकारिक YouTube लाइव • देश अनुसार",
+          "lang": "any"
+        },
+        {
+          "name": "Plex – Free Live TV",
+          "url": "https://watch.plex.tv/live-tv",
+          "tag": "फ्री • विज्ञापन • चैनल देश अनुसार",
+          "lang": "any",
+          "pkg": "com.plexapp.android"
+        }
+      ]
     }
   ],
   "groups": [
@@ -3106,7 +3126,8 @@
         "w_me",
         "w_neigh",
         "country_free",
-        "hindi_abroad"
+        "hindi_abroad",
+        "global_free_live_tv"
       ]
     }
   ],
