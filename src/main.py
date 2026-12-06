@@ -255,6 +255,8 @@ def app(page: ft.Page):
             return False
         if st["kids"] and t.get("age", 0) > 7:
             return False
+        if t.get("age", 0) >= 18 and not st.get("adult_unlocked", False):
+            return False
         lg = t.get("lang", "any")
         return st["lang"] == "all" or lg in ("any", st["lang"])
 
@@ -285,7 +287,7 @@ def app(page: ft.Page):
         return any(c["id"] in ids and any(tile_ok(t) for t in c["tiles"]) for c in cats)
 
     def vgroups():
-        return [g for g in groups if has_visible(g[1])]
+        return [g for g in groups if (g[0] == "18+ मनोरंजन" and not st["kids"]) or has_visible(g[1])]
 
     def group_names():
         return ["मेरे"] + [g[0] for g in vgroups()]
@@ -405,6 +407,30 @@ def app(page: ft.Page):
 
     # ---------- actions ----------
     def pick_group(i):
+        vg = vgroups()
+        if i > 0 and i - 1 < len(vg) and vg[i - 1][0] == "18+ मनोरंजन":
+            if st["kids"]:
+                status.value = "बच्चे मोड में 18+ सेक्शन बंद है"
+                page.update()
+                return
+            pin = STORE / "adult_pin.txt"
+            def unlock(v):
+                if not pin.exists():
+                    pin.write_text(v, encoding="utf-8")
+                    status.value = "18+ PIN बनाया गया — यह PIN सुरक्षित रखें"
+                else:
+                    good = pin.read_text(encoding="utf-8").strip()
+                    if v != good:
+                        status.value = "गलत 18+ PIN"
+                        page.update()
+                        return
+                    status.value = "18+ सेक्शन अनलॉक हुआ"
+                st["adult_unlocked"] = True
+                st["g"], st["q"] = i, ""
+                search.value = ""
+                rebuild()
+            pin_dialog("18+ सेक्शन का PIN डालें" if pin.exists() else "18+ के लिए नया 4-अंकीय PIN बनाइए", unlock)
+            return
         st["g"], st["q"] = i, ""
         search.value = ""
         rebuild()
@@ -776,6 +802,7 @@ def app(page: ft.Page):
 
     def apply_kids(on):
         st["kids"] = on
+        st["adult_unlocked"] = False
         if on:
             st["lang"] = "all"
         filters.visible = not on
