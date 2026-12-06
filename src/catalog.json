@@ -1,5 +1,5 @@
 {
-  "note": "Official provider websites, broadcaster pages and regulator/operator listings only. This hub opens each provider's own page; it does not host, download, proxy, or re-stream video. The PIN-protected 18+ area includes a separate international adult-TV directory with both free/paid status clearly labelled where verified; most listed TV channels require a paid subscription through an authorized operator and may not offer direct web streaming. Availability, age checks, subscriptions, territory rules and legality are controlled by providers and local law. VPN connectivity does not override licensing, geo-blocks, or provider terms. Do not use this directory to access content prohibited in your location. No leaked, private, non-consensual, or deepfake intimate material is allowed. App PIN is a local content filter, not legal age verification.",
+  "note": "Official provider websites and broadcaster-published streams only. This hub opens each provider's own app or website; it does not host, download, proxy, or re-stream content. The PIN-protected 18+ section currently contains public celebrity glamour galleries and interviews only, not verified age-rated live TV. No international adult-TV entry is listed unless a free, official, direct-play live stream is independently verified to play without a subscription or payment prompt. Provider age checks, territory rules and local law still apply. VPN connectivity does not override licensing, geo-blocks, or provider terms. No leaked, private, non-consensual, or deepfake intimate material is allowed. App PIN is a local content filter, not legal age verification.",
   "categories": [
     {
       "id": "news",
@@ -3110,69 +3110,6 @@
           "age": 18
         }
       ]
-    },
-    {
-      "id": "international_adult_tv",
-      "name": "अंतरराष्ट्रीय 18+ TV चैनल",
-      "icon": "LIVE_TV",
-      "tiles": [
-        {
-          "name": "Dorcel TV – Europe",
-          "url": "https://www.dorcel.com/group/en/tv-channels/",
-          "tag": "पेड • अधिकृत TV ऑपरेटर/पैकेज • क्षेत्र अनुसार",
-          "lang": "en",
-          "age": 18
-        },
-        {
-          "name": "Dorcel XXX – Europe",
-          "url": "https://www.dorcel.com/group/en/tv-channels/",
-          "tag": "पेड • अधिकृत TV ऑपरेटर/पैकेज • क्षेत्र अनुसार",
-          "lang": "en",
-          "age": 18
-        },
-        {
-          "name": "Playboy TV Europe",
-          "url": "https://www.dorcel.com/group/en/tv-channels/",
-          "tag": "पेड • अधिकृत TV ऑपरेटर/पैकेज • क्षेत्र अनुसार",
-          "lang": "en",
-          "age": 18
-        },
-        {
-          "name": "Vixen TV",
-          "url": "https://www.dorcel.com/group/en/tv-channels/",
-          "tag": "पेड • अधिकृत वितरण • क्षेत्र अनुसार",
-          "lang": "en",
-          "age": 18
-        },
-        {
-          "name": "Hustler TV Europe",
-          "url": "https://hustlertv.eu/",
-          "tag": "पेड • वेबसाइट/TV ऑपरेटर • क्षेत्र अनुसार",
-          "lang": "en",
-          "age": 18
-        },
-        {
-          "name": "Vivid TV Europe",
-          "url": "https://redlight.tv/vivid-tv-europe/",
-          "tag": "पेड • आधिकारिक चैनल पेज • क्षेत्र अनुसार",
-          "lang": "en",
-          "age": 18
-        },
-        {
-          "name": "Brazzers TV Europe – लाइसेंस/चैनल जानकारी",
-          "url": "https://www.cvdm.nl/besluiten/toestemming-brazzers-tv-europe2/",
-          "tag": "पेड • अधिकृत TV ऑपरेटर से पूछें • लाइव स्ट्रीम नहीं",
-          "lang": "en",
-          "age": 18
-        },
-        {
-          "name": "Mavise – यूरोप के पंजीकृत Adult TV/VOD सेवाएँ",
-          "url": "https://mavise.obs.coe.int/advanced-search?genre=1&service_type=4&service_type=5",
-          "tag": "आधिकारिक यूरोपीय रजिस्टर • चैनल/सेवा डायरेक्टरी",
-          "lang": "en",
-          "age": 18
-        }
-      ]
     }
   ],
   "groups": [
@@ -3252,8 +3189,7 @@
     {
       "name": "18+ मनोरंजन",
       "ids": [
-        "celebrity_glamour",
-        "international_adult_tv"
+        "celebrity_glamour"
       ]
     }
   ],
