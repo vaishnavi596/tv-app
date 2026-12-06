@@ -1,5 +1,5 @@
 {
-  "note": "Official provider websites and broadcaster-published streams only. This hub opens each provider's own app or website; it does not host, download, proxy, or re-stream content. The PIN-protected 18+ section currently contains public celebrity glamour galleries and interviews only, not verified age-rated live TV. No international adult-TV entry is listed unless a free, official, direct-play live stream is independently verified to play without a subscription or payment prompt. Provider age checks, territory rules and local law still apply. VPN connectivity does not override licensing, geo-blocks, or provider terms. No leaked, private, non-consensual, or deepfake intimate material is allowed. App PIN is a local content filter, not legal age verification.",
+  "note": "Official provider websites and broadcaster-published streams only. This hub opens each provider's own app or website; it does not host, download, proxy, or re-stream content. The PIN-protected 18+ section currently contains public celebrity glamour galleries and interviews only, not verified age-rated live TV. No international adult-TV channel is listed unless a free, official, direct-play live stream is independently verified. Separate adult video platforms may be listed only with clear disclosure when free public content coexists with paid rooms or locked content. Provider age checks, territory rules and local law still apply. VPN connectivity does not override licensing, geo-blocks, or provider terms. No leaked, private, non-consensual, or deepfake intimate material is allowed. App PIN is a local content filter, not legal age verification.",
   "categories": [
     {
       "id": "news",
@@ -3110,6 +3110,20 @@
           "age": 18
         }
       ]
+    },
+    {
+      "id": "global_adult_video",
+      "name": "ग्लोबल 18+ लाइव वीडियो • PIN",
+      "icon": "LIVE_TV",
+      "tiles": [
+        {
+          "name": "SWAG – Free Public Live & Videos",
+          "url": "https://swag.live/en/",
+          "tag": "ताइवान • मुफ्त पब्लिक लाइव/वीडियो; कुछ रूम/कंटेंट paid",
+          "lang": "en",
+          "age": 18
+        }
+      ]
     }
   ],
   "groups": [
@@ -3189,7 +3203,8 @@
     {
       "name": "18+ मनोरंजन",
       "ids": [
-        "celebrity_glamour"
+        "celebrity_glamour",
+        "global_adult_video"
       ]
     }
   ],
