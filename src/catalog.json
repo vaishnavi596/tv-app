@@ -3103,6 +3103,61 @@
           "age": 18
         }
       ]
+    },
+    {
+      "id": "india_streaming_hub",
+      "name": "भारत और क्षेत्रीय OTT / लाइव वीडियो",
+      "icon": "LIVE_TV",
+      "tiles": [
+        {
+          "name": "JioHotstar – फिल्में, शो और लाइव स्पोर्ट्स",
+          "url": "https://www.jiohotstar.com/",
+          "tag": "भारत • सब्सक्रिप्शन/चुनिंदा ऑफर; लाइव खेल उपलब्धता अलग",
+          "lang": "hi"
+        },
+        {
+          "name": "Amazon Prime Video – फिल्में और वेब सीरीज़",
+          "url": "https://www.primevideo.com/?tr=in",
+          "tag": "भारत • Prime/रेंटल/चैनल के अनुसार भुगतान; कुछ फ्री टाइटल",
+          "lang": "hi"
+        },
+        {
+          "name": "FanCode – लाइव स्पोर्ट्स",
+          "url": "https://www.fancode.com/",
+          "tag": "भारत • लाइव मैच/टूर्नामेंट; कई इवेंट paid",
+          "lang": "en"
+        },
+        {
+          "name": "Sun NXT – दक्षिण भारतीय फिल्में और शो",
+          "url": "https://www.sunnxt.com/",
+          "tag": "तमिल • तेलुगु • कन्नड़ • मलयालम; सब्सक्रिप्शन",
+          "lang": "any"
+        },
+        {
+          "name": "hoichoi – बंगाली फिल्में और वेब सीरीज़",
+          "url": "https://www.hoichoi.tv/",
+          "tag": "बंगाली मनोरंजन • सब्सक्रिप्शन",
+          "lang": "any"
+        },
+        {
+          "name": "ManoramaMAX – मलयालम वीडियो और शो",
+          "url": "https://www.manoramamax.com/",
+          "tag": "मलयालम मनोरंजन • फ्री/पेड कंटेंट अलग-अलग",
+          "lang": "any"
+        },
+        {
+          "name": "Chaupal – पंजाबी, हरियाणवी और भोजपुरी",
+          "url": "https://www.chaupal.com/",
+          "tag": "क्षेत्रीय फिल्में/सीरीज़ • सब्सक्रिप्शन",
+          "lang": "hi"
+        },
+        {
+          "name": "YuppTV – भारतीय लाइव चैनल",
+          "url": "https://www.yupptv.com/",
+          "tag": "लाइव भारतीय चैनल • देश/चैनल/पैक के अनुसार भुगतान",
+          "lang": "any"
+        }
+      ]
     }
   ],
   "groups": [
@@ -3129,7 +3184,8 @@
         "a_anim",
         "a_health",
         "free_ott_india",
-        "hindi_entertainment_tv"
+        "hindi_entertainment_tv",
+        "india_streaming_hub"
       ]
     },
     {
