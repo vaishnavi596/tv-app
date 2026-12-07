@@ -1,59 +1,59 @@
 {
- "checked": "2026-12-06 20:33 UTC",
+ "checked": "2026-12-07 08:16 UTC",
  "summary": {
-  "down": 6,
+  "down": 8,
   "duplicate_url_count": 39,
-  "ok": 394,
+  "ok": 401,
   "unique_urls": 419,
-  "warn": 19
+  "warn": 10
  },
  "urls": {
   "https://10play.com.au/": {
    "code": 200,
    "fails": 0,
-   "ms": 428,
+   "ms": 434,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://7plus.com.au/": {
    "code": 200,
    "fails": 0,
-   "ms": 753,
+   "ms": 1170,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://abc.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 66,
+   "ms": 324,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://abcnews.go.com/Live": {
    "code": 200,
    "fails": 0,
-   "ms": 212,
+   "ms": 321,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://akashvani.gov.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 1531,
+   "ms": 1637,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://archive.org/details/feature_films": {
    "code": 200,
    "fails": 0,
-   "ms": 66,
+   "ms": 335,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://archive.org/details/movies": {
    "code": 200,
    "fails": 0,
-   "ms": 72,
+   "ms": 343,
    "reason": "HTTP response received",
    "s": "ok"
   },
@@ -72,35 +72,35 @@
   "https://fawesome.tv/": {
    "code": 200,
    "fails": 0,
-   "ms": 278,
+   "ms": 169,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://gaana.com/podcasts": {
    "code": 200,
    "fails": 0,
-   "ms": 447,
+   "ms": 461,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://gem.cbc.ca/": {
    "code": 200,
    "fails": 0,
-   "ms": 164,
+   "ms": 228,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://globalnews.ca/live/": {
    "code": 200,
    "fails": 0,
-   "ms": 598,
+   "ms": 415,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://globenow.tv/tv": {
    "code": 200,
    "fails": 0,
-   "ms": 1773,
+   "ms": 145,
    "reason": "HTTP response received",
    "s": "ok"
   },
@@ -113,325 +113,325 @@
   "https://inshorts.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 333,
+   "ms": 1190,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://iview.abc.net.au/": {
    "code": 200,
    "fails": 0,
-   "ms": 330,
+   "ms": 226,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://iview.abc.net.au/kids": {
    "code": 404,
-   "fails": 6,
+   "fails": 7,
    "reason": "resource not found",
    "s": "down"
   },
   "https://lgchannels.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 122,
+   "ms": 447,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://localnow.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 156,
+   "ms": 895,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://m.dailyhunt.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 1493,
+   "ms": 475,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://mojapp.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 341,
+   "ms": 459,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://music.youtube.com/podcasts": {
    "code": 200,
    "fails": 0,
-   "ms": 120,
+   "ms": 68,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://my.clevelandclinic.org/health/articles/9118-sexual-health": {
    "code": 404,
-   "fails": 6,
+   "fails": 7,
    "reason": "resource not found",
    "s": "down"
   },
   "https://myjosh.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 724,
+   "ms": 687,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://navbharattimes.indiatimes.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 361,
+   "ms": 346,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://news.google.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 308,
+   "ms": 118,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://news.sky.com/watch-live": {
    "code": 200,
    "fails": 0,
-   "ms": 264,
+   "ms": 235,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://news.yahoo.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 445,
+   "ms": 231,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://newsonair.gov.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 3464,
+   "ms": 3895,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://open.spotify.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 135,
+   "ms": 190,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://open.spotify.com/genre/podcasts-web": {
    "code": 200,
    "fails": 0,
-   "ms": 313,
+   "ms": 203,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://pbskids.org/video": {
    "code": 200,
    "fails": 0,
-   "ms": 422,
+   "ms": 493,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://pib.gov.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 1945,
+   "ms": 2675,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://play.google.com/store/apps/details?id=com.recipe.filmrise": {
    "code": 200,
    "fails": 0,
-   "ms": 107,
+   "ms": 84,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://play.xumo.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 571,
+   "ms": 739,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://player.stv.tv/": {
    "code": 200,
    "fails": 0,
-   "ms": 501,
+   "ms": 647,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://plus.nasa.gov/": {
    "code": 200,
    "fails": 0,
-   "ms": 516,
+   "ms": 28,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://pluto.tv/": {
    "code": 200,
    "fails": 0,
-   "ms": 1435,
+   "ms": 1226,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://pluto.tv/ca": {
    "code": 200,
    "fails": 0,
-   "ms": 2126,
+   "ms": 1833,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://pluto.tv/gb": {
    "code": 200,
    "fails": 0,
-   "ms": 1095,
+   "ms": 940,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://podcasts.apple.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 97,
+   "ms": 71,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://prasarbharati.gov.in/en/free-dish/": {
    "code": 200,
    "fails": 0,
-   "ms": 1424,
+   "ms": 1170,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://radio.garden/": {
    "code": 200,
    "fails": 0,
-   "ms": 41,
+   "ms": 281,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://redfmindia.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 624,
+   "ms": 757,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://sharechat.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 1166,
+   "ms": 1663,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://stripchat.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 86,
+   "ms": 103,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://swag.live/en/": {
    "code": 200,
    "fails": 0,
-   "ms": 773,
+   "ms": 2006,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://therokuchannel.roku.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 421,
+   "ms": 633,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://timesofindia.indiatimes.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 98,
+   "ms": 491,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://tubitv.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 187,
+   "ms": 230,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://tubitv.com/category/crime": {
    "code": 200,
    "fails": 0,
-   "ms": 505,
+   "ms": 521,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://tubitv.com/category/horror": {
    "code": 200,
    "fails": 0,
-   "ms": 442,
+   "ms": 615,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://tubitv.com/category/kids": {
    "code": 404,
-   "fails": 6,
+   "fails": 7,
    "reason": "resource not found",
    "s": "down"
   },
   "https://tubitv.com/category/thriller": {
    "code": 404,
-   "fails": 6,
+   "fails": 7,
    "reason": "resource not found",
    "s": "down"
   },
   "https://tunein.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 142,
+   "ms": 162,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://tv.google/": {
    "code": 200,
    "fails": 0,
-   "ms": 113,
+   "ms": 66,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://uktvplay.co.uk/": {
    "code": 200,
    "fails": 0,
-   "ms": 1347,
+   "ms": 823,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://vimeo.com/channels/staffpicks": {
    "code": 200,
    "fails": 0,
-   "ms": 252,
+   "ms": 181,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://vimeo.com/watch": {
    "code": 200,
    "fails": 0,
-   "ms": 235,
+   "ms": 194,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://watch.plex.tv/": {
    "code": 200,
    "fails": 0,
-   "ms": 85,
+   "ms": 147,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://watch.plex.tv/live-tv": {
    "code": 200,
    "fails": 0,
-   "ms": 146,
+   "ms": 135,
    "reason": "HTTP response received",
    "s": "ok"
   },
@@ -444,91 +444,91 @@
   "https://www.9now.com.au/": {
    "code": 200,
    "fails": 0,
-   "ms": 280,
+   "ms": 406,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.aajtak.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 359,
+   "ms": 152,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.abc.net.au/news/": {
    "code": 200,
    "fails": 0,
-   "ms": 53,
+   "ms": 231,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.adultswim.com/videos": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 111,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.aha.video/": {
    "code": 200,
    "fails": 0,
-   "ms": 1147,
+   "ms": 1124,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.airtelxstream.in/free": {
    "code": 200,
    "fails": 0,
-   "ms": 69,
+   "ms": 774,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.aljazeera.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 55,
+   "ms": 115,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.amarujala.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 61,
+   "ms": 1006,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.arte.tv/en/": {
    "code": 200,
    "fails": 0,
-   "ms": 769,
+   "ms": 325,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.bbc.co.uk/sounds": {
    "code": 200,
    "fails": 0,
-   "ms": 1492,
+   "ms": 331,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.bbc.com/hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 497,
+   "ms": 346,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.bbc.com/news": {
    "code": 200,
    "fails": 0,
-   "ms": 214,
+   "ms": 51,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.bhaskar.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 628,
+   "ms": 503,
    "reason": "HTTP response received",
    "s": "ok"
   },
@@ -541,20 +541,20 @@
   "https://www.cam4.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 1001,
+   "ms": 794,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.camsoda.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 115,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.cbc.ca/watch/": {
    "code": 404,
-   "fails": 6,
+   "fails": 7,
    "reason": "resource not found",
    "s": "down"
   },
@@ -566,77 +566,77 @@
   },
   "https://www.cbssports.com/watch/cbs-sports-hq/": {
    "code": 404,
-   "fails": 6,
+   "fails": 7,
    "reason": "resource not found",
    "s": "down"
   },
   "https://www.channel4.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 266,
+   "ms": 330,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.channel4.com/news/": {
    "code": 200,
    "fails": 0,
-   "ms": 98,
+   "ms": 173,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.channel5.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 778,
+   "ms": 250,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.chaupal.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 1008,
+   "ms": 869,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.cricbuzz.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 120,
+   "ms": 414,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.crunchyroll.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 133,
+   "ms": 276,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.ctvnews.ca/video/": {
    "code": 200,
    "fails": 0,
-   "ms": 329,
+   "ms": 126,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.cwtv.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 174,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.dailymotion.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 204,
+   "ms": 147,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.dorceltv.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 1100,
+   "ms": 711,
    "reason": "HTTP response received",
    "s": "ok"
   },
@@ -649,185 +649,190 @@
   "https://www.fancode.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 236,
+   "ms": 217,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.fandangoathome.com/free": {
    "code": 200,
    "fails": 0,
-   "ms": 423,
+   "ms": 559,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.filmrise.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 315,
+   "ms": 64,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.foxweather.com/watch": {
    "code": 200,
    "fails": 0,
-   "ms": 204,
+   "ms": 854,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.france24.com/en/live": {
-   "code": 403,
+   "code": 200,
    "fails": 0,
-   "reason": "site blocked automated check / requires browser",
-   "s": "warn"
+   "ms": 88,
+   "reason": "HTTP response received",
+   "s": "ok"
   },
   "https://www.freeview.co.uk/": {
    "code": 200,
    "fails": 0,
-   "ms": 617,
+   "ms": 419,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.hindustantimes.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 98,
+   "ms": 46,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.hoichoi.tv/": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 316,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.instagram.com/reels/": {
    "code": 200,
    "fails": 0,
-   "ms": 336,
+   "ms": 516,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.itv.com/": {
-   "code": 0,
+   "code": 200,
    "fails": 0,
-   "reason": "network/timeout: TimeoutError",
-   "s": "warn"
+   "ms": 90,
+   "reason": "HTTP response received",
+   "s": "ok"
   },
   "https://www.jagran.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 344,
+   "ms": 57,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.jiohotstar.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 163,
+   "ms": 353,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.khanacademy.org/": {
    "code": 200,
    "fails": 0,
-   "ms": 183,
+   "ms": 325,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.livejasmin.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 835,
+   "ms": 1008,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.manoramamax.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 1002,
+   "ms": 1040,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.mayoclinic.org/healthy-lifestyle/sexual-health": {
-   "code": 403,
-   "fails": 0,
-   "reason": "site blocked automated check / requires browser",
-   "s": "warn"
+   "code": 404,
+   "fails": 1,
+   "reason": "resource not found",
+   "s": "down"
   },
   "https://www.mewatch.sg/": {
    "code": 200,
    "fails": 0,
-   "ms": 820,
+   "ms": 823,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.mxplayer.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 22,
+   "ms": 103,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.myfreecams.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 1692,
+   "ms": 1950,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.nbc.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 678,
+   "ms": 128,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.nbcnews.com/now": {
    "code": 200,
    "fails": 0,
-   "ms": 626,
+   "ms": 521,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.nbcsports.com/watch": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 193,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.ndtv.com/": {
-   "code": 403,
+   "code": 200,
    "fails": 0,
-   "reason": "site blocked automated check / requires browser",
-   "s": "warn"
+   "ms": 412,
+   "reason": "HTTP response received",
+   "s": "ok"
   },
   "https://www.nfl.com/videos/": {
    "code": 200,
    "fails": 0,
-   "ms": 111,
+   "ms": 25,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.nhs.uk/live-well/sexual-health/": {
    "code": 200,
    "fails": 0,
-   "ms": 1190,
+   "ms": 543,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.npr.org/": {
-   "code": 403,
+   "code": 200,
    "fails": 0,
-   "reason": "site blocked automated check / requires browser",
-   "s": "warn"
+   "ms": 247,
+   "reason": "HTTP response received",
+   "s": "ok"
   },
   "https://www.npr.org/podcasts/": {
-   "code": 403,
+   "code": 200,
    "fails": 0,
-   "reason": "site blocked automated check / requires browser",
-   "s": "warn"
+   "ms": 237,
+   "reason": "HTTP response received",
+   "s": "ok"
   },
   "https://www.pbs.org/watch/": {
    "code": 403,
@@ -838,43 +843,43 @@
   "https://www.plannedparenthood.org/learn": {
    "code": 200,
    "fails": 0,
-   "ms": 1059,
+   "ms": 484,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.popcornflix.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 559,
+   "ms": 242,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.primevideo.com/?tr=in": {
    "code": 200,
    "fails": 0,
-   "ms": 209,
+   "ms": 117,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.radiocity.in/": {
    "code": 200,
    "fails": 0,
-   "ms": 1121,
+   "ms": 1332,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.radiomirchi.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 986,
+   "ms": 846,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.redbull.com/in-en/tv": {
-   "code": 403,
-   "fails": 0,
-   "reason": "site blocked automated check / requires browser",
-   "s": "warn"
+   "code": 404,
+   "fails": 1,
+   "reason": "resource not found",
+   "s": "down"
   },
   "https://www.reuters.com/": {
    "code": 401,
@@ -885,62 +890,63 @@
   "https://www.rte.ie/player/": {
    "code": 200,
    "fails": 0,
-   "ms": 218,
+   "ms": 206,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.samsungtvplus.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 54,
+   "ms": 50,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.sbs.com.au/ondemand/": {
    "code": 200,
    "fails": 0,
-   "ms": 204,
+   "ms": 159,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.scrippsnews.com/live": {
    "code": 200,
    "fails": 0,
-   "ms": 269,
+   "ms": 314,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.sling.com/freestream": {
    "code": 200,
    "fails": 0,
-   "ms": 109,
+   "ms": 235,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.smithsonianchannel.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 123,
+   "ms": 299,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.snapchat.com/spotlight": {
    "code": 200,
    "fails": 0,
-   "ms": 236,
+   "ms": 172,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.sonyliv.com/": {
-   "code": 0,
+   "code": 200,
    "fails": 0,
-   "reason": "network/timeout: TimeoutError",
-   "s": "warn"
+   "ms": 407,
+   "reason": "HTTP response received",
+   "s": "ok"
   },
   "https://www.southparkstudios.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 311,
+   "ms": 254,
    "reason": "HTTP response received",
    "s": "ok"
   },
@@ -953,1966 +959,1967 @@
   "https://www.ted.com/podcasts/ted-talks-daily": {
    "code": 200,
    "fails": 0,
-   "ms": 283,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.thehindu.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 96,
+   "ms": 59,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.threenow.co.nz/": {
    "code": 200,
    "fails": 0,
-   "ms": 385,
+   "ms": 997,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.trtworld.com/live": {
    "code": 200,
    "fails": 0,
-   "ms": 1076,
+   "ms": 403,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.tvnz.co.nz/": {
    "code": 200,
    "fails": 0,
-   "ms": 48,
+   "ms": 23,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.vizio.com/en/watchfreeplus": {
    "code": 200,
    "fails": 0,
-   "ms": 74,
+   "ms": 41,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.vudu.com/content/movies/free": {
    "code": 200,
    "fails": 0,
-   "ms": 198,
+   "ms": 325,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.who.int/health-topics/sexual-health": {
    "code": 200,
    "fails": 0,
-   "ms": 208,
+   "ms": 126,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@ABPNEWS/live": {
    "code": 200,
    "fails": 0,
-   "ms": 175,
+   "ms": 136,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@AlJazeeraEnglish/live": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@B4UMovies": {
    "code": 200,
    "fails": 0,
-   "ms": 198,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@BBCNews/live": {
    "code": 200,
    "fails": 0,
-   "ms": 147,
+   "ms": 88,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@CartoonNetworkIndia": {
    "code": 200,
    "fails": 0,
-   "ms": 135,
+   "ms": 109,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@CoComelon": {
    "code": 200,
    "fails": 0,
-   "ms": 135,
+   "ms": 112,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@DangalTVChannel": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 113,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@DoordarshanNational/live": {
    "code": 200,
    "fails": 0,
-   "ms": 363,
+   "ms": 228,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@ESPN": {
    "code": 200,
    "fails": 0,
-   "ms": 182,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@FIFA": {
    "code": 200,
    "fails": 0,
-   "ms": 171,
+   "ms": 81,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@GreenGoldTV": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 103,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@NASA/live": {
    "code": 200,
    "fails": 0,
-   "ms": 185,
+   "ms": 86,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@NDTVIndia/live": {
    "code": 200,
    "fails": 0,
-   "ms": 135,
+   "ms": 112,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@News18India/live": {
    "code": 200,
    "fails": 0,
-   "ms": 171,
+   "ms": 107,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@PBSKIDS": {
    "code": 200,
    "fails": 0,
-   "ms": 156,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@PenMovies": {
    "code": 200,
    "fails": 0,
-   "ms": 315,
+   "ms": 216,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@PogoChannel": {
    "code": 200,
    "fails": 0,
-   "ms": 167,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@RepublicBharat/live": {
    "code": 200,
    "fails": 0,
-   "ms": 185,
+   "ms": 100,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@Screenbound": {
    "code": 200,
    "fails": 0,
-   "ms": 133,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@SkyNews/live": {
    "code": 200,
    "fails": 0,
-   "ms": 126,
+   "ms": 112,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@StarSportsIndia": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 119,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@TED": {
    "code": 200,
    "fails": 0,
-   "ms": 173,
+   "ms": 91,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@TV9Bharatvarsh/live": {
    "code": 200,
    "fails": 0,
-   "ms": 147,
+   "ms": 113,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@TheViralFever": {
    "code": 200,
    "fails": 0,
-   "ms": 132,
+   "ms": 89,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@UFC": {
    "code": 200,
    "fails": 0,
-   "ms": 147,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@Vevo": {
    "code": 200,
    "fails": 0,
-   "ms": 136,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@WIONews/live": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 82,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@WaveMusicRecordsIndia": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 95,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@ZeeNews/live": {
    "code": 200,
    "fails": 0,
-   "ms": 155,
+   "ms": 115,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@aajtak/live": {
    "code": 200,
    "fails": 0,
-   "ms": 150,
+   "ms": 134,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@abcnewsaustralia/live": {
    "code": 200,
    "fails": 0,
-   "ms": 191,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@beINSPORTS": {
    "code": 200,
    "fails": 0,
-   "ms": 153,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@cartoonnetwork": {
    "code": 200,
    "fails": 0,
-   "ms": 140,
+   "ms": 91,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@channelnewsasia/live": {
    "code": 200,
    "fails": 0,
-   "ms": 319,
+   "ms": 224,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@discovery": {
    "code": 200,
    "fails": 0,
-   "ms": 158,
+   "ms": 82,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@disneyjunior": {
    "code": 200,
    "fails": 0,
-   "ms": 179,
+   "ms": 126,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@dwnews/live": {
    "code": 200,
    "fails": 0,
-   "ms": 166,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@euronews/live": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@hamaarbhojpuri": {
    "code": 200,
    "fails": 0,
-   "ms": 133,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@icc": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 109,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@indiatv/live": {
    "code": 200,
    "fails": 0,
-   "ms": 155,
+   "ms": 118,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@markets/live": {
    "code": 200,
    "fails": 0,
-   "ms": 131,
+   "ms": 93,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@natgeo": {
    "code": 200,
    "fails": 0,
-   "ms": 134,
+   "ms": 82,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@olympics": {
    "code": 200,
    "fails": 0,
-   "ms": 306,
+   "ms": 206,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@peppapig": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@sansadtv/live": {
    "code": 200,
    "fails": 0,
-   "ms": 428,
+   "ms": 232,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@sonymusicindia": {
    "code": 200,
    "fails": 0,
-   "ms": 132,
+   "ms": 139,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@sonysab": {
    "code": 200,
    "fails": 0,
-   "ms": 130,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@tipsofficial": {
    "code": 200,
    "fails": 0,
-   "ms": 330,
+   "ms": 235,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@tseries": {
    "code": 200,
    "fails": 0,
-   "ms": 142,
+   "ms": 111,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@veritasium": {
    "code": 200,
    "fails": 0,
-   "ms": 157,
+   "ms": 114,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@wavemusicaudio2681": {
    "code": 200,
    "fails": 0,
-   "ms": 131,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@worldwiderecordsbhojpuri": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/@zeemusiccompany": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 91,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/feed/storefront?bp=ugUGCgRuAAAA": {
    "code": 200,
    "fails": 0,
-   "ms": 170,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/podcasts": {
    "code": 200,
    "fails": 0,
-   "ms": 147,
+   "ms": 95,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=9XM+official+music": {
    "code": 200,
    "fails": 0,
-   "ms": 134,
+   "ms": 90,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=ABC%20News%20Live": {
    "code": 200,
    "fails": 0,
-   "ms": 431,
+   "ms": 106,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=ANI%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 142,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Aastha%20TV%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 146,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Abhishek%20Upmanyu%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 87,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Africanews%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 126,
+   "ms": 120,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Ani-One%20Asia": {
    "code": 200,
    "fails": 0,
-   "ms": 259,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Anubhav%20Singh%20Bassi%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 142,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Arijit%20Singh%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 144,
+   "ms": 91,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Arirang%20TV%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 132,
+   "ms": 95,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Atif%20Aslam%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=B4U+Bhojpuri+official": {
    "code": 200,
    "fails": 0,
-   "ms": 200,
+   "ms": 112,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=B4U+Music+official": {
    "code": 200,
    "fails": 0,
-   "ms": 136,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=BBC%20Earth%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 378,
+   "ms": 81,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=BCCI%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 162,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Ben%2010%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Bhojpuri+live+music+stage+show+official": {
    "code": 200,
    "fails": 0,
-   "ms": 162,
+   "ms": 95,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Big%20FM%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Big+Magic+TV+official": {
    "code": 200,
    "fails": 0,
-   "ms": 133,
+   "ms": 100,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Bluey%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 140,
+   "ms": 134,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Bollywood%20classic%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 154,
+   "ms": 115,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=C-SPAN%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=CBC%20News%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 167,
+   "ms": 106,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=CBS%20News%2024/7%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 201,
+   "ms": 87,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=CGTN%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 131,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=CID%20full%20episodes%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 177,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=CNA%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=CNBC%20TV18%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 133,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=CNN%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 151,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Chacha%20Chaudhary%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 134,
+   "ms": 82,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Channel%205%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 149,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Channels%20Television%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 130,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Chhota%20Bheem%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 152,
+   "ms": 103,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=ChuChu%20TV%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 175,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Citizen%20TV%20Kenya%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 154,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Comedy%20Central%20stand%20up%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 140,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=CrashCourse%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 126,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Crime%20Patrol%20full%20episodes%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 178,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Crunchyroll%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 149,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=CuriosityStream%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 165,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=DD%20News%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 112,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=DD%20Sports%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 176,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=DW%20Hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 178,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Dawn%20News%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 143,
+   "ms": 100,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Dharma%20Productions%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 135,
+   "ms": 115,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Discovery%20Science%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 121,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Doraemon%20official%20hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 136,
+   "ms": 114,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=ESA%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=ESPNcricinfo%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 146,
+   "ms": 114,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=ET%20Now%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 103,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Eros%20Now%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 165,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Euronews%20Hindi%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 163,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Eurosport%20India": {
    "code": 200,
    "fails": 0,
-   "ms": 194,
+   "ms": 107,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Eurosport%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 164,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=FIFA%20World%20Cup%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 126,
+   "ms": 108,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Formula%201%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 178,
+   "ms": 120,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Fox%20Cricket%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 211,
+   "ms": 93,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Fox%20News%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 136,
+   "ms": 87,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Fox%20Sports%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 86,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=France%2024%20English%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 134,
+   "ms": 89,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=GB%20News%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 127,
+   "ms": 108,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Global%20News%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Goldmines%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Golf%20Channel%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 169,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Hanuman%20Chalisa%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 128,
+   "ms": 109,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Hindustan%20Times%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 160,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=History%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 131,
+   "ms": 89,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Hockey%20India%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Hollywood%20full%20movie%20free%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 147,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Hungama%20Kids%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 156,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Hungama%20full%20movie": {
    "code": 200,
    "fails": 0,
-   "ms": 131,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=IPL%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=ISRO%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 190,
+   "ms": 84,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=India%20Today%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 132,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Indian%20Super%20League%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 140,
+   "ms": 107,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Investigation%20Discovery%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 142,
+   "ms": 103,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Jubin%20Nautiyal%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 142,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=KBS%20World%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 82,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Khan%20Academy%20Hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 150,
+   "ms": 108,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Kicko%20Super%20Speedo%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 150,
+   "ms": 100,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Kids%20Hut%20Hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 162,
+   "ms": 95,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Kurzgesagt%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 136,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=LaLiga%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 118,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Lionsgate%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 155,
+   "ms": 111,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Little%20Singham%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 143,
+   "ms": 111,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=MLB%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 130,
+   "ms": 106,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=MTV+Beats+India+official": {
    "code": 200,
    "fails": 0,
-   "ms": 142,
+   "ms": 100,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Mahabharat%20full%20episodes%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 129,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Masha%20and%20the%20Bear%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 135,
+   "ms": 79,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Mastiii+TV+official": {
    "code": 200,
    "fails": 0,
-   "ms": 210,
+   "ms": 87,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Mighty%20Raju%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 163,
+   "ms": 124,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Mirror%20Now%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 128,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=MotoGP%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 171,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Motu%20Patlu%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 147,
+   "ms": 103,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Mr%20Bean%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 180,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Muse%20Asia": {
    "code": 200,
    "fails": 0,
-   "ms": 156,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=NBA%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 147,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=NBC%20News%20NOW%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 134,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=NDTV%2024x7%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 128,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=NFL%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=NHK%20World%20Japan%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 189,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=NTV%20Kenya%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 173,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Nat%20Geo%20Wild%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 151,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=National%20Geographic%20India": {
    "code": 200,
    "fails": 0,
-   "ms": 670,
+   "ms": 107,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Netflix%20Is%20A%20Joke%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 129,
+   "ms": 109,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Network18%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 144,
+   "ms": 91,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=News%20Nation%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 131,
+   "ms": 91,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=News24%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 149,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Newsmax%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 146,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Nick%20India%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 132,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Nickelodeon%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 129,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Nikkei%20Asia%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 180,
+   "ms": 81,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Oggy%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 174,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Olympic%20Channel%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 182,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=PBS%20NewsHour%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 157,
+   "ms": 95,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=PTV%20Sports%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Paw%20Patrol%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 148,
+   "ms": 93,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Pen%20Movies%20full%20movie": {
    "code": 200,
    "fails": 0,
-   "ms": 162,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Peppa%20Pig%20Hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 100,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Pinkfong%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 205,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Pokemon%20Hindi%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 136,
+   "ms": 87,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Premier%20League%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 151,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Pro%20Kabaddi%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=R%20rated%20full%20movie%20free%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 131,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Rajshri%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 84,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Ramayan%20Ramanand%20Sagar%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 136,
+   "ms": 89,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=SABC%20News%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 188,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sadhna%20TV%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 108,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sansad%20TV%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sanskar%20TV%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 90,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Saregama%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 133,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Saregama%20old%20classic%20songs%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 100,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Saregama+Hum+Bhojpuri+official": {
    "code": 200,
    "fails": 0,
-   "ms": 159,
+   "ms": 93,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Savdhaan%20India%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 135,
+   "ms": 106,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=SciShow%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 133,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Shemaroo%20Bhakti": {
    "code": 200,
    "fails": 0,
-   "ms": 131,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Shemaroo%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 148,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Shemaroo+Umang+official": {
    "code": 200,
    "fails": 0,
-   "ms": 153,
+   "ms": 83,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Shinchan%20official%20hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 488,
+   "ms": 91,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Shreya%20Ghoshal%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sky%20News%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 125,
+   "ms": 83,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sky%20Sports%20Cricket%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 136,
+   "ms": 83,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sky%20Sports%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 156,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Smithsonian%20Channel%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 176,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sony%20LIV%20sports%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 167,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sony%20Pictures%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 148,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sony%20Sports%20Network": {
    "code": 200,
    "fails": 0,
-   "ms": 176,
+   "ms": 93,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=SpaceX%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 146,
+   "ms": 105,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=SpongeBob%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 170,
+   "ms": 88,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Sports18%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 90,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Star%20Sports%20Hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Star+Bharat+official": {
    "code": 200,
    "fails": 0,
-   "ms": 125,
+   "ms": 108,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=T-Series%20Bhakti%20Sagar": {
    "code": 200,
    "fails": 0,
-   "ms": 146,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=TRT%20World%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 189,
+   "ms": 88,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=TVF%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 485,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Taarak%20Mehta%20Ka%20Ooltah%20Chashmah%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 135,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Tennis%20TV%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 93,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=The%20Hindu%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 163,
+   "ms": 129,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Times%20Now%20Navbharat%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Times%20Now%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 128,
+   "ms": 90,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Tips%20Films%20full%20movie": {
    "code": 200,
    "fails": 0,
-   "ms": 139,
+   "ms": 95,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Tom%20and%20Jerry%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=UEFA%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 187,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Ultra%20Movie%20Parlour%20full%20movie": {
    "code": 200,
    "fails": 0,
-   "ms": 143,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=VICE+official": {
    "code": 200,
    "fails": 0,
-   "ms": 168,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Vedantu%20kids": {
    "code": 200,
    "fails": 0,
-   "ms": 165,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Venus%20Movies%20full%20movie": {
    "code": 200,
    "fails": 0,
-   "ms": 136,
+   "ms": 87,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Vir%20Das%20stand%20up%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 140,
+   "ms": 114,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Vsauce%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 566,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=WWE%20Hindi%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 171,
+   "ms": 93,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=WWE%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 557,
+   "ms": 80,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Warner%20Bros%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 134,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Willow%20Cricket%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 153,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Wimbledon%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 152,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=YRF%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 158,
+   "ms": 118,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Zakir%20Khan%20stand%20up%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 621,
+   "ms": 97,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Zee%20Business%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 548,
+   "ms": 87,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Zee%20Cinema%20full%20movie": {
    "code": 200,
    "fails": 0,
-   "ms": 140,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Zee%20Studio%20full%20movie": {
    "code": 200,
    "fails": 0,
-   "ms": 189,
+   "ms": 83,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Zing+TV+music+official": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 95,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=Zoom+TV+India+official": {
    "code": 200,
    "fails": 0,
-   "ms": 151,
+   "ms": 118,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=andpictures%20full%20movie": {
    "code": 200,
    "fails": 0,
-   "ms": 291,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=best%20comedy%20shows%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 172,
+   "ms": 124,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=cartoon%20shorts%20for%20kids": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=comedy%20roast%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 545,
+   "ms": 126,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=cooking%20shorts%20hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 140,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=cricket%20highlights%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 132,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=cricket%20shorts": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 94,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=crime%20thriller%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 447,
+   "ms": 90,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=eNCA%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 159,
+   "ms": 90,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=full%20movie%20hindi%20dubbed%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 130,
+   "ms": 84,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=funny%20shorts": {
    "code": 200,
    "fails": 0,
-   "ms": 137,
+   "ms": 87,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=hindi%20horror%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 660,
+   "ms": 382,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=hindi%20thriller%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 144,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=hollywood%20hindi%20dubbed%20official%20full%20movie": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=horror%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 516,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=horror%20stories%20hindi%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 152,
+   "ms": 110,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=i24NEWS%20English%20live": {
    "code": 200,
    "fails": 0,
-   "ms": 439,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=korean%20drama%20romance%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 121,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=mature%20drama%20web%20series%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 143,
+   "ms": 99,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=motivation%20shorts%20hindi": {
    "code": 200,
    "fails": 0,
-   "ms": 138,
+   "ms": 110,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=romantic%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 962,
+   "ms": 104,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=romantic%20hindi%20songs%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 151,
+   "ms": 102,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=romantic%20web%20series%20hindi%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 724,
+   "ms": 96,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=south%20action%20hindi%20dubbed%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 198,
+   "ms": 90,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=south%20hindi%20dubbed%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 153,
+   "ms": 98,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=stand%20up%20comedy%20hindi%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 208,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=true%20crime%20documentary%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 141,
+   "ms": 87,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=unsolved%20mysteries%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 152,
+   "ms": 101,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=war%20documentary%20official%20history": {
    "code": 200,
    "fails": 0,
-   "ms": 616,
+   "ms": 114,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/results?search_query=war%20full%20movie%20official": {
    "code": 200,
    "fails": 0,
-   "ms": 1085,
+   "ms": 92,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtube.com/shorts": {
    "code": 200,
    "fails": 0,
-   "ms": 145,
+   "ms": 89,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.youtubekids.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 275,
+   "ms": 132,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.yupptv.com/": {
    "code": 200,
    "fails": 0,
-   "ms": 722,
+   "ms": 488,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www.zee5.com/free5": {
-   "code": 403,
+   "code": 200,
    "fails": 0,
-   "reason": "site blocked automated check / requires browser",
-   "s": "warn"
+   "ms": 2425,
+   "reason": "HTTP response received",
+   "s": "ok"
   },
   "https://www3.nhk.or.jp/nhkworld/": {
    "code": 200,
    "fails": 0,
-   "ms": 314,
+   "ms": 435,
    "reason": "HTTP response received",
    "s": "ok"
   },
   "https://www3.nhk.or.jp/nhkworld/en/live/": {
    "code": 200,
    "fails": 0,
-   "ms": 445,
+   "ms": 403,
    "reason": "HTTP response received",
    "s": "ok"
   }
