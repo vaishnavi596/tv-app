@@ -1334,12 +1334,6 @@
           "lang": "en"
         },
         {
-          "name": "PBS",
-          "url": "https://www.pbs.org/watch/",
-          "tag": "फ्री • US",
-          "lang": "en"
-        },
-        {
           "name": "PBS Kids",
           "url": "https://pbskids.org/video",
           "tag": "बच्चों के लिए • फ्री",
@@ -1907,12 +1901,6 @@
           "lang": "en"
         },
         {
-          "name": "CBC News Network",
-          "url": "https://www.cbc.ca/watch/",
-          "tag": "कनाडा • फ्री • देश-सीमित • क्षेत्रीय नियम लागू",
-          "lang": "en"
-        },
-        {
           "name": "Global News Live",
           "url": "https://globalnews.ca/live/",
           "tag": "कनाडा • फ्री • देश-सीमित • क्षेत्रीय नियम लागू",
@@ -1931,18 +1919,6 @@
           "lang": "en"
         },
         {
-          "name": "ABC Kids",
-          "url": "https://iview.abc.net.au/kids",
-          "tag": "ऑस्ट्रेलिया • फ्री • देश-सीमित • क्षेत्रीय नियम लागू",
-          "lang": "en"
-        },
-        {
-          "name": "CBS Sports HQ",
-          "url": "https://www.cbssports.com/watch/cbs-sports-hq/",
-          "tag": "US • फ्री • देश-सीमित • क्षेत्रीय नियम लागू",
-          "lang": "en"
-        },
-        {
           "name": "NFL (फ्री वीडियो)",
           "url": "https://www.nfl.com/videos/",
           "tag": "US • फ्री • देश-सीमित • क्षेत्रीय नियम लागू",
@@ -1951,12 +1927,6 @@
         {
           "name": "NBC Sports",
           "url": "https://www.nbcsports.com/watch",
-          "tag": "US • फ्री • देश-सीमित • क्षेत्रीय नियम लागू",
-          "lang": "en"
-        },
-        {
-          "name": "Tubi Sports/Kids",
-          "url": "https://tubitv.com/category/kids",
           "tag": "US • फ्री • देश-सीमित • क्षेत्रीय नियम लागू",
           "lang": "en"
         },
@@ -2018,12 +1988,6 @@
           "name": "Popcornflix",
           "url": "https://www.popcornflix.com/",
           "tag": "फ्री • देश-सीमित • क्षेत्रीय नियम लागू",
-          "lang": "en"
-        },
-        {
-          "name": "PBS (US)",
-          "url": "https://www.pbs.org/watch/",
-          "tag": "US • फ्री • देश-सीमित • क्षेत्रीय नियम लागू",
           "lang": "en"
         },
         {
@@ -2209,12 +2173,6 @@
           "name": "NPR",
           "url": "https://www.npr.org/",
           "tag": "फ्री",
-          "lang": "any"
-        },
-        {
-          "name": "Vividh Bharati",
-          "url": "https://akashvani.gov.in/",
-          "tag": "सरकारी • फ्री",
           "lang": "any"
         }
       ]
@@ -2666,12 +2624,6 @@
           "lang": "en"
         },
         {
-          "name": "Tubi Thriller",
-          "url": "https://tubitv.com/category/thriller",
-          "tag": "VPN/US • फ्री",
-          "lang": "en"
-        },
-        {
           "name": "Tubi Crime",
           "url": "https://tubitv.com/category/crime",
           "tag": "VPN/US • फ्री",
@@ -2713,18 +2665,6 @@
           "url": "https://www.plannedparenthood.org/learn",
           "tag": "शिक्षा • आधिकारिक",
           "lang": "en"
-        },
-        {
-          "name": "Mayo Clinic – Sexual Health",
-          "url": "https://www.mayoclinic.org/healthy-lifestyle/sexual-health",
-          "tag": "स्वास्थ्य जानकारी • आधिकारिक",
-          "lang": "en"
-        },
-        {
-          "name": "Cleveland Clinic – Sexual Health",
-          "url": "https://my.clevelandclinic.org/health/articles/9118-sexual-health",
-          "tag": "स्वास्थ्य जानकारी • आधिकारिक",
-          "lang": "en"
         }
       ]
     },
@@ -2737,48 +2677,6 @@
           "name": "WAVES – सभी फ्री लाइव चैनल",
           "url": "https://wavespb.com/",
           "tag": "Prasar Bharati • फ्री लाइव TV",
-          "lang": "hi"
-        },
-        {
-          "name": "DD National LIVE",
-          "url": "https://wavespb.com/",
-          "tag": "सरकारी • WAVES पर फ्री",
-          "lang": "hi"
-        },
-        {
-          "name": "DD Sports LIVE",
-          "url": "https://wavespb.com/",
-          "tag": "खेल • WAVES पर फ्री",
-          "lang": "hi"
-        },
-        {
-          "name": "DD Bihar",
-          "url": "https://wavespb.com/",
-          "tag": "बिहार/क्षेत्रीय • फ्री",
-          "lang": "hi"
-        },
-        {
-          "name": "DD Kisan",
-          "url": "https://wavespb.com/",
-          "tag": "कृषि • फ्री",
-          "lang": "hi"
-        },
-        {
-          "name": "DD Bharati",
-          "url": "https://wavespb.com/",
-          "tag": "संस्कृति • फ्री",
-          "lang": "hi"
-        },
-        {
-          "name": "DD Urdu",
-          "url": "https://wavespb.com/",
-          "tag": "भाषा/मनोरंजन • फ्री",
-          "lang": "hi"
-        },
-        {
-          "name": "DD India",
-          "url": "https://wavespb.com/",
-          "tag": "समाचार/दुनिया • फ्री",
           "lang": "hi"
         },
         {
@@ -2931,12 +2829,6 @@
         },
         {
           "name": "DD Bihar – क्षेत्रीय कार्यक्रम",
-          "url": "https://wavespb.com/",
-          "tag": "Prasar Bharati • फ्री प्लेटफॉर्म",
-          "lang": "hi"
-        },
-        {
-          "name": "DD National – हिंदी कार्यक्रम",
           "url": "https://wavespb.com/",
           "tag": "Prasar Bharati • फ्री प्लेटफॉर्म",
           "lang": "hi"
