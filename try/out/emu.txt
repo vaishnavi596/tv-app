@@ -1,20 +1,20 @@
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3740.ini
-INFO         | Activated packet streamer for bluetooth emulation
-INFO         | Successfully initialized netsim WiFi
-INFO         | Setting display: 0 configuration to: 1920x1080, dpi: 320x320 
-INFO         | setDisplayActiveConfig: id:0, 1920x1080
-INFO         | emulatorSetupEnvironment: Environment scene is not required
-USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 38899 ms
+INFO         | Boot completed in 44448 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 61
+ERROR        | Failed to find ColorBuffer: 74
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | bad color buffer handle 69
+ERROR        | bad color buffer handle 78
+ERROR        | Failed to find ColorBuffer: 212
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 257
+ERROR        | Failed to bind to texture: invalid color buffer.
+INFO         | Created VkInstance:0x562033a9e000 for application:'Chromium' engine:''.
+INFO         | Created VkDevice:0x562040b2a010 for application:'Chromium' instance:0x562033a9e000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x562040b2a010
+INFO         | Destroyed VkInstance:0x562033a9e000 for application:'Chromium' engine:''.
+ERROR        | Failed to find ColorBuffer: 305
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 309
+ERROR        | Failed to bind to texture: invalid color buffer.
 ERROR        | Failed to find ColorBuffer: 321
-ERROR        | Failed to bind to texture: invalid color buffer.
-INFO         | Created VkInstance:0x55cd09936800 for application:'Chromium' engine:''.
-INFO         | Created VkDevice:0x55cd2f512010 for application:'Chromium' instance:0x55cd09936800. ASTC emulation:on CPU decoding:off. Protected memory:off
-ERROR        | Failed to find ColorBuffer: 364
 ERROR        | Failed to bind to texture: invalid color buffer.
