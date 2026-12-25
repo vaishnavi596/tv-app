@@ -388,9 +388,12 @@ def app(page: ft.Page):
                 row = row + [ft.Container(expand=True)]
             grid.controls.append(ft.Row(row, spacing=10))
         if not tiles:
-            grid.controls.append(ft.Text(("यहाँ अभी कोई लिंक नहीं। नीचे '+ लिंक' दबाकर जोड़िए" if st["g"] == 0 and st["c"] == 0 and not st["q"].strip()
-                                          else "यहाँ कुछ नहीं है। (फ़िल्टर बदलिए, या टाइल को देर तक दबाकर मेन्यू से ⭐ बनाइए)"),
-                                         size=12, color=DIM))
+            if st["q"].strip():
+                grid.controls.append(ft.Text("'%s' से कोई चैनल नहीं मिला, दूसरा नाम लिखकर खोजें।" % st["q"].strip(), size=12, color=DIM))
+            else:
+                grid.controls.append(ft.Text(("यहाँ अभी कोई लिंक नहीं। नीचे '+ लिंक' दबाकर जोड़िए" if st["g"] == 0 and st["c"] == 0
+                                              else "यहाँ कुछ नहीं है। (फ़िल्टर बदलिए, या टाइल को देर तक दबाकर मेन्यू से ⭐ बनाइए)"),
+                                             size=12, color=DIM))
         st["t"] = min(st["t"], max(0, len(tiles) - 1))
 
     def rebuild(reset=True):
