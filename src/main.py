@@ -97,7 +97,7 @@ def write_json(name, obj):
 
 def tv_size(w, h):
     """A TV reports about 960x540; a phone on its side is never that tall."""
-    return bool(w and h) and w >= 900 and h >= 470 and w >= 1.4 * h
+    return bool(w and h) and w >= 900 and h >= 480 and w >= 1.4 * h
 
 
 def load_data():
@@ -202,12 +202,15 @@ def app(page: ft.Page):
     if prof["p"] not in PROFILES:
         prof["p"] = PROFILES[0]
 
-    def screen():
-        """(width, height without the system bars). A TV that was still turning when the app started
-        reports its first, upright size and is never corrected; the remote's first key gives it away."""
+    def whole():
+        """Screen size. A TV that was still turning when the app started reports its first, upright
+        size and is never corrected; the remote's first key gives it away."""
         w, h = page.width or 0, page.height or 0
-        if st["remote"] and h > w:
-            w, h = h, w
+        return (h, w) if st["remote"] and h > w else (w, h)
+
+    def screen():
+        """Screen size without the system bars."""
+        w, h = whole()
         try:
             pad = page.media.padding
             return w, h - (pad.top or 0) - (pad.bottom or 0)
@@ -216,7 +219,7 @@ def app(page: ft.Page):
 
     def pick_mode():
         saved = rd("mode.txt", "")
-        if tv_size(*screen()):
+        if tv_size(*whole()):
             return saved if saved in TV_MODES else "tv"
         return saved if saved in MODES else "phone"
 
@@ -657,8 +660,8 @@ def app(page: ft.Page):
                 return
             if "Back" not in k:  # the remote's Back comes here as a key too ("Go Back")
                 st["bye"] = False
-            if not is_tv() and k in ("Select", "Arrow Up", "Arrow Down", "Arrow Left", "Arrow Right") \
-                    and tv_size(max(screen()), min(screen())):
+            if not is_tv() and k in ("Select", "Enter", "Arrow Up", "Arrow Down", "Arrow Left", "Arrow Right") \
+                    and tv_size(max(whole()), min(whole())):
                 st["remote"] = True
                 mode["m"] = pick_mode()
                 lay_out()
@@ -715,7 +718,7 @@ def app(page: ft.Page):
                 ("लिंक जाँच", "डॉक्टर और रिपोर्ट", tv_doctor),
                 ("+ लिंक", "नाम या पता लिखें", add_link),
                 ("बैकअप", "कॉपी / वापस लाओ", tv_backup)]
-        if not tv_size(*screen()):
+        if not tv_size(*whole()):
             out.append(("फ़ोन वाला पेज", "वापस जाएँ", lambda: set_mode("phone")))
         return out
 
