@@ -1,166 +1,29 @@
-12-25 19:33:09.911   522   553 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:33:09.971   522   567 I ActivityManager: Start proc 5761:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:33:10.547  2914  2939 W BugleRcsEngine: [40] alsz.e: Service with meta data key: SignupServiceVersions is not compatible. Service Version 4 is not supported. Supported versions: []
-12-25 19:33:10.551  2914  2939 I BugleRcs: RcsAvailabilityUpdaterRemote: getRcsAvailabilityFromSignupServiceAsync
-12-25 19:33:10.551  2914  2957 I RcsClientLib: Connecting SignupService
-12-25 19:33:10.893  2914  2914 I RcsClientLib: com.google.android.rcs.client.signup.SignupService connected
-12-25 19:33:10.898  2914  2957 I RcsClientLib: Disconnecting SignupService
-12-25 19:33:11.087   522   555 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s148ms
-12-25 19:33:11.087   522   555 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s148ms
-12-25 19:33:11.606  1698  1904 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-25 19:33:11.856   327   327 I Zygote  : Process 4378 exited due to signal 9 (Killed)
-12-25 19:33:12.017  1698  1905 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-25 19:33:12.398  1698  1904 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-25 19:33:13.023  5761  5822 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:33:13.023  5761  5822 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:33:13.023  5761  5822 I flutter : programModuleName: main
-12-25 19:33:13.043  5761  5822 I flutter : after Py_Initialize()
-12-25 19:33:13.457   327   327 I Zygote  : Process 4423 exited due to signal 9 (Killed)
-12-25 19:33:13.564  5356  5589 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.signin [CONTEXT service_id=204 ]
-12-25 19:33:13.564  5356  5589 W PhenotypeConfigurationU: bqxl: No package exists for config package: com.google.android.gms.signin
-12-25 19:33:13.662   327   327 I Zygote  : Process 2162 exited due to signal 9 (Killed)
-12-25 19:33:15.263  2914  2942 W BugleRcsEngine: [43] alsz.e: Service with meta data key: SignupServiceVersions is not compatible. Service Version 4 is not supported. Supported versions: []
-12-25 19:33:15.263  2914  2942 I BugleRcs: RcsAvailabilityUpdaterRemote: getRcsAvailabilityFromSignupServiceAsync
-12-25 19:33:15.269  2914  2954 I RcsClientLib: Connecting SignupService
-12-25 19:33:15.347  2914  2914 I RcsClientLib: com.google.android.rcs.client.signup.SignupService connected
-12-25 19:33:15.348  2914  2954 I RcsClientLib: Disconnecting SignupService
-12-25 19:33:15.455  1698  1905 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-25 19:33:15.629  1698  1887 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-25 19:33:15.771  5356  5900 I PTCommittedOperation: Receive new configuration for com.google.android.gms.signin
-12-25 19:33:15.972  5356  5394 I GCoreUlr: Unbound from all signal providers.
-12-25 19:33:15.984  5356  5356 I GCoreUlr: Unbound from all signal providers.
-12-25 19:33:17.643  1698  1887 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-25 19:33:17.750  1698  1904 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-25 19:33:19.561   327   327 I Zygote  : Process 3041 exited due to signal 9 (Killed)
-12-25 19:33:21.907   327   327 I Zygote  : Process 4398 exited due to signal 9 (Killed)
-12-25 19:33:38.649   327   327 I Zygote  : Process 1591 exited due to signal 9 (Killed)
-12-25 19:33:38.649   327   327 I Zygote  : Process 5706 exited due to signal 9 (Killed)
-12-25 19:33:40.513   327   327 I Zygote  : Process 4327 exited due to signal 9 (Killed)
-12-25 19:33:45.037   327   327 I Zygote  : Process 5830 exited due to signal 9 (Killed)
-12-25 19:33:47.778   327   327 I Zygote  : Process 1657 exited due to signal 9 (Killed)
-12-25 19:33:47.957   522   704 D ConnectivityService: NetReassign [131 : null → 100]
-12-25 19:33:47.978   522   704 D ConnectivityService: NetReassign [133 : null → 100]
-12-25 19:33:47.979   522   704 D ConnectivityService: NetReassign [no changes]
-12-25 19:33:47.993   522   704 D ConnectivityService: NetReassign [136 : null → 100]
-12-25 19:33:48.067   522   704 D ConnectivityService: NetReassign [138 : null → 100]
-12-25 19:33:48.072   327   327 I Zygote  : Process 5860 exited due to signal 9 (Killed)
-12-25 19:33:49.852   522   704 D ConnectivityService: NetReassign [139 : null → 101]
-12-25 19:33:49.874   865  1835 D NetworkMonitor/100: Forcing reevaluation for UID 10102. Dns signal count: 0
-12-25 19:33:51.004   327   327 I Zygote  : Process 4936 exited due to signal 9 (Killed)
-12-25 19:33:51.647   522   704 D ConnectivityService: NetReassign [141 : null → 100]
-12-25 19:33:51.876   327   327 I Zygote  : Process 4890 exited due to signal 9 (Killed)
-12-25 19:33:51.946   327   327 I Zygote  : Process 1350 exited due to signal 9 (Killed)
-12-25 19:33:51.982   327   327 I Zygote  : Process 5024 exited due to signal 9 (Killed)
-12-25 19:33:51.999   327   327 I Zygote  : Process 5221 exited due to signal 9 (Killed)
-12-25 19:34:38.770   522  2272 I ActivityManager: Process com.tvhub.tv_hub (pid 5761) has died: fg  TOP 
-12-25 19:34:38.790   522  2272 W ActivityTaskManager: Force removing ActivityRecord{bc40355 u0 com.tvhub.tv_hub/.MainActivity t15}: app died, no saved state
-12-25 19:34:38.903   327   327 I Zygote  : Process 4044 exited due to signal 9 (Killed)
-12-25 19:34:38.920   327   327 I Zygote  : Process 4480 exited due to signal 9 (Killed)
-12-25 19:34:40.676   327   327 I Zygote  : Process 4668 exited due to signal 9 (Killed)
-12-25 19:34:41.474   522  2154 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:34:41.484   522   567 I ActivityManager: Start proc 6729:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:34:42.151  6729  6760 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:34:42.151  6729  6760 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:34:42.151  6729  6760 I flutter : programModuleName: main
-12-25 19:34:42.174  6729  6760 I flutter : after Py_Initialize()
-12-25 19:34:42.496   522   555 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s11ms
-12-25 19:34:42.496   522   555 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s11ms
-12-25 19:34:57.817   522  1026 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10146 user=0: clear data
-12-25 19:34:57.819   522  1026 I ActivityManager: Killing 6729:com.tvhub.tv_hub/u0a146 (adj 0): stop com.tvhub.tv_hub due to clear data
-12-25 19:34:57.820   522  1026 W ActivityTaskManager: Force removing ActivityRecord{e851196 u0 com.tvhub.tv_hub/.MainActivity t16 f}}: app died, no saved state
-12-25 19:34:57.859   522   566 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10146 user=-1: clearApplicationUserData
-12-25 19:34:57.903   522  2285 V ActivityManager: Got obituary of 6729:com.tvhub.tv_hub
-12-25 19:34:57.916   327   327 I Zygote  : Process 6729 exited due to signal 9 (Killed)
-12-25 19:34:58.140   522  1838 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:34:58.307   522   567 I ActivityManager: Start proc 6817:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:34:58.764   327   327 I Zygote  : Process 4461 exited due to signal 9 (Killed)
-12-25 19:34:58.818   327   327 I Zygote  : Process 4494 exited due to signal 9 (Killed)
-12-25 19:34:59.283   522   555 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s139ms
-12-25 19:34:59.283   522   555 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s139ms
-12-25 19:35:00.550   522   704 D ConnectivityService: NetReassign [142 : null → 101]
-12-25 19:35:00.555   865  1835 D NetworkMonitor/100: Forcing reevaluation for UID 10102. Dns signal count: 0
-12-25 19:35:00.647   865  1835 D NetworkMonitor/100: Forcing reevaluation for UID 10102. Dns signal count: 0
-12-25 19:35:00.908  6817  6992 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:35:00.908  6817  6992 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:35:00.908  6817  6992 I flutter : programModuleName: main
-12-25 19:35:00.919  6817  6992 I flutter : after Py_Initialize()
-12-25 19:35:45.807   329  7067 I android.hardware.audio.service: external/tinyalsa_new/src/mixer.c:736:26: runtime error: unsigned integer overflow: 0 - 1 cannot be represented in type 'unsigned int'
-12-25 19:35:48.872   327   327 I Zygote  : Process 5409 exited due to signal 9 (Killed)
-12-25 19:35:49.077   522   704 D ConnectivityService: NetReassign [144 : null → 100]
-12-25 19:35:49.418   522   704 D ConnectivityService: NetReassign [146 : null → 100]
-12-25 19:35:49.450   522   704 D ConnectivityService: NetReassign [no changes]
-12-25 19:35:49.961   522   704 D ConnectivityService: NetReassign [149 : null → 100]
-12-25 19:35:50.026   522   704 D ConnectivityService: NetReassign [151 : null → 100]
-12-25 19:35:50.085   522   704 D ConnectivityService: NetReassign [no changes]
-12-25 19:35:51.731   522   704 D ConnectivityService: NetReassign [no changes]
-12-25 19:35:54.415   522   704 D ConnectivityService: NetReassign [155 : null → 100]
-12-25 19:35:54.416   522   704 D ConnectivityService: NetReassign [no changes]
-12-25 19:35:54.471   522   704 D ConnectivityService: NetReassign [158 : null → 100]
-12-25 19:35:54.474   522   704 D ConnectivityService: NetReassign [no changes]
-12-25 19:36:05.589   327   327 I Zygote  : Process 7079 exited due to signal 9 (Killed)
-12-25 19:36:05.655  7320  7320 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-25 19:36:05.661   327   327 I Zygote  : Process 7346 exited due to signal 9 (Killed)
-12-25 19:36:05.694   327   327 I Zygote  : Process 6796 exited due to signal 9 (Killed)
-12-25 19:36:05.873   327   327 I Zygote  : Process 7310 exited due to signal 9 (Killed)
-12-25 19:36:05.940   522   803 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:36:10.555   522   704 D ConnectivityService: NetReassign [161 : null → 100]
-12-25 19:36:11.112   522   704 D ConnectivityService: NetReassign [163 : null → 100]
-12-25 19:36:11.118   522   704 D ConnectivityService: NetReassign [no changes]
-12-25 19:36:11.247   522   704 D ConnectivityService: NetReassign [166 : null → 100]
-12-25 19:36:11.598   522   704 D ConnectivityService: NetReassign [168 : null → 100]
-12-25 19:36:13.050   522   704 D ConnectivityService: NetReassign [no changes]
-12-25 19:36:26.874   327   327 I Zygote  : Process 7461 exited due to signal 9 (Killed)
-12-25 19:36:26.918   522  1812 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10146 user=0: from pid 7649
-12-25 19:36:26.931   522  1812 I ActivityManager: Killing 6817:com.tvhub.tv_hub/u0a146 (adj 0): stop com.tvhub.tv_hub due to from pid 7649
-12-25 19:36:26.935   522  1812 W ActivityTaskManager: Force removing ActivityRecord{2c909ab u0 com.tvhub.tv_hub/.MainActivity t17 f}}: app died, no saved state
-12-25 19:36:26.963   327   327 I Zygote  : Process 6817 exited due to signal 9 (Killed)
-12-25 19:36:27.035   522  2273 V ActivityManager: Got obituary of 6817:com.tvhub.tv_hub
-12-25 19:36:27.298   522  1813 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:36:27.446   522   567 I ActivityManager: Start proc 7680:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:36:28.232  7680  7711 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:36:28.232  7680  7711 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:36:28.232  7680  7711 I flutter : programModuleName: main
-12-25 19:36:28.285  7680  7711 I flutter : after Py_Initialize()
-12-25 19:36:28.501   522   555 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s351ms
-12-25 19:36:28.501   522   555 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s351ms
-12-25 19:36:52.424   522   909 I ActivityTaskManager: START u0 {cmp=com.tvhub.tv_hub/io.flutter.plugins.urllauncher.WebViewActivity (has extras)} from uid 10146
-12-25 19:36:52.567   522   567 I ActivityManager: Start proc 7761:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.tvhub.tv_hub/org.chromium.content.app.SandboxedProcessService0:0}
-12-25 19:36:52.803   522   555 I ActivityTaskManager: Displayed com.tvhub.tv_hub/io.flutter.plugins.urllauncher.WebViewActivity: +344ms
-12-25 19:36:56.481     0     0 I init    : Sending signal 9 to service 'exec 21 (/system/bin/lmkd --reinit)' (pid 7852) process group...
-12-25 19:37:17.232   522  2272 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10146 user=0: from pid 7905
-12-25 19:37:17.233   522  2272 I ActivityManager: Killing 7680:com.tvhub.tv_hub/u0a146 (adj 0): stop com.tvhub.tv_hub due to from pid 7905
-12-25 19:37:17.242   522  2272 W ActivityTaskManager: Force removing ActivityRecord{ae0e524 u0 com.tvhub.tv_hub/.MainActivity t21 f}}: app died, no saved state
-12-25 19:37:17.263   327   327 I Zygote  : Process 7680 exited due to signal 9 (Killed)
-12-25 19:37:17.271   846   846 I Zygote  : Process 7761 exited due to signal 9 (Killed)
-12-25 19:37:17.286   522  2039 V ActivityManager: Got obituary of 7680:com.tvhub.tv_hub
-12-25 19:37:18.114   522  1624 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:37:18.137   522   567 I ActivityManager: Start proc 7957:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:37:18.951  7957  7993 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:37:18.951  7957  7993 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:37:18.951  7957  7993 I flutter : programModuleName: main
-12-25 19:37:18.984   522   555 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +820ms
-12-25 19:37:18.984   522   555 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +820ms
-12-25 19:37:19.081  7957  7993 I flutter : after Py_Initialize()
-12-25 19:37:24.321   522   704 D ConnectivityService: NetReassign [170 : null → 101]
-12-25 19:37:24.325   865  1835 D NetworkMonitor/100: Forcing reevaluation for UID 10102. Dns signal count: 0
-12-25 19:37:43.474  8039  8039 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-25 19:37:43.476  8039  8039 I AndroidRuntime: Using default boot image
-12-25 19:37:43.476  8039  8039 I AndroidRuntime: Leaving lock profiling enabled
-12-25 19:37:43.476  8039  8039 W libc    : Access denied finding property "odsign.verification.success"
-12-25 19:37:43.472  8039  8039 W app_process: type=1400 audit(0.0:229): avc: denied { read } for name="u:object_r:odsign_prop:s0" dev="tmpfs" ino=206 scontext=u:r:shell:s0 tcontext=u:object_r:odsign_prop:s0 tclass=file permissive=0
-12-25 19:37:43.552  8039  8039 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-25 19:37:44.641  8039  8039 D AndroidRuntime: Shutting down VM
-12-25 19:37:45.491   522  2039 I ActivityManager: Process com.tvhub.tv_hub (pid 7957) has died: fg  TOP 
-12-25 19:37:45.495   522  2039 W ActivityTaskManager: Force removing ActivityRecord{77f6dd6 u0 com.tvhub.tv_hub/.MainActivity t22}: app died, no saved state
-12-25 19:37:45.743  1698  1909 W A       : Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
-12-25 19:37:45.852  1698  1698 I A       : Successfully updated last shown time for signed out error.
-12-25 19:37:47.199   522  1026 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:37:47.214   522   567 I ActivityManager: Start proc 8079:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:37:47.993   522   555 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +781ms
-12-25 19:37:47.993   522   555 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +781ms
-12-25 19:37:48.027  8079  8112 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:37:48.027  8079  8112 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:37:48.027  8079  8112 I flutter : programModuleName: main
-12-25 19:37:48.267  8079  8112 I flutter : after Py_Initialize()
-12-25 19:38:08.873   522   552 I ActivityManager: Process com.tvhub.tv_hub (pid 8079) has died: fg  TOP 
-12-25 19:38:08.884   522   552 W ActivityTaskManager: Force removing ActivityRecord{e708b3 u0 com.tvhub.tv_hub/.MainActivity t23}: app died, no saved state
+12-25 19:45:27.194   326   326 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 19:45:27.200   326   326 I AndroidRuntime: Using default boot image
+12-25 19:45:27.200   326   326 I AndroidRuntime: Leaving lock profiling enabled
+12-25 19:45:48.267   828   828 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 19:46:10.752  2696  2948 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:46:10.752  2696  2948 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:46:10.752  2696  2948 I flutter : programModuleName: main
+12-25 19:46:10.794  2696  2948 I flutter : after Py_Initialize()
+12-25 19:46:35.478  4948  4969 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 19:46:38.078  5085  5122 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:46:38.078  5085  5122 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:46:38.078  5085  5122 I flutter : programModuleName: main
+12-25 19:46:38.233  5085  5122 I flutter : after Py_Initialize()
+12-25 19:46:39.474  5135  5158 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 19:47:06.392  6275  6316 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:47:06.392  6275  6316 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:47:06.392  6275  6316 I flutter : programModuleName: main
+12-25 19:47:06.692  6275  6316 I flutter : after Py_Initialize()
+12-25 19:47:34.316  6543  6574 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:47:34.316  6543  6574 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:47:34.316  6543  6574 I flutter : programModuleName: main
+12-25 19:47:34.612  6543  6574 I flutter : after Py_Initialize()
+12-25 19:48:01.133  6728  6761 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:48:01.133  6728  6761 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:48:01.133  6728  6761 I flutter : programModuleName: main
+12-25 19:48:39.998  6985  7057 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:48:39.998  6985  7057 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:48:39.998  6985  7057 I flutter : programModuleName: main
+12-25 19:48:40.012  6985  7057 I flutter : after Py_Initialize()

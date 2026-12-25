@@ -1,34 +1,10 @@
-old-start:     mResumedActivity: ActivityRecord{17d1b2a u0 com.tvhub.tv_hub/.MainActivity t12}
-old-closed:     mResumedActivity: ActivityRecord{63fba96 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
-old-reopened:     mResumedActivity: ActivityRecord{63fba96 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
-Starting: Intent { cmp=com.tvhub.tv_hub/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: com.tvhub.tv_hub/.MainActivity
-TotalTime: 1148
-WaitTime: 1227
-Complete
-start:     mResumedActivity: ActivityRecord{bc40355 u0 com.tvhub.tv_hub/.MainActivity t15}
-back1:     mResumedActivity: ActivityRecord{bc40355 u0 com.tvhub.tv_hub/.MainActivity t15}
-search-1:     mResumedActivity: ActivityRecord{bc40355 u0 com.tvhub.tv_hub/.MainActivity t15}
-search-back:     mResumedActivity: ActivityRecord{bc40355 u0 com.tvhub.tv_hub/.MainActivity t15}
-ask:     mResumedActivity: ActivityRecord{bc40355 u0 com.tvhub.tv_hub/.MainActivity t15}
-closed:     mResumedActivity: ActivityRecord{63fba96 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
-Starting: Intent { cmp=com.tvhub.tv_hub/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: com.tvhub.tv_hub/.MainActivity
-TotalTime: 1011
-WaitTime: 1024
-Complete
-again:     mResumedActivity: ActivityRecord{e851196 u0 com.tvhub.tv_hub/.MainActivity t16}
-open:     mResumedActivity: ActivityRecord{97c097a u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t19}
-return:     mResumedActivity: ActivityRecord{2c909ab u0 com.tvhub.tv_hub/.MainActivity t17}
-no-chrome:     mResumedActivity: ActivityRecord{ed08fc u0 com.google.android.youtube/com.google.android.apps.youtube.app.watchwhile.WatchWhileActivity t20}
-webview:     mResumedActivity: ActivityRecord{383100b u0 com.tvhub.tv_hub/io.flutter.plugins.urllauncher.WebViewActivity t21}
-webview-back:     mResumedActivity: ActivityRecord{ae0e524 u0 com.tvhub.tv_hub/.MainActivity t21}
-phone:     mResumedActivity: ActivityRecord{77f6dd6 u0 com.tvhub.tv_hub/.MainActivity t22}
-phone-closed:     mResumedActivity: ActivityRecord{63fba96 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
-phone-again:     mResumedActivity: ActivityRecord{e708b3 u0 com.tvhub.tv_hub/.MainActivity t23}
-phone-menu-back:     mResumedActivity: ActivityRecord{63fba96 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
-phone-closed-2:     mResumedActivity: ActivityRecord{63fba96 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
+tv1:     mResumedActivity: ActivityRecord{56e680e u0 com.tvhub.tv_hub/.MainActivity t12}
+tv2:     mResumedActivity: ActivityRecord{a406d20 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t16}
+tv3:     mResumedActivity: ActivityRecord{1b36c3c u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t18}
+tv-hold-back:     mResumedActivity: ActivityRecord{4f691f3 u0 com.google.android.youtube/com.google.android.apps.youtube.app.watchwhile.WatchWhileActivity t15}
+new-hold:     mResumedActivity: ActivityRecord{4f691f3 u0 com.google.android.youtube/com.google.android.apps.youtube.app.watchwhile.WatchWhileActivity t15}
+new-back:     mResumedActivity: ActivityRecord{d5b4443 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
+0
+old-hold:     mResumedActivity: ActivityRecord{691ec92 u0 com.tvhub.tv_hub/.MainActivity t21}
+old-back:     mResumedActivity: ActivityRecord{d5b4443 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
+0

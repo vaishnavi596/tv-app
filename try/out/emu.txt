@@ -1,20 +1,20 @@
+ERROR        | Failed to find ColorBuffer: 151
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | bad color buffer handle 63
-ERROR        | Failed to find ColorBuffer: 162
+ERROR        | Failed to find ColorBuffer: 157
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 184
+ERROR        | Failed to find ColorBuffer: 177
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 290
+INFO         | Created VkInstance:0x55e473def000 for application:'Chromium' engine:''.
+INFO         | Created VkDevice:0x55e47e464010 for application:'Chromium' instance:0x55e473def000. ASTC emulation:on CPU decoding:off. Protected memory:off
+ERROR        | Failed to find ColorBuffer: 218
 ERROR        | Failed to bind to texture: invalid color buffer.
-INFO         | Created VkInstance:0x55e4f94d9000 for application:'Chromium' engine:''.
-INFO         | Created VkDevice:0x55e50270e010 for application:'Chromium' instance:0x55e4f94d9000. ASTC emulation:on CPU decoding:off. Protected memory:off
-INFO         | Destroyed VkDevice:0x55e50270e010
-INFO         | Destroyed VkInstance:0x55e4f94d9000 for application:'Chromium' engine:''.
-ERROR        | Failed to find ColorBuffer: 336
+INFO         | Destroyed VkDevice:0x55e47e464010
+INFO         | Destroyed VkInstance:0x55e473def000 for application:'Chromium' engine:''.
+ERROR        | Failed to find ColorBuffer: 274
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 353
+ERROR        | Failed to find ColorBuffer: 308
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 429
+ERROR        | Failed to find ColorBuffer: 326
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 506
+ERROR        | Failed to find ColorBuffer: 384
 ERROR        | Failed to bind to texture: invalid color buffer.
