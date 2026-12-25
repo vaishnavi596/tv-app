@@ -1,0 +1,42 @@
+set -x
+PATH=$PATH:$ANDROID_HOME/platform-tools; O=try/out; rm -rf $O; mkdir -p $O
+P=com.tvhub.tv_hub
+shot(){ sleep "${2:-1}"; adb exec-out screencap -p > /tmp/s.png; python3 - "$O/$1.png" <<'PY'
+import sys,subprocess
+try:
+    from PIL import Image
+except ImportError:
+    subprocess.run([sys.executable,'-m','pip','install','-q','pillow']); from PIL import Image
+im=Image.open('/tmp/s.png').convert('RGB'); im.thumbnail((960,960)); im.quantize(64).save(sys.argv[1])
+PY
+}
+key(){ for k in "$@"; do adb shell input keyevent KEYCODE_$k; sleep 0.7; done; }
+top(){ echo "$1: $(adb shell dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity')" >> $O/log.txt; }
+adb shell settings put global window_animation_scale 0; adb shell settings put secure show_ime_with_hard_keyboard 1
+adb install -r "$(find dist -name '*.apk' | head -1)"
+adb logcat -c
+adb shell am start -W -n $P/.MainActivity >> $O/log.txt
+shot 01-start 40; top start
+key DPAD_RIGHT DPAD_DOWN; shot 02-right-down
+key DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_DOWN; shot 03-scrolled
+key BACK; shot 04-back; top back1
+key DPAD_DOWN; shot 05-next-group 2
+key DPAD_RIGHT DPAD_UP DPAD_RIGHT DPAD_RIGHT; shot 06-strip
+key BACK DPAD_UP DPAD_UP DPAD_UP DPAD_CENTER; shot 07-search 3
+adb shell input text "ndtv"; key ENTER; shot 08-search-done 3
+key BACK; for i in 1 2 3 4 5 6 7 8 9 10 11; do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done; key DPAD_RIGHT; shot 09-settings
+key DPAD_CENTER; shot 10-pin 3
+adb shell input text "1234"; key ENTER; shot 11-kids 3
+key BACK; shot 12-back; key BACK; shot 13-ask; top ask
+key BACK; sleep 2; top closed
+adb shell am start -W -n $P/.MainActivity >> $O/log.txt; shot 14-again 25; top again
+adb shell pm clear $P; adb shell am start -n $P/.MainActivity; shot 15-fresh 40
+key DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_UP DPAD_CENTER DPAD_CENTER; shot 16-menu 2
+key DPAD_CENTER; shot 17-fav 2
+key DPAD_CENTER; shot 18-open 15; top open
+key BACK; shot 19-return 3; top return
+adb shell am force-stop $P
+adb shell wm size 1080x2400; adb shell wm density 420; adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
+adb shell am start -n $P/.MainActivity; shot 20-phone 25
+adb logcat -d | grep -iE "flutter|python|AndroidRuntime|$P" | tail -80 > $O/logcat.txt
+true

@@ -25,6 +25,39 @@ def normalize(raw):
     return s
 
 
+def repair(raw):
+    """A pasted link with a broken start ("htps:/x.com", "https//x.com", "x,com") -> a full link. No network."""
+    s = re.sub(r"\s+", "", (raw or "").strip().strip("\\\"'<>()[]").replace("\u200b", ""))
+    plain = s.lower().startswith("http://")
+    s = re.sub(r"^(?i:h{0,2}t{1,3}p{1,2}s?)(?:[:;.,]*/+|[:;]+)", "", s).lstrip("/")
+    host, slash, rest = s.partition("/")
+    host = host.replace(",", ".")
+    host = re.sub(r"^(?i:w{2,4})\.", "www.", host)
+    return ("http://" if plain else "https://") + host + slash + rest
+
+
+def short_name(url):
+    """A name to start with: the YouTube handle, or the site without www."""
+    p = urllib.parse.urlsplit(url)
+    m = re.match(r"/@([^/]+)", p.path)
+    if m and "youtube." in p.netloc:
+        return urllib.parse.unquote(m.group(1))
+    return p.netloc.replace("www.", "")
+
+
+def describe(url, fetch_fn=None):
+    """(name, logo) as the site itself gives them; the name is None when it only says "YouTube"."""
+    final, _, htm = (fetch_fn or fetch)(url)
+    if not htm:
+        return None, favicon_for(url)
+    name, icon = meta(htm, final)
+    if "youtube." in urllib.parse.urlsplit(url).netloc:
+        m = re.search(r"<title[^>]*>(.*?)</title>", htm, re.I | re.S)
+        title = _html.unescape(m.group(1)).replace("- YouTube", "").strip(" -") if m else ""
+        return (title[:40] if title and title != "YouTube" else None), icon
+    return name, icon or favicon_for(final)
+
+
 def candidates(raw):
     s = normalize(raw)
     if not s:
