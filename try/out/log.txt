@@ -1,3 +1,0 @@
-tv-hold-back:     mResumedActivity: ActivityRecord{8650a76 u0 com.tvhub.tv_hub/.MainActivity t12}
-phone-hold-back:     mResumedActivity: ActivityRecord{1635a4f u0 com.tvhub.tv_hub/.MainActivity t14}
-phone-closed:     mResumedActivity: ActivityRecord{665337b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
