@@ -1,29 +1,14 @@
-12-25 19:45:27.194   326   326 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
-12-25 19:45:27.200   326   326 I AndroidRuntime: Using default boot image
-12-25 19:45:27.200   326   326 I AndroidRuntime: Leaving lock profiling enabled
-12-25 19:45:48.267   828   828 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-25 19:46:10.752  2696  2948 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:46:10.752  2696  2948 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:46:10.752  2696  2948 I flutter : programModuleName: main
-12-25 19:46:10.794  2696  2948 I flutter : after Py_Initialize()
-12-25 19:46:35.478  4948  4969 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-25 19:46:38.078  5085  5122 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:46:38.078  5085  5122 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:46:38.078  5085  5122 I flutter : programModuleName: main
-12-25 19:46:38.233  5085  5122 I flutter : after Py_Initialize()
-12-25 19:46:39.474  5135  5158 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-25 19:47:06.392  6275  6316 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:47:06.392  6275  6316 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:47:06.392  6275  6316 I flutter : programModuleName: main
-12-25 19:47:06.692  6275  6316 I flutter : after Py_Initialize()
-12-25 19:47:34.316  6543  6574 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:47:34.316  6543  6574 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:47:34.316  6543  6574 I flutter : programModuleName: main
-12-25 19:47:34.612  6543  6574 I flutter : after Py_Initialize()
-12-25 19:48:01.133  6728  6761 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:48:01.133  6728  6761 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:48:01.133  6728  6761 I flutter : programModuleName: main
-12-25 19:48:39.998  6985  7057 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:48:39.998  6985  7057 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:48:39.998  6985  7057 I flutter : programModuleName: main
-12-25 19:48:40.012  6985  7057 I flutter : after Py_Initialize()
+12-25 19:57:08.873   324   324 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 19:57:08.877   324   324 I AndroidRuntime: Using default boot image
+12-25 19:57:08.877   324   324 I AndroidRuntime: Leaving lock profiling enabled
+12-25 19:57:29.790   864   864 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 19:57:56.980  2604  2859 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:57:56.980  2604  2859 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:57:56.980  2604  2859 I flutter : programModuleName: main
+12-25 19:57:57.008  2604  2859 I flutter : after Py_Initialize()
+12-25 19:58:26.415  4837  4878 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 19:58:30.601  4954  5020 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:58:30.601  4954  5020 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:58:30.601  4954  5020 I flutter : programModuleName: main
+12-25 19:58:30.661  4954  5020 I flutter : after Py_Initialize()
+12-25 19:58:36.619  5279  5293 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
