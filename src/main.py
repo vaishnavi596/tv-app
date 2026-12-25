@@ -91,7 +91,7 @@ def write_json(name, obj):
 
 def tv_size(w, h):
     """A TV reports about 960x540; a phone on its side is never that tall."""
-    return bool(w and h) and w >= 900 and h >= 480 and w >= 1.4 * h
+    return bool(w and h) and w >= 900 and h >= 470 and w >= 1.4 * h
 
 
 def load_data():
@@ -183,7 +183,7 @@ def app(page: ft.Page):
     page.padding = 10
     page.theme_mode = ft.ThemeMode.DARK
     st = {"g": 0, "c": 0, "t": 0, "zone": "grid", "age": 18, "lang": "all", "kids": False, "q": "",
-          "s": 1, "m": False, "view": "group", "bye": False, "shown": "", "pick": False, "size": (0, 0)}
+          "s": 1, "m": False, "view": "group", "bye": False, "shown": "", "pick": False, "size": (0, 0), "remote": False}
     dialog = {"d": None, "t": 0.0}
     health, hfails = {}, {}
     def rd(n, d):
@@ -196,9 +196,21 @@ def app(page: ft.Page):
     if prof["p"] not in PROFILES:
         prof["p"] = PROFILES[0]
 
+    def screen():
+        """(width, height without the system bars). A TV that was still turning when the app started
+        reports its first, upright size and is never corrected; the remote's first key gives it away."""
+        w, h = page.width or 0, page.height or 0
+        if st["remote"] and h > w:
+            w, h = h, w
+        try:
+            pad = page.media.padding
+            return w, h - (pad.top or 0) - (pad.bottom or 0)
+        except Exception:
+            return w, h
+
     def pick_mode():
         saved = rd("mode.txt", "")
-        if tv_size(page.width, page.height):
+        if tv_size(*screen()):
             return saved if saved in TV_MODES else "tv"
         return saved if saved in MODES else "phone"
 
@@ -639,6 +651,12 @@ def app(page: ft.Page):
                 return
             if st["bye"]:
                 keep_open()
+            if not is_tv() and k in ("Select", "Arrow Up", "Arrow Down", "Arrow Left", "Arrow Right") \
+                    and tv_size(max(screen()), min(screen())):
+                st["remote"] = True
+                mode["m"] = pick_mode()
+                lay_out()
+                return
             if k == "Arrow Left": move(-1, 0)
             elif k == "Arrow Right": move(1, 0)
             elif k == "Arrow Up": move(0, -1)
@@ -650,7 +668,7 @@ def app(page: ft.Page):
     # ---------- TV page (remote only) ----------
     def tv_dims():
         """(columns, tile height, name size, tag size) for the tiles or for the settings page."""
-        w, h = page.width or 960, page.height or 540
+        w, h = [a or b for a, b in zip(screen(), (960, 540))]
         _, cols, _, big, small = MODES[mode["m"]]
         if st["view"] == "set":
             cols = 3
@@ -691,7 +709,7 @@ def app(page: ft.Page):
                 ("लिंक जाँच", "डॉक्टर और रिपोर्ट", tv_doctor),
                 ("+ लिंक", "नाम या पता लिखें", add_link),
                 ("बैकअप", "कॉपी / वापस लाओ", tv_backup)]
-        if not tv_size(page.width, page.height):
+        if not tv_size(*screen()):
             out.append(("फ़ोन वाला पेज", "वापस जाएँ", lambda: set_mode("phone")))
         return out
 
@@ -748,14 +766,14 @@ def app(page: ft.Page):
         tv_sync()
         side_boxes.clear()
         items = side_items()
-        h = page.height or 540
+        h = screen()[1] or 540
         each = max(22, min(44, int((h - 40 - 5 * (len(items) - 1)) / len(items))))
         for i, (_, _, n) in enumerate(items):
             side_boxes.append(ft.Container(
                 ft.Text(n, size=14, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS, color=TXT),
                 height=each, alignment=ft.alignment.center_left, border_radius=8,
                 padding=ft.padding.symmetric(horizontal=8), on_click=lambda e, i=i: tv_side_tap(i)))
-        tv_side.width = 150 if (page.width or 960) >= 640 else 104
+        tv_side.width = 150 if (screen()[0] or 960) >= 640 else 104
         tv_side.controls = side_boxes
 
     def tv_build_strip():
@@ -844,7 +862,7 @@ def app(page: ft.Page):
             tv_grid.scroll_to(offset=0, duration=0)
         if st["zone"] == "grid":
             row = st["t"] // cols
-            seen_rows = max(1, int(((page.height or 540) - 106 + 8) / (high + 8)))
+            seen_rows = max(1, int(((screen()[1] or 540) - 106 + 8) / (high + 8)))
             top = st.get("top", 0)
             top = row if row < top else row - seen_rows + 1 if row >= top + seen_rows else top
             if top != st.get("top", 0) or st.get("jump"):
@@ -1462,11 +1480,11 @@ def app(page: ft.Page):
         """Show the page that fits this screen: the TV page or the phone page."""
         root.content = tv_root if is_tv() else phone_root
         catch_back(is_tv())
-        st["size"], st["jump"] = (page.width, page.height), True
+        st["size"], st["jump"] = screen(), True
         rebuild(False)
 
     def on_resized(e=None):
-        size = (page.width, page.height)
+        size = screen()
         if size == st["size"]:
             return
         m = pick_mode()
@@ -1475,6 +1493,7 @@ def app(page: ft.Page):
             lay_out()
 
     page.on_resized = on_resized
+    page.on_media_change = on_resized
 
     def app_update(e=None):
         page.launch_url(APK_URL)

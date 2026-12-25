@@ -58,7 +58,7 @@ class Page:
         self.width, self.height = w, h
         self.client_storage = Storage() if storage is None else storage
         self.views, self.opened, self.dialogs, self.updates = [Control("View")], [], [], 0
-        self.root = self.clip = None
+        self.root = self.clip = self.media = None
 
     def add(self, c):
         self.root = c

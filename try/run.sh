@@ -16,7 +16,8 @@ adb shell settings put global window_animation_scale 0; adb shell settings put s
 adb install -r "$(find dist -name '*.apk' | head -1)"
 adb logcat -c
 adb shell am start -W -n $P/.MainActivity >> $O/log.txt
-shot 01-start 40; top start
+shot 01-start 30; top start
+key DPAD_DOWN; shot 01b-first-key 3
 key DPAD_RIGHT DPAD_DOWN; shot 02-right-down
 key DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_DOWN; shot 03-scrolled
 key BACK; shot 04-back; top back1
@@ -34,7 +35,12 @@ adb shell pm clear $P; adb shell am start -n $P/.MainActivity; shot 15-fresh 40
 key DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_UP DPAD_CENTER DPAD_CENTER; shot 16-menu 2
 key DPAD_CENTER; shot 17-fav 2
 key DPAD_CENTER; shot 18-open 15; top open
-key BACK; shot 19-return 3; top return
+adb shell am force-stop com.google.android.youtube; adb shell am force-stop com.android.chrome
+adb shell pm disable-user --user 0 com.android.chrome
+adb shell am start -n $P/.MainActivity; sleep 3; shot 19-return 1; top return
+key DPAD_CENTER; shot 21-no-chrome 15; top no-chrome
+adb shell pm disable-user --user 0 com.google.android.youtube; adb shell am force-stop $P; adb shell am start -n $P/.MainActivity; sleep 25
+key DPAD_CENTER; shot 22-webview 15; top webview; key DPAD_DOWN DPAD_DOWN DPAD_DOWN; shot 23-webview-keys 2; key BACK; shot 24-webview-back 3; top webview-back
 adb shell am force-stop $P
 adb shell wm size 1080x2400; adb shell wm density 420; adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
 adb shell am start -n $P/.MainActivity; shot 20-phone 25

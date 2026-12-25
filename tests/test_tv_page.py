@@ -82,6 +82,15 @@ class TvPage(unittest.TestCase):
         for w, h in ((360, 800), (412, 915), (800, 360), (915, 412)):
             self.assertEqual(Remote(w=w, h=h).get("mode")["m"], "phone", (w, h))
 
+    def test_a_tv_that_first_reported_an_upright_screen_is_found_by_its_remote(self):
+        r = Remote(w=540, h=960)
+        self.assertEqual(r.get("mode")["m"], "phone")
+        r.press("Arrow Down")
+        self.assertEqual(r.get("mode")["m"], "tv")
+        r = Remote(w=412, h=915)
+        r.press("Arrow Down")
+        self.assertEqual(r.get("mode")["m"], "phone")
+
     def test_the_remote_reaches_every_tile(self):
         r = Remote()
         reached = set()
