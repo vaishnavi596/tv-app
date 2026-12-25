@@ -1,6 +1,7 @@
 """TV Hub: category-wise tiles that open official free apps/sites.
 Nothing is downloaded or re-streamed here. Groups, search, favourites, recent,
-kids mode, language filters, own links, OTA catalog, link doctor."""
+kids mode, language filters, own links, OTA catalog, link doctor.
+Two pages share the same data: the phone page (touch) and the TV page (remote only)."""
 import json
 import os
 import pathlib
@@ -23,6 +24,11 @@ except Exception:
     smartlink = None
 
 try:
+    import hindi_search
+except Exception:
+    hindi_search = None
+
+try:
     from _build_version import BUILD
 except Exception:
     BUILD = 0
@@ -34,8 +40,12 @@ STORE = pathlib.Path(os.environ.get("FLET_APP_STORAGE_DATA") or tempfile.gettemp
 MODES = {  # name: (cols, tile height, name size, tag size)
     "phone": ("फ़ोन", 3, 100, 13, 10),
     "big": ("बड़े अक्षर", 2, 130, 17, 13),
-    "tv": ("TV", 4, 120, 16, 12),
+    "tv": ("TV", 5, 0, 15, 12),  # tile height is worked out from the screen
+    "tvbig": ("TV बड़े अक्षर", 4, 0, 19, 14),
 }
+TV_MODES = ("tv", "tvbig")
+TV_ROWS = {"tv": 5, "tvbig": 4}
+ADULT = "18+ मनोरंजन"
 PROFILES = ["मैं", "परिवार", "मेहमान"]
 BG, CARD, SEL, TXT, DIM = "#0d1117", "#1b2230", "#ffb300", "#ffffff", "#9aa4b2"
 GOOD, WARN, BAD = "#3fb950", "#d29922", "#f85149"
@@ -62,6 +72,12 @@ def read_json(path):
         return None
 
 
+def quit_app():
+    """End the whole process. Android's own Back only removes the window: Python stays behind, and
+    the next start in that half-dead process closes again by itself."""
+    os._exit(0)
+
+
 def write_json(name, obj):
     """Persist app data atomically; report failures instead of hiding OTA cache errors."""
     try:
@@ -77,6 +93,11 @@ def write_json(name, obj):
         except Exception:
             pass
         return False
+
+
+def tv_size(w, h):
+    """A TV reports about 960x540; a phone on its side is never that tall."""
+    return bool(w and h) and w >= 900 and h >= 480 and w >= 1.4 * h
 
 
 def load_data():
@@ -167,7 +188,9 @@ def app(page: ft.Page):
     page.bgcolor = BG
     page.padding = 10
     page.theme_mode = ft.ThemeMode.DARK
-    st = {"g": 0, "c": 0, "t": 0, "zone": "grid", "age": 18, "lang": "all", "kids": False, "q": ""}
+    st = {"g": 0, "c": 0, "t": 0, "zone": "grid", "age": 18, "lang": "all", "kids": False, "q": "",
+          "s": 1, "m": False, "view": "group", "bye": False, "shown": "", "pick": False, "size": (0, 0), "remote": False}
+    dialog = {"d": None, "t": 0.0}
     health, hfails = {}, {}
     def rd(n, d):
         try:
@@ -178,9 +201,32 @@ def app(page: ft.Page):
     prof = {"p": rd("profile.txt", PROFILES[0])}
     if prof["p"] not in PROFILES:
         prof["p"] = PROFILES[0]
-    mode = {"m": rd("mode.txt", "phone")}
-    if mode["m"] not in MODES:
-        mode["m"] = "phone"
+
+    def whole():
+        """Screen size. A TV that was still turning when the app started reports its first, upright
+        size and is never corrected; the remote's first key gives it away."""
+        w, h = page.width or 0, page.height or 0
+        return (h, w) if st["remote"] and h > w else (w, h)
+
+    def screen():
+        """Screen size without the system bars."""
+        w, h = whole()
+        try:
+            pad = page.media.padding
+            return w, h - (pad.top or 0) - (pad.bottom or 0)
+        except Exception:
+            return w, h
+
+    def pick_mode():
+        saved = rd("mode.txt", "")
+        if tv_size(*whole()):
+            return saved if saved in TV_MODES else "tv"
+        return saved if saved in MODES else "phone"
+
+    mode = {"m": pick_mode()}
+
+    def is_tv():
+        return mode["m"] in TV_MODES
 
     def pf_(n):
         return n if prof["p"] == PROFILES[0] else "%d_%s" % (PROFILES.index(prof["p"]), n)
@@ -223,13 +269,50 @@ def app(page: ft.Page):
     counts.update(load_prof()[4])
     seen = set(read_json(STORE / "seen.json") or [])
     newk = list(read_json(STORE / "new.json") or [])
-    upd = {"build": 0}
+    upd_state = {"build": 0}
     last_report = {"text": ""}
+
+    def upd(*controls):
+        if status.value != st["shown"]:
+            st["shown"] = status.value
+            tv_info.value = status.value
+            if controls and tv_info not in controls:
+                controls += (tv_info,)
+        page.update(*controls)
+
+    def opn(d):
+        dialog["d"] = d
+        page.open(d)
+
+    def shut(d):
+        dialog["t"] = time.time()
+        d.open = False
+
+    def dialog_busy():
+        """The page behind must not move while a dialog is open, nor on the key that closed it."""
+        d = dialog["d"]
+        if d is not None and d.open:
+            dialog["t"] = time.time()
+            return True
+        return time.time() - dialog["t"] < 0.4
+
+    def tbtn(label, fn, first=False, fill=None):
+        """A dialog button that shows a thick ring when the remote is on it."""
+        ring = ft.ButtonStyle(side={ft.ControlState.FOCUSED: ft.BorderSide(3, SEL if not fill else TXT)})
+        if fill:
+            return ft.ElevatedButton(label, on_click=fn, autofocus=first, style=ring, bgcolor=fill, color="#000000")
+        return ft.TextButton(label, on_click=fn, autofocus=first, style=ring)
 
     group_row = ft.Row(spacing=6, scroll=ft.ScrollMode.AUTO)
     sub_row = ft.Row(spacing=6, scroll=ft.ScrollMode.AUTO)
     grid = ft.Column(spacing=10, expand=True, scroll=ft.ScrollMode.AUTO)
     status = ft.Text("", color=DIM, size=12)
+    tv_side = ft.Column(spacing=5)
+    tv_strip = ft.Row(spacing=7, scroll=ft.ScrollMode.HIDDEN, expand=True)
+    tv_grid = ft.Column(spacing=8, expand=True, scroll=ft.ScrollMode.HIDDEN)
+    tv_info = ft.Text("", color=TXT, size=13, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS, expand=True)
+    tv_help = ft.Text("OK = खोलो    Back = पीछे", color=DIM, size=13)
+    side_boxes, strip_boxes, cell_boxes = [], [], []
     report_box = ft.Text("", size=11, color=TXT, selectable=True)
     report_wrap = ft.Container(ft.Column([report_box], scroll=ft.ScrollMode.AUTO), visible=False,
                                bgcolor=CARD, border_radius=10, padding=10, height=200)
@@ -253,8 +336,8 @@ def app(page: ft.Page):
     def tile_ok(t, show_hidden=False):
         if not show_hidden and (tkey(t) in hidden or hfails.get(t["url"], 0) >= HIDE_AFTER_FAILS):
             return False
-        if st["kids"] and t.get("age", 0) > 7:
-            return False
+        if st["kids"] and (t.get("age", 16) > 7 or t.get("tag") == "मेरा लिंक"):
+            return False  # children never see a tile without an age, nor the owner's own links
         if t.get("age", 0) >= 18 and not st.get("adult_unlocked", False):
             return False
         lg = t.get("lang", "any")
@@ -280,14 +363,45 @@ def app(page: ft.Page):
         if cid == "hidden":
             return {"name": "🙈 छिपे", "tiles": [at[k] for k in hidden if k in at], "show_hidden": True}
         q = st["q"].strip().lower()
-        return {"name": "🔍 खोज", "tiles": [t for t in at.values()
-                                           if q in t["name"].lower() or q in t.get("tag", "").lower()]}
+        exact = [t for t in at.values() if q in t["name"].lower() or q in t.get("tag", "").lower()]
+        if hindi_search is not None:
+            have = {tkey(t) for t in exact}
+            exact += [t for t in at.values() if tkey(t) not in have and hindi_search.matches(q, t["name"])]
+        return {"name": "🔍 खोज", "tiles": exact}
+
+    def remap():
+        """A tile that got a new name or a new link keeps its star, its place in recent and its count."""
+        at = all_tiles()
+        by_url, by_name = {}, {}
+        for k, t in at.items():
+            by_url.setdefault(t["url"], k)
+            by_name.setdefault(t["name"], []).append(k)
+
+        def now(k):
+            if k in at:
+                return k
+            name, _, url = k.rpartition("|")
+            same = by_name.get(name, [])
+            return by_url.get(url) or (same[0] if len(same) == 1 else k)
+
+        for lst, fn in ((favs, "favs.json"), (hidden, "hidden.json"), (recent, "recent.json")):
+            new = list(dict.fromkeys(now(k) for k in lst))
+            if new != lst:
+                lst[:] = new
+                sv(fn, lst)
+        new = {}
+        for k, v in counts.items():
+            new[now(k)] = new.get(now(k), 0) + v
+        if new != counts:
+            counts.clear()
+            counts.update(new)
+            sv("counts.json", counts)
 
     def has_visible(ids):
         return any(c["id"] in ids and any(tile_ok(t) for t in c["tiles"]) for c in cats)
 
     def vgroups():
-        return [g for g in groups if (g[0] == "18+ मनोरंजन" and not st["kids"]) or has_visible(g[1])]
+        return [g for g in groups if (g[0] == ADULT and not st["kids"]) or has_visible(g[1])]
 
     def group_names():
         return ["मेरे"] + [g[0] for g in vgroups()]
@@ -313,12 +427,15 @@ def app(page: ft.Page):
         return out
 
     def cur_tiles():
+        if is_tv() and (st["view"] in ("set", "locked") or (st["view"] == "search" and not st["q"].strip())):
+            return []
         sc = subcats()
         if not sc:
             return []
         st["c"] = min(st["c"], len(sc) - 1)
         sh = sc[st["c"]].get("show_hidden", False)
-        return [t for t in sc[st["c"]]["tiles"] if tile_ok(t, sh)]
+        found = [t for t in sc[st["c"]]["tiles"] if tile_ok(t, sh)]
+        return found[:100] if is_tv() and st["view"] == "search" else found
 
     def tag_for(t):
         s = health.get(t["url"])
@@ -326,6 +443,9 @@ def app(page: ft.Page):
 
     # ---------- painting ----------
     def paint():
+        if is_tv():
+            tv_paint()
+            return
         for i, b in enumerate(group_boxes):
             on = i == st["g"] and not st["q"].strip()
             b.bgcolor = SEL if on else CARD
@@ -342,9 +462,12 @@ def app(page: ft.Page):
         for v, b in lang_boxes:
             b.bgcolor = SEL if v == st["lang"] else CARD
             b.content.color = "#000000" if v == st["lang"] else TXT
-        page.update()
+        upd()
 
     def build_groups():
+        if is_tv():
+            tv_build_side()
+            return
         group_boxes.clear()
         for i, n in enumerate(group_names()):
             group_boxes.append(ft.Container(
@@ -354,6 +477,9 @@ def app(page: ft.Page):
         group_row.controls = group_boxes
 
     def build_subs():
+        if is_tv():
+            tv_build_strip()
+            return
         sub_boxes.clear()
         for i, c in enumerate(subcats()):
             sub_boxes.append(ft.Container(
@@ -363,6 +489,9 @@ def app(page: ft.Page):
         sub_row.controls = sub_boxes
 
     def build_grid():
+        if is_tv():
+            tv_build_grid()
+            return
         tile_boxes.clear()
         tag_texts.clear()
         grid.controls.clear()
@@ -394,24 +523,27 @@ def app(page: ft.Page):
         st["t"] = min(st["t"], max(0, len(tiles) - 1))
 
     def rebuild(reset=True):
-        if reset:
-            st["c"], st["t"] = 0, 0
+        if reset and not (is_tv() and st["view"] == "set"):
+            st["c"], st["t"], st["m"] = 0, 0, False
         build_groups()
         build_subs()
         build_grid()
         paint()
 
     def refresh_tags():
+        if is_tv():
+            tv_build_grid()
+            return
         for t, tg in zip(cur_tiles(), tag_texts):
             tg.value, tg.color = tag_for(t)
 
     # ---------- actions ----------
     def pick_group(i):
         vg = vgroups()
-        if i > 0 and i - 1 < len(vg) and vg[i - 1][0] == "18+ मनोरंजन":
+        if i > 0 and i - 1 < len(vg) and vg[i - 1][0] == ADULT:
             if st["kids"]:
                 status.value = "बच्चे मोड में 18+ सेक्शन बंद है"
-                page.update()
+                upd()
                 return
             pin = STORE / "adult_pin.txt"
             def unlock(v):
@@ -422,21 +554,21 @@ def app(page: ft.Page):
                     good = pin.read_text(encoding="utf-8").strip()
                     if v != good:
                         status.value = "गलत 18+ PIN"
-                        page.update()
+                        upd()
                         return
                     status.value = "18+ सेक्शन अनलॉक हुआ"
                 st["adult_unlocked"] = True
-                st["g"], st["q"] = i, ""
+                st["g"], st["q"], st["view"], st["zone"] = i, "", "group", "grid"
                 search.value = ""
                 rebuild()
             pin_dialog("18+ सेक्शन का PIN डालें" if pin.exists() else "18+ के लिए नया 4-अंकीय PIN बनाइए", unlock)
             return
-        st["g"], st["q"] = i, ""
+        st["g"], st["q"], st["view"] = i, "", "group"
         search.value = ""
         rebuild()
 
     def pick_sub(i):
-        st["c"], st["t"] = i, 0
+        st["c"], st["t"], st["m"] = i, 0, False
         build_grid()
         paint()
 
@@ -471,7 +603,7 @@ def app(page: ft.Page):
             page.launch_url(t["url"])
         except Exception as ex:
             status.value = "नहीं खुला: %s" % ex
-            page.update()
+            upd()
 
     def toggle_fav(i):
         tiles = cur_tiles()
@@ -489,6 +621,9 @@ def app(page: ft.Page):
         paint()
 
     def move(dx, dy):
+        if is_tv():
+            tv_move(dx, dy)
+            return
         n = len(cur_tiles())
         if st["zone"] == "cat":
             sc = subcats()
@@ -507,21 +642,425 @@ def app(page: ft.Page):
         paint()
 
     def ok():
+        if is_tv():
+            tv_ok()
+            return
         if st["zone"] == "grid":
             open_tile(st["t"])
         else:
             st["zone"] = "grid"
             paint()
 
+    key_lock = threading.Lock()  # quick presses are handled one after the other
+
     def on_key(e: ft.KeyboardEvent):
         k = e.key
-        if k == "Arrow Left": move(-1, 0)
-        elif k == "Arrow Right": move(1, 0)
-        elif k == "Arrow Up": move(0, -1)
-        elif k == "Arrow Down": move(0, 1)
-        elif k in ("Enter", "Select"): ok()
+        with key_lock:
+            if dialog_busy():
+                return
+            if "Back" not in k:  # the remote's Back comes here as a key too ("Go Back")
+                st["bye"] = False
+            if not is_tv() and k in ("Select", "Enter", "Arrow Up", "Arrow Down", "Arrow Left", "Arrow Right") \
+                    and tv_size(max(whole()), min(whole())):
+                st["remote"] = True
+                mode["m"] = pick_mode()
+                lay_out()
+                return
+            if k == "Arrow Left": move(-1, 0)
+            elif k == "Arrow Right": move(1, 0)
+            elif k == "Arrow Up": move(0, -1)
+            elif k == "Arrow Down": move(0, 1)
+            elif k in ("Enter", "Select", "Numpad Enter", "Game Button A"): ok()
 
     page.on_keyboard_event = on_key
+
+    # ---------- TV page (remote only) ----------
+    def tv_dims():
+        """(columns, tile height, name size, tag size) for the tiles or for the settings page."""
+        w, h = [a or b for a, b in zip(screen(), (960, 540))]
+        _, cols, _, big, small = MODES[mode["m"]]
+        if st["view"] == "set":
+            cols = 3
+        if w < 900:  # the page is only being looked at on a phone
+            cols = min(cols, 4 if w >= 640 else 2)
+        rows = 4 if st["view"] == "set" else TV_ROWS[mode["m"]]
+        room = h - 20 - 16 - 32 - 22 - 16
+        return cols, max(58, int((room - 8 * (rows - 1)) / rows)), big, small
+
+    def side_items():
+        out = [("search", 0, "🔍 खोज")]
+        for i, n in enumerate(group_names()):
+            locked = n == ADULT and not st.get("adult_unlocked", False)
+            out.append(("locked" if locked else "group", i, "18+ (PIN)" if locked else n))
+        return out + [("set", 0, "⚙ सेटिंग")]
+
+    def tv_sync():
+        """Put the marker of the left list on what is shown (another action may have changed it)."""
+        items = side_items()
+        for i, (kind, g, _) in enumerate(items):
+            if kind == st["view"] and (kind in ("search", "set") or g == st["g"]):
+                st["s"] = i
+                return
+        st["s"] = min(st["s"], len(items) - 1)
+
+    def settings():
+        kids = st["kids"]
+        out = [("बच्चे मोड", "चालू है। बंद करें (PIN)" if kids else "चालू करें (PIN)", kids_click)]
+        if kids:
+            return out
+        lang = next((lab for lab, v in lang_names if v == st["lang"]), "सभी")
+        newer = BUILD and upd_state["build"] > BUILD
+        out += [("अक्षर", "बड़े" if mode["m"] == "tvbig" else "छोटे", tv_letters),
+                ("प्रोफ़ाइल", prof["p"], switch_profile),
+                ("भाषा", lang, tv_lang),
+                ("सूची अपडेट", "अभी जाँचें", lambda: threading.Thread(target=ota, daemon=True).start()),
+                ("ऐप अपडेट", "नया वर्ज़न %d तैयार" % upd_state["build"] if newer else "यह वर्ज़न %d है" % BUILD, tv_update),
+                ("लिंक जाँच", "डॉक्टर और रिपोर्ट", tv_doctor),
+                ("+ लिंक", "नाम या पता लिखें", add_link),
+                ("बैकअप", "कॉपी / वापस लाओ", tv_backup)]
+        if not tv_size(*whole()):
+            out.append(("फ़ोन वाला पेज", "वापस जाएँ", lambda: set_mode("phone")))
+        return out
+
+    def tv_letters():
+        set_mode("tv" if mode["m"] == "tvbig" else "tvbig")
+
+    def tv_lang():
+        vals = [v for _, v in lang_names]
+        st["lang"] = vals[(vals.index(st["lang"]) + 1) % len(vals)] if st["lang"] in vals else "all"
+        rebuild()
+
+    def tv_update():
+        if BUILD and upd_state["build"] > BUILD:
+            app_update()
+        else:
+            status.value = "नया वर्ज़न नहीं है, यह सबसे नया है"
+            upd()
+
+    def tv_doctor():
+        if not last_report["text"]:
+            doctor()
+            return
+        d = ft.AlertDialog(title=ft.Text("लिंक जाँच की रिपोर्ट", size=18),
+                           content=ft.Text("\n".join(last_report["text"].splitlines()[:16]), size=13),
+                           actions=[tbtn("फिर जाँचो", lambda e: (shut(d), upd(), doctor())),
+                                    tbtn("बंद", lambda e: (shut(d), upd()), first=True)])
+        opn(d)
+
+    def tv_backup():
+        d = ft.AlertDialog(title=ft.Text("बैकअप", size=18),
+                           content=ft.Text("पसंदीदा, मेरे लिंक और छिपे टाइल की कॉपी", size=13),
+                           actions=[tbtn("कॉपी करो", lambda e: (shut(d), upd(), do_backup()), first=True),
+                                    tbtn("वापस लाओ", lambda e: (shut(d), upd(), do_restore())),
+                                    tbtn("बंद", lambda e: (shut(d), upd()))])
+        opn(d)
+
+    def tv_search():
+        tf = ft.TextField(label="चैनल का नाम, हिंदी या अंग्रेज़ी में", value=st["q"], autofocus=True, dense=True)
+
+        def go(ev=None):
+            shut(d)
+            st["q"], st["view"] = (tf.value or "").strip(), "search"
+            rebuild()
+            n = len(cur_tiles())
+            st["zone"] = "grid" if n else "side"
+            status.value = "%d टाइल मिलीं" % n if st["q"] else ""
+            paint()
+
+        tf.on_submit = go
+        d = ft.AlertDialog(title=ft.Text("खोज", size=18), content=tf, actions=[tbtn("खोजो", go)])
+        opn(d)
+
+    def tv_build_side():
+        tv_sync()
+        side_boxes.clear()
+        items = side_items()
+        h = screen()[1] or 540
+        each = max(22, min(44, int((h - 40 - 5 * (len(items) - 1)) / len(items))))
+        for i, (_, _, n) in enumerate(items):
+            side_boxes.append(ft.Container(
+                ft.Text(n, size=14, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS, color=TXT),
+                height=each, alignment=ft.alignment.center_left, border_radius=8,
+                padding=ft.padding.symmetric(horizontal=8), on_click=lambda e, i=i: tv_side_tap(i)))
+        tv_side.width = 150 if (screen()[0] or 960) >= 640 else 104
+        tv_side.controls = side_boxes
+
+    def tv_build_strip():
+        strip_boxes.clear()
+        names = {"set": ["सेटिंग"], "locked": ["18+"], "search": ["खोज: " + st["q"] if st["q"] else "खोज"]}.get(st["view"])
+        for i, n in enumerate(names or [c["name"] for c in subcats()]):
+            strip_boxes.append(ft.Container(
+                ft.Text(n, size=13, color=TXT), key="strip%d" % i, height=30, border_radius=15,
+                alignment=ft.alignment.center, padding=ft.padding.symmetric(horizontal=12),
+                on_click=lambda e, i=i: tv_strip_tap(i)))
+        tv_strip.controls = list(strip_boxes)
+        tv_menu.visible = st["view"] in ("group", "search") and not st["kids"]
+
+    def tv_build_grid():
+        cell_boxes.clear()
+        cols, high, big, small = tv_dims()
+        cells = []
+        if st["view"] == "set":
+            cells = [(n, d, DIM) for n, d, _ in settings()]
+        else:
+            for t in cur_tiles():
+                txt, col = tag_for(t)
+                star = ("⭐ " if tkey(t) in favs else "") + ("🆕 " if tkey(t) in newk else "")
+                cells.append((star + t["name"], txt, col))
+        for i, (name, tag, col) in enumerate(cells):
+            cell_boxes.append(ft.Container(
+                ft.Column([ft.Text(name, size=big, weight=ft.FontWeight.BOLD, color=TXT, max_lines=2,
+                                   overflow=ft.TextOverflow.ELLIPSIS),
+                           ft.Text(tag, size=small, color=col, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)],
+                          alignment=ft.MainAxisAlignment.CENTER, spacing=2),
+                height=high, expand=True, bgcolor=CARD, border_radius=8,
+                padding=ft.padding.symmetric(horizontal=8, vertical=2),
+                on_click=lambda e, i=i: tv_cell_tap(i), on_long_press=lambda e, i=i: tv_cell_hold(i)))
+        rows = []
+        for r in range(0, len(cell_boxes), cols):
+            row = cell_boxes[r:r + cols]
+            rows.append(ft.Row(row + [ft.Container(expand=True) for _ in range(cols - len(row))], spacing=8))
+        if not cells:
+            rows = [ft.Text({"search": "OK दबाकर चैनल का नाम लिखें" if not st["q"] else "इस नाम से कुछ नहीं मिला। OK दबाकर दूसरा नाम लिखें",
+                             "locked": "OK दबाकर 18+ का PIN डालें"}.get(st["view"], "यहाँ अभी कुछ नहीं है"),
+                            size=16, color=DIM)]
+        tv_grid.controls = rows
+        st["t"] = min(st["t"], max(0, len(cells) - 1))
+        if not cells and st["zone"] == "grid":
+            st["zone"] = "side"
+
+    def tv_marked():
+        """The one box the remote is on."""
+        if st["zone"] == "side":
+            return side_boxes[st["s"]] if st["s"] < len(side_boxes) else None
+        if st["zone"] == "cat":
+            if st["m"]:
+                return tv_menu
+            return strip_boxes[st["c"]] if st["c"] < len(strip_boxes) else None
+        return cell_boxes[st["t"]] if st["t"] < len(cell_boxes) else None
+
+    def tv_dress(b):
+        chosen = [boxes[i] for boxes, i in ((side_boxes, st["s"]), (strip_boxes, st["c"])) if i < len(boxes)]
+        here, on = b is tv_marked(), any(b is x for x in chosen)
+        if any(b is x for x in side_boxes + strip_boxes):
+            b.bgcolor = SEL if on else CARD
+            b.content.color = "#000000" if on else TXT
+        ring = "#ffffff" if on else SEL
+        b.border = ft.border.all(4, ring if here else "transparent")
+
+    def tv_say():
+        """Bottom line: where the marked tile opens, or what the marked setting does."""
+        z, tiles = st["zone"], cur_tiles()
+        if z == "grid" and st["view"] == "set":
+            tv_info.value = "%s: %s" % settings()[st["t"]][:2] if st["t"] < len(settings()) else ""
+        elif z == "cat" and st["m"]:
+            tv_info.value = "OK दबाएँ, फिर टाइल चुनें: पसंदीदा, छिपाओ, Play Store"
+        elif z == "grid" and st["pick"] and st["t"] < len(tiles):
+            tv_info.value = "%s: OK से इसका मेन्यू खुलेगा" % tiles[st["t"]]["name"]
+        elif z == "grid" and st["t"] < len(tiles):
+            t = tiles[st["t"]]
+            host = t["url"].split("//")[-1].split("/")[0].replace("www.", "")
+            tv_info.value = "%s: %s पर खुलेगा" % (t["name"], "YouTube" if "youtu" in host else host)
+        else:
+            tv_info.value = ""
+
+    def tv_scroll():
+        cols, high, _, _ = tv_dims()
+        if st.get("jump") and st["zone"] != "grid":
+            st["jump"] = False
+            tv_grid.scroll_to(offset=0, duration=0)
+        if st["zone"] == "grid":
+            row = st["t"] // cols
+            seen_rows = max(1, int(((screen()[1] or 540) - 106 + 8) / (high + 8)))
+            top = st.get("top", 0)
+            top = row if row < top else row - seen_rows + 1 if row >= top + seen_rows else top
+            if top != st.get("top", 0) or st.get("jump"):
+                st["top"], st["jump"] = top, False
+                tv_grid.scroll_to(offset=top * (high + 8), duration=120)
+        elif st["zone"] == "cat" and not st["m"] and st["view"] == "group":
+            tv_strip.scroll_to(key="strip%d" % st["c"], duration=120)
+
+    marked = {"b": None}
+
+    def tv_paint():
+        for b in side_boxes + strip_boxes + cell_boxes + [tv_menu]:
+            tv_dress(b)
+        marked["b"] = tv_marked()
+        if status.value == st["shown"]:
+            tv_say()
+        upd()
+        tv_scroll()
+
+    def tv_step():
+        """Only the marker moved: redraw the two boxes, so that it stays quick on a slow TV."""
+        old, new = marked["b"], tv_marked()
+        marked["b"] = new
+        tv_say()
+        changed = [b for b in dict.fromkeys((old, new)) if b is not None]
+        for b in changed:
+            tv_dress(b)
+        page.update(*(changed + [tv_info]))
+        tv_scroll()
+
+    def tv_show(view, g=None):
+        st["view"], st["c"], st["t"], st["m"], st["top"], st["jump"] = view, 0, 0, False, 0, True
+        st["pick"] = False
+        if g is not None:
+            st["g"] = g
+        if view != "search":
+            st["q"] = ""
+            search.value = ""
+        build_subs()
+        build_grid()
+
+    def tv_go_side(i):
+        kind, g, _ = side_items()[i]
+        st["s"], st["zone"] = i, "side"
+        tv_show(kind, g if kind != "search" and kind != "set" else None)
+        paint()
+
+    def tv_enter():
+        """From the left list into the tiles (or to the strip above when this part is empty)."""
+        if cell_boxes:
+            st["zone"] = "grid"
+        elif st["view"] == "group":
+            st["zone"] = "cat"
+        tv_step()
+
+    def tv_move(dx, dy):
+        z = st["zone"]
+        if z == "side":
+            if dy and 0 <= st["s"] + dy < len(side_boxes):
+                tv_go_side(st["s"] + dy)
+            elif dx > 0:
+                tv_enter()
+            return
+        if z == "cat":
+            last = len(strip_boxes) - 1
+            if dx:
+                to = st["c"] + dx if not st["m"] else st["c"] if dx < 0 else last + 1
+                if to < 0:
+                    st["zone"] = "side"
+                elif to == last + 1 and cell_boxes and tv_menu.visible:
+                    st["m"] = True
+                elif to <= last:
+                    st["m"] = False
+                    if to != st["c"]:
+                        st["c"], st["t"], st["top"], st["jump"] = to, 0, 0, True
+                        build_grid()
+                        paint()
+                        return
+            elif dy > 0 and cell_boxes:
+                st["zone"], st["m"] = "grid", False
+            tv_step()
+            return
+        cols = tv_dims()[0]
+        t, n = st["t"], len(cell_boxes)
+        if dx < 0 and t % cols == 0:
+            st["zone"] = "side"
+        elif dx:
+            if t + dx < n and (t + dx) // cols == t // cols:
+                st["t"] = t + dx
+        elif dy < 0:
+            if t >= cols:
+                st["t"] = t - cols
+            elif st["view"] in ("group", "search"):
+                st["zone"] = "cat"
+                st["m"] = t % cols == cols - 1 and tv_menu.visible  # the menu button is above the last column
+        elif dy > 0:
+            if t + cols < n:
+                st["t"] = t + cols
+            elif (n - 1) // cols > t // cols:
+                st["t"] = n - 1
+        tv_step()
+
+    def tv_ok():
+        z = st["zone"]
+        if z == "side":
+            kind, g, _ = side_items()[st["s"]]
+            if kind == "search":
+                tv_search()
+            elif kind == "locked":
+                pick_group(g)
+            else:
+                tv_enter()
+        elif z == "cat":
+            if st["m"]:
+                tv_pick()
+            elif cell_boxes:
+                st["zone"] = "grid"
+                tv_step()
+        elif st["view"] == "set":
+            todo = settings()
+            if st["t"] < len(todo):
+                todo[st["t"]][2]()
+        elif st["pick"]:
+            st["pick"] = False
+            tile_menu(st["t"])
+            tv_step()
+        else:
+            open_tile(st["t"])
+
+    def tv_pick():
+        """The remote cannot hold OK here, so: this button first, then OK on the tile whose menu is wanted."""
+        if cell_boxes:
+            st["pick"], st["m"], st["zone"] = True, False, "grid"
+            tv_step()
+
+    # a finger or a mouse on the TV page does the same as the remote
+    def tv_side_tap(i):
+        with key_lock:
+            tv_go_side(i)
+            if side_items()[i][0] in ("search", "locked"):
+                tv_ok()
+
+    def tv_strip_tap(i):
+        if st["view"] == "group":
+            st["zone"] = "cat"
+            pick_sub(i)
+
+    def tv_cell_tap(i):
+        with key_lock:
+            st["zone"], st["t"] = "grid", i
+            tv_step()
+            tv_ok()
+
+    def tv_cell_hold(i):
+        if st["view"] != "set" and not st["kids"]:
+            st["zone"], st["t"] = "grid", i
+            tv_step()
+            tile_menu(i)
+
+    tv_menu = ft.Container(ft.Text("☰ टाइल का मेन्यू", size=13, color=TXT), height=30, border_radius=15,
+                           alignment=ft.alignment.center, padding=ft.padding.symmetric(horizontal=12), bgcolor=CARD,
+                           on_click=lambda e: tv_pick())
+    tv_root = ft.Container(ft.Row([
+        tv_side,
+        ft.Column([ft.Row([tv_strip, tv_menu], spacing=8), tv_grid,
+                   ft.Row([tv_info, tv_help], spacing=10, height=22)], spacing=8, expand=True),
+    ], spacing=12, expand=True, vertical_alignment=ft.CrossAxisAlignment.START),
+        padding=8, expand=True)
+
+    # Back: on a TV tiles -> left list -> "press again to close"; on a phone it closes at once. An empty
+    # page below ours is what makes Android hand the button to us.
+    page.views.insert(0, ft.View("/below", bgcolor=BG))
+
+    def on_back(e=None):
+        with key_lock:
+            if not is_tv() or st["bye"]:
+                quit_app()
+            elif st["pick"]:
+                st["pick"] = False
+                tv_step()
+            elif st["zone"] != "side":
+                st["zone"], st["m"] = "side", False
+                tv_step()
+            else:
+                st["bye"] = True
+                tv_info.value = "ऐप बंद करना है? Back फिर दबाएँ"
+                page.update()
+
+    page.on_view_pop = on_back
 
     # ---------- tile menu (long press) ----------
     def reload_view(msg=None):
@@ -540,8 +1079,8 @@ def app(page: ft.Page):
         is_mine = any(tkey(m) == k for m in mine)
 
         def close():
-            dlg.open = False
-            page.update()
+            shut(dlg)
+            upd()
 
         def act(fn):
             def h(ev):
@@ -568,12 +1107,12 @@ def app(page: ft.Page):
                 status.value = "Play Store खुल रहा है: " + t["name"]
             except Exception as ex:
                 status.value = "नहीं खुला: %s" % ex
-            page.update()
+            upd()
 
         def do_copy():
             page.set_clipboard(t["url"])
             status.value = "लिंक कॉपी हुआ"
-            page.update()
+            upd()
 
         def do_delete():
             mine[:] = [m for m in mine if tkey(m) != k]
@@ -588,8 +1127,8 @@ def app(page: ft.Page):
 
             def save(ev):
                 nn = (nf.value or "").strip()
-                d2.open = False
-                page.update()
+                shut(d2)
+                upd()
                 if not nn:
                     return
                 for m in mine:
@@ -601,34 +1140,34 @@ def app(page: ft.Page):
                     sv("favs.json", favs)
                 reload_view("नाम बदला: " + nn)
 
-            d2 = ft.AlertDialog(title=ft.Text("नाम बदलें"), content=nf,
-                                actions=[ft.TextButton("सेव", on_click=save)])
-            page.open(d2)
+            nf.on_submit = save
+            d2 = ft.AlertDialog(title=ft.Text("नाम बदलें"), content=nf, actions=[tbtn("सेव", save)])
+            opn(d2)
 
-        items = [ft.TextButton("⭐ पसंदीदा से हटाओ" if k in favs else "⭐ पसंदीदा बनाओ", on_click=act(do_fav)),
-                 ft.TextButton("👁 फिर दिखाओ" if k in hidden else "🙈 छिपाओ", on_click=act(do_hide))]
+        items = [tbtn("⭐ पसंदीदा से हटाओ" if k in favs else "⭐ पसंदीदा बनाओ", act(do_fav), first=is_tv()),
+                 tbtn("👁 फिर दिखाओ" if k in hidden else "🙈 छिपाओ", act(do_hide))]
         if t.get("pkg"):
-            items.append(ft.TextButton("⬇ Play Store से ऐप इंस्टॉल/खोलें", on_click=act(do_store)))
-        items.append(ft.TextButton("📋 लिंक कॉपी करो", on_click=act(do_copy)))
+            items.append(tbtn("⬇ Play Store से ऐप इंस्टॉल/खोलें", act(do_store)))
+        items.append(tbtn("📋 लिंक कॉपी करो", act(do_copy)))
         if is_mine:
-            items.append(ft.TextButton("✏ नाम बदलो", on_click=act(do_rename)))
-            items.append(ft.TextButton("🗑 हटाओ", on_click=act(do_delete)))
+            items.append(tbtn("✏ नाम बदलो", act(do_rename)))
+            items.append(tbtn("🗑 हटाओ", act(do_delete)))
         dlg = ft.AlertDialog(title=ft.Text(t["name"], size=16), content=ft.Column(items, tight=True, spacing=0),
-                             actions=[ft.TextButton("बंद", on_click=lambda ev: close())])
-        page.open(dlg)
+                             actions=[tbtn("बंद", lambda ev: close())])
+        opn(dlg)
 
     # ---------- backup / restore ----------
     def do_backup(e=None):
         page.set_clipboard(json.dumps({"favs": favs, "mine": mine, "hidden": hidden, "counts": counts}, ensure_ascii=False))
         status.value = "बैकअप कॉपी हो गया — कहीं (जैसे WhatsApp 'खुद को संदेश') चिपकाकर रख लीजिए"
-        page.update()
+        upd()
 
     def do_restore(e=None):
         tf = ft.TextField(label="बैकअप यहाँ चिपकाइए", multiline=True, min_lines=3, max_lines=6, dense=True)
 
         def go(ev):
-            dlg.open = False
-            page.update()
+            shut(dlg)
+            upd()
             try:
                 data = json.loads(tf.value or "")
                 for k in data.get("favs", []):
@@ -651,13 +1190,31 @@ def app(page: ft.Page):
                 reload_view("बैकअप वापस आ गया ✓")
             except Exception:
                 status.value = "बैकअप पढ़ नहीं पाया — पूरा चिपकाइए"
-                page.update()
+                upd()
 
         dlg = ft.AlertDialog(title=ft.Text("बैकअप वापस लाएँ"), content=tf,
-                             actions=[ft.TextButton("वापस लाओ", on_click=go)])
-        page.open(dlg)
+                             actions=[tbtn("वापस लाओ", go)])
+        opn(dlg)
 
     # ---------- own link ----------
+    def dress_link(entry):
+        """The link is already saved; put the site's own name and logo on it when the site answers."""
+        if smartlink is None:
+            return
+        old = tkey(entry)
+        try:
+            name, icon = smartlink.describe(entry["url"])
+        except Exception:
+            return
+        if not any(m is entry for m in mine) or tkey(entry) != old:
+            return
+        entry["icon"] = icon or entry["icon"]
+        entry["name"] = name or entry["name"]
+        sv("mine.json", mine)
+        remap()
+        with key_lock:
+            reload_view()
+
     def add_link(e=None):
         inp = ft.TextField(label="लिंक या चैनल का नाम (जैसा भी हो)", dense=True, autofocus=True)
         msg = ft.Text("टूटा-फूटा लिंक भी चलेगा; मैं सुधार दूँगा। सिर्फ़ नाम लिखें तो खोज बना दूँगा।",
@@ -667,51 +1224,49 @@ def app(page: ft.Page):
             raw = (inp.value or "").strip()
             if not raw:
                 msg.value = "पहले लिंक या साइट का नाम लिखिए"
-                page.update()
+                upd()
                 return
 
             # A pasted URL is a user-supplied destination: save/open it directly.
             # Do not require the app server to fetch it first; many legitimate sites
             # block automated requests (403/anti-bot) while still opening in a browser.
             import urllib.parse as up
-            is_url = (" " not in raw and ("." in raw or raw.lower().startswith(("http://", "https://", "www."))))
+            is_url = " " not in raw and ("." in raw or "," in raw or raw.lower().startswith(("http", "www")))
             if is_url:
-                cleaned = raw.strip().strip("\\\"'<>()[]")
-                if cleaned.lower().startswith("www."):
-                    cleaned = "https://" + cleaned
-                elif not cleaned.lower().startswith(("http://", "https://")):
-                    cleaned = "https://" + cleaned
+                cleaned = smartlink.repair(raw) if smartlink is not None else raw
                 parsed = up.urlsplit(cleaned)
                 if parsed.scheme not in ("http", "https") or not parsed.netloc or "." not in parsed.netloc:
                     msg.value = "लिंक सही नहीं है — पूरा https:// वाला लिंक डालें"
-                    page.update()
+                    upd()
                     return
                 if save:
                     if not any(m.get("url") == cleaned for m in mine):
-                        mine.append({"name": parsed.netloc.replace("www.", ""), "url": cleaned,
-                                     "tag": "मेरा लिंक", "age": 0, "lang": "any", "icon": ""})
+                        entry = {"name": smartlink.short_name(cleaned) if smartlink is not None else parsed.netloc,
+                                 "url": cleaned, "tag": "मेरा लिंक", "age": 0, "lang": "any", "icon": ""}
+                        mine.append(entry)
                         sv("mine.json", mine)
+                        threading.Thread(target=dress_link, args=(entry,), daemon=True).start()
                     msg.value = "✓ लिंक जुड़ गया — 📁 मेरे लिंक में सबसे ऊपर है"
-                    dlg.open = False
+                    shut(dlg)
                     goto_mine()
                     status.value = save_err["e"] or "✓ लिंक सेव हुआ — 📁 मेरे लिंक में सबसे ऊपर"
-                    page.update()
+                    upd()
                 else:
                     msg.value = "ब्राउज़र में खोल रहा हूँ: " + parsed.netloc
-                    page.update()
+                    upd()
                     try:
                         page.launch_url(cleaned)
                     except Exception as ex:
                         msg.value = "लिंक खोलने में ऐप त्रुटि: %s" % ex
-                        page.update()
+                        upd()
                 return
 
             if smartlink is None:
                 msg.value = "स्मार्ट-लिंक मॉड्यूल नहीं मिला"
-                page.update()
+                upd()
                 return
             msg.value = "नाम से आधिकारिक साइट खोज रहा हूँ…"
-            page.update()
+            upd()
 
             def work():
                 known = {t["name"]: t["url"] for c in cats for t in c["tiles"]}
@@ -721,7 +1276,7 @@ def app(page: ft.Page):
                     r = {"ok": False, "note": "गड़बड़ी: %s" % type(ex).__name__}
                 if not r.get("ok"):
                     msg.value = r.get("note", "")
-                    page.update()
+                    upd()
                     return
                 if save:
                     if not any(m["url"] == r["url"] for m in mine):
@@ -729,42 +1284,42 @@ def app(page: ft.Page):
                                      "lang": "any", "icon": r.get("icon", "")})
                         sv("mine.json", mine)
                     msg.value = "✓ जुड़ गया: %s — %s  (📁 मेरे लिंक में सबसे ऊपर)" % (r["name"], r["note"])
-                    dlg.open = False
+                    shut(dlg)
                     goto_mine()
                     status.value = save_err["e"] or "✓ %s सेव हुआ — 📁 मेरे लिंक में सबसे ऊपर" % r["name"]
-                    page.update()
+                    upd()
                 else:
                     msg.value = "खोल रहा हूँ: %s — %s" % (r["name"], r["note"])
-                    page.update()
+                    upd()
                     try:
                         page.launch_url(r["url"])
                     except Exception as ex:
                         msg.value = "नहीं खुला: %s" % ex
-                        page.update()
+                        upd()
 
             threading.Thread(target=work, daemon=True).start()
 
         def close(ev):
-            dlg.open = False
-            page.update()
+            shut(dlg)
+            upd()
 
         def web(engine):
             q = (inp.value or "").strip()
             if not q:
                 msg.value = "पहले कुछ लिखिए"
-                page.update()
+                upd()
                 return
             import urllib.parse as up
             u = (("https://www.google.com/search?q=" if engine == "g" else "https://www.bing.com/search?q=")
                  + up.quote(q + " official website"))
             msg.value = "खोज खुल रही है — सही साइट का लिंक कॉपी करके यहाँ चिपकाइए"
-            page.update()
+            upd()
             page.launch_url(u)
 
         def mkb(label, fn):
-            return ft.Container(ft.Text(label, size=14, weight=ft.FontWeight.BOLD, color="#000000"),
-                                padding=ft.padding.symmetric(horizontal=14, vertical=9), border_radius=16,
-                                bgcolor=SEL if label in ("जोड़ो", "खोलो") else "#8ab4f8", on_click=lambda ev: fn())
+            return tbtn(label, lambda ev: fn(), fill=SEL if label in ("जोड़ो", "खोलो") else "#8ab4f8")
+
+        inp.on_submit = lambda ev: run(True)
 
         inp.filled = True
         inp.bgcolor = "#1b2230"
@@ -780,7 +1335,7 @@ def app(page: ft.Page):
                                        mkb("बंद", lambda: close(None))], spacing=8, run_spacing=8, wrap=True)],
                               tight=True, spacing=10, scroll=ft.ScrollMode.AUTO, width=300),
             inset_padding=ft.padding.symmetric(horizontal=16, vertical=10), scrollable=True)
-        page.open(dlg)
+        opn(dlg)
 
     # ---------- 18+ discovery and improvement ----------
     def adult_discovery(e=None):
@@ -794,21 +1349,21 @@ def app(page: ft.Page):
             term = (q.value or "").strip()
             if not term:
                 info.value = "पहले चैनल, वेबसाइट या देश लिखें"
-                page.update()
+                upd()
                 return
             import urllib.parse as up
             suffix = " official website streaming live TV subscription availability"
             base = "https://www.google.com/search?q=" if engine == "g" else "https://www.bing.com/search?q="
             page.launch_url(base + up.quote(term + suffix))
             info.value = "ब्राउज़र में खोज खुली। सही आधिकारिक लिंक मिलने पर '+ लिंक' से अपने लिंक में जोड़ें।"
-            page.update()
+            upd()
         def add_candidate(ev):
-            dlg.open = False
-            page.update()
+            shut(dlg)
+            upd()
             add_link()
         def close(ev):
-            dlg.open = False
-            page.update()
+            shut(dlg)
+            upd()
         dlg = ft.AlertDialog(title=ft.Text("18+ चैनल खोजें और सुधारें"),
             content=ft.Column([q, info, checklist,
                 ft.Text("आगे क्या जोड़ना चाहिए", weight=ft.FontWeight.BOLD, color=SEL),
@@ -817,29 +1372,39 @@ def app(page: ft.Page):
                 ft.Row([chip("+ लिंक जोड़ें", add_candidate), chip("बंद", close)], wrap=True)
             ], tight=True, spacing=9, scroll=ft.ScrollMode.AUTO, width=320),
             inset_padding=ft.padding.symmetric(horizontal=16, vertical=10), scrollable=True)
-        page.open(dlg)
+        opn(dlg)
 
     # ---------- kids mode (PIN) ----------
     def pin_dialog(title, done):
         pf = ft.TextField(label="4 अंक का PIN", password=True, keyboard_type=ft.KeyboardType.NUMBER,
-                          max_length=4, dense=True)
+                          max_length=4, dense=True, autofocus=True)
+        used = {"y": False}
 
         def go(ev):
+            if used["y"]:
+                return
+            used["y"] = True
             v = (pf.value or "").strip()
-            dlg.open = False
-            page.update()
+            shut(dlg)
+            upd()
             if len(v) == 4 and v.isdigit():
                 done(v)
             else:
                 status.value = "PIN 4 अंक का होना चाहिए"
-                page.update()
+                upd()
 
-        dlg = ft.AlertDialog(title=ft.Text(title), content=pf, actions=[ft.TextButton("ठीक", on_click=go)])
-        page.open(dlg)
+        pf.on_submit = go
+        dlg = ft.AlertDialog(title=ft.Text(title), content=pf, actions=[tbtn("ठीक", go)])
+        opn(dlg)
 
     def apply_kids(on):
         st["kids"] = on
         st["adult_unlocked"] = False
+        st["view"], st["zone"] = "group", "grid"
+        try:  # still on when the app is opened again
+            (STORE / "kids.txt").write_text("1" if on else "0", encoding="utf-8")
+        except Exception:
+            pass
         if on:
             st["lang"] = "all"
         filters.visible = not on
@@ -872,12 +1437,12 @@ def app(page: ft.Page):
                     apply_kids(False)
                 else:
                     status.value = "गलत PIN"
-                    page.update()
+                    upd()
             pin_dialog("बच्चे मोड बंद करने का PIN", chk)
 
     # ---------- profiles / view mode / app update ----------
     def goto_mine():
-        st["g"], st["q"], st["zone"] = 0, "", "grid"
+        st["g"], st["q"], st["zone"], st["view"] = 0, "", "grid", "group"
         search.value = ""
         rebuild()
 
@@ -892,24 +1457,46 @@ def app(page: ft.Page):
         favs[:], recent[:], mine[:], hidden[:] = a[:4]
         counts.clear()
         counts.update(a[4])
+        remap()
         prof_btn.content.value = "👤 " + prof["p"]
         status.value = "प्रोफ़ाइल: %s (पसंदीदा/हाल/गिनती अलग)" % prof["p"]
         rebuild()
 
     def switch_mode(e=None):
-        ks = list(MODES)
-        mode["m"] = ks[(ks.index(mode["m"]) + 1) % len(ks)]
+        ks = ["phone", "big", "tv"]
+        set_mode(ks[(ks.index(mode["m"]) + 1) % len(ks)] if mode["m"] in ks else "phone")
+
+    def set_mode(m):
+        mode["m"] = m
         try:
-            (STORE / "mode.txt").write_text(mode["m"], encoding="utf-8")
+            (STORE / "mode.txt").write_text(m, encoding="utf-8")
         except Exception:
             pass
-        mode_btn.content.value = "🔍 " + MODES[mode["m"]][0]
+        mode_btn.content.value = "🔍 " + MODES[m][0]
+        lay_out()
+
+    def lay_out():
+        """Show the page that fits this screen: the TV page or the phone page."""
+        root.content = tv_root if is_tv() else phone_root
+        st["size"], st["jump"] = screen(), True
         rebuild(False)
+
+    def on_resized(e=None):
+        size = screen()
+        if size == st["size"]:
+            return
+        m = pick_mode()
+        if m != mode["m"] or is_tv():
+            mode["m"] = m
+            lay_out()
+
+    page.on_resized = on_resized
+    page.on_media_change = on_resized
 
     def app_update(e=None):
         page.launch_url(APK_URL)
         status.value = "APK डाउनलोड खुल रहा है — खत्म होने पर खोलकर इंस्टॉल दबाइए (डेटा बना रहेगा)"
-        page.update()
+        upd()
 
     # ---------- OTA + doctor ----------
     ota_lock = threading.Lock()
@@ -917,7 +1504,7 @@ def app(page: ft.Page):
     def ota():
         if not ota_lock.acquire(False):
             status.value = "OTA अपडेट पहले से चल रहा है…"
-            page.update()
+            upd()
             return
         msg = ["OTA जाँच शुरू…"]
         try:
@@ -927,6 +1514,7 @@ def app(page: ft.Page):
                 raise ValueError("कैटलॉग खाली या अमान्य है")
             cats[:] = d["categories"]
             groups[:] = groups_from(d, cats)
+            remap()
             saved = write_json("catalog.json", d)
             cached = read_json(STORE / "catalog.json") if saved else None
             if not saved or not cached or len(cached.get("categories", [])) != len(cats):
@@ -958,25 +1546,26 @@ def app(page: ft.Page):
             r = fetch_url(REL_API)
             import re as _re
             m = _re.search(r"build ([0-9]+)", r.get("name", ""))
-            upd["build"] = int(m.group(1)) if m else 0
-            if BUILD and upd["build"] > BUILD:
-                msg.append("🔔 नया ऐप-वर्ज़न %d तैयार (अभी %d) — नीचे 'ऐप अपडेट' दबाइए" % (upd["build"], BUILD))
+            upd_state["build"] = int(m.group(1)) if m else 0
+            if BUILD and upd_state["build"] > BUILD:
+                msg.append("🔔 नया ऐप-वर्ज़न %d तैयार (अभी %d) — नीचे 'ऐप अपडेट' दबाइए" % (upd_state["build"], BUILD))
                 upd_btn.visible = True
         except Exception:
             pass
         status.value = " • ".join(msg)
         try:
-            rebuild(False)
+            with key_lock:
+                rebuild(False)
         finally:
             ota_lock.release()
 
     def doctor(e=None):
         if check_links is None:
             status.value = "जाँच मॉड्यूल नहीं मिला"
-            page.update()
+            upd()
             return
         status.value = "जाँच चल रही है… (2-3 मिनट)"
-        page.update()
+        upd()
 
         def work():
             try:
@@ -1022,11 +1611,12 @@ def app(page: ft.Page):
                 report_wrap.visible = True
                 status.value = "जाँच पूरी: %d अनुपलब्ध, %d अनिश्चित, %d डुप्लिकेट" % (
                     len(down), len(warn), len(duplicates))
-                refresh_tags()
-                paint()
+                with key_lock:
+                    refresh_tags()
+                    paint()
             except Exception as ex:
                 status.value = "Link Doctor विफल: %s" % type(ex).__name__
-                page.update()
+                upd()
 
         threading.Thread(target=work, daemon=True).start()
 
@@ -1034,11 +1624,11 @@ def app(page: ft.Page):
         if last_report["text"]:
             page.set_clipboard(last_report["text"])
             status.value = "रिपोर्ट कॉपी हो गई"
-            page.update()
+            upd()
 
     def toggle_report(e=None):
         report_wrap.visible = not report_wrap.visible
-        page.update()
+        upd()
 
     # ---------- layout ----------
     def chip(label, fn, size=12):
@@ -1046,7 +1636,8 @@ def app(page: ft.Page):
                             padding=ft.padding.symmetric(horizontal=10, vertical=6), border_radius=14,
                             bgcolor=CARD, on_click=lambda e: fn())
 
-    for lab, v in (load_data().get("langs") or LANGS):
+    lang_names = [tuple(x) for x in (load_data().get("langs") or LANGS)]
+    for lab, v in lang_names:
         lang_boxes.append((v, chip(lab, lambda v=v: set_lang(v))))
     filters = ft.Row([ft.Text("भाषा:", size=12, color=DIM)] + [b for _, b in lang_boxes], spacing=6, wrap=True)
 
@@ -1081,7 +1672,7 @@ def app(page: ft.Page):
                            padding=ft.padding.symmetric(horizontal=12, vertical=8), border_radius=16,
                            bgcolor=SEL, on_click=app_update, visible=False)
 
-    page.add(ft.SafeArea(ft.Column([
+    phone_root = ft.Column([
         ft.Row([ft.Text("TV Hub", size=18, weight=ft.FontWeight.BOLD, color=SEL), search, kids_btn],
                vertical_alignment=ft.CrossAxisAlignment.CENTER, spacing=8),
         ft.Row([prof_btn, mode_btn, upd_btn], spacing=8, wrap=True),
@@ -1089,11 +1680,16 @@ def app(page: ft.Page):
         ft.Text("सिर्फ़ आधिकारिक फ्री ऐप/साइट खुलती हैं। हब में कुछ डाउनलोड या स्ट्रीम नहीं होता। टाइल देर तक दबाएँ = मेन्यू (⭐ छिपाओ इंस्टॉल कॉपी)।",
                 size=10, color=DIM),
         tools, remote,
-    ], expand=True, spacing=6), expand=True))
+    ], expand=True, spacing=6)
+    root = ft.SafeArea(phone_root, expand=True)
+    page.add(root)
     st["g"] = 0 if mine else 1  # saved links exist -> open on "मेरे / 📁 मेरे लिंक"; else News
     if mine:
         status.value = "📁 %d लिंक सेव हैं" % len(mine)
-    rebuild()
+    remap()
+    if rd("kids.txt", "0") == "1" and (STORE / "pin.txt").exists():
+        apply_kids(True)
+    lay_out()
     threading.Thread(target=ota, daemon=True).start()
 
 
