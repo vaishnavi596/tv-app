@@ -19,6 +19,8 @@ class Remote:
     def __init__(self, store=None, net=None, w=960, h=540, storage=None):
         self.dir = store or tempfile.mkdtemp()
         self.m, self.page = ff.start(self.dir, net, w, h, storage)
+        self.closed = []
+        self.m.quit_app = lambda: self.closed.append(1)
         self.k = self.page.on_keyboard_event
         self.st = self.get("st")
 
@@ -155,15 +157,21 @@ class TvPage(unittest.TestCase):
 
     def test_back_goes_to_the_list_and_then_asks(self):
         r = Remote()
-        self.assertEqual(len(r.page.views), 2)
+        self.assertEqual(len(r.page.views), 2)  # what makes Android hand us the button
         r.back()
         self.assertEqual(r.st["zone"], "side")
         r.back()
-        self.assertEqual(len(r.page.views), 1)  # the next press is Android's own: the app closes
         self.assertIn("Back", r.get("tv_info").value)
         r.press("Arrow Down")
-        self.assertEqual(len(r.page.views), 2)
-        self.assertEqual(len(Remote(w=360, h=800).page.views), 1)
+        r.back()
+        self.assertEqual(r.closed, [])
+        r.back()
+        self.assertEqual(r.closed, [1])
+
+    def test_back_on_a_phone_closes_at_once(self):
+        r = Remote(w=360, h=800)
+        r.back()
+        self.assertEqual(r.closed, [1])
 
     def test_tile_menu_makes_a_favourite(self):
         r = Remote()

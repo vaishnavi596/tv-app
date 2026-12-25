@@ -72,6 +72,12 @@ def read_json(path):
         return None
 
 
+def quit_app():
+    """End the whole process. Android's own Back only removes the window: Python stays behind, and
+    the next start in that half-dead process closes again by itself."""
+    os._exit(0)
+
+
 def write_json(name, obj):
     """Persist app data atomically; report failures instead of hiding OTA cache errors."""
     try:
@@ -649,8 +655,7 @@ def app(page: ft.Page):
         with key_lock:
             if dialog_busy():
                 return
-            if st["bye"]:
-                keep_open()
+            st["bye"] = False
             if not is_tv() and k in ("Select", "Arrow Up", "Arrow Down", "Arrow Left", "Arrow Right") \
                     and tv_size(max(screen()), min(screen())):
                 st["remote"] = True
@@ -1032,32 +1037,22 @@ def app(page: ft.Page):
     ], spacing=12, expand=True, vertical_alignment=ft.CrossAxisAlignment.START),
         padding=8, expand=True)
 
-    # Back: tiles -> left list -> "press again to close". An empty page below ours is what makes
-    # Android hand the button to us; without it the app would simply close.
-    below = ft.View("/below", bgcolor=BG)
-
-    def catch_back(on):
-        if on and below not in page.views:
-            page.views.insert(0, below)
-        elif not on and below in page.views:
-            page.views.remove(below)
-
-    def keep_open():
-        st["bye"] = False
-        catch_back(True)
-        page.update()
+    # Back: on a TV tiles -> left list -> "press again to close"; on a phone it closes at once. An empty
+    # page below ours is what makes Android hand the button to us.
+    page.views.insert(0, ft.View("/below", bgcolor=BG))
 
     def on_back(e=None):
         with key_lock:
-            if st["pick"]:
+            if not is_tv() or st["bye"]:
+                quit_app()
+            elif st["pick"]:
                 st["pick"] = False
                 tv_step()
             elif st["zone"] != "side":
                 st["zone"], st["m"] = "side", False
                 tv_step()
-            elif not st["bye"]:
+            else:
                 st["bye"] = True
-                catch_back(False)
                 tv_info.value = "ऐप बंद करना है? Back फिर दबाएँ"
                 page.update()
 
@@ -1479,7 +1474,6 @@ def app(page: ft.Page):
     def lay_out():
         """Show the page that fits this screen: the TV page or the phone page."""
         root.content = tv_root if is_tv() else phone_root
-        catch_back(is_tv())
         st["size"], st["jump"] = screen(), True
         rebuild(False)
 
