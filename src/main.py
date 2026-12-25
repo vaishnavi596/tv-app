@@ -655,7 +655,8 @@ def app(page: ft.Page):
         with key_lock:
             if dialog_busy():
                 return
-            st["bye"] = False
+            if "Back" not in k:  # the remote's Back comes here as a key too ("Go Back")
+                st["bye"] = False
             if not is_tv() and k in ("Select", "Arrow Up", "Arrow Down", "Arrow Left", "Arrow Right") \
                     and tv_size(max(screen()), min(screen())):
                 st["remote"] = True

@@ -33,6 +33,7 @@ class Remote:
             self.k(types.SimpleNamespace(key=n))
 
     def back(self):
+        self.press("Go Back")  # Android sends the key and the "back" both
         self.page.on_view_pop(None)
 
     def right(self):

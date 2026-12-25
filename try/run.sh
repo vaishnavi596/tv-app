@@ -47,7 +47,8 @@ key DPAD_CENTER; shot 22-webview 15; top webview; key DPAD_DOWN DPAD_DOWN DPAD_D
 adb shell am force-stop $P
 adb shell wm size 1080x2400; adb shell wm density 420; adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
 adb shell am start -n $P/.MainActivity; shot 20-phone 25; top phone; adb shell uiautomator dump /sdcard/u.xml; adb shell cat /sdcard/u.xml > $O/ui.xml
-adb shell input tap 1220 975; shot 20b-phone-dialog 3; key BACK; top phone-dialog-1; shot 20b2-phone-dialog 1; key BACK; shot 20c-phone-dialog-back 1; top phone-dialog-back; key BACK; sleep 1; top phone-closed; adb shell am start -W -n $P/.MainActivity; sleep 12; top phone-again
+key BACK; sleep 1; top phone-closed; adb shell am start -W -n $P/.MainActivity; sleep 12; top phone-again
 adb shell settings put system user_rotation 0; shot 25-phone-upright 5
+adb shell input swipe 180 900 180 900 1200; shot 26-phone-menu 2; key BACK; shot 27-phone-menu-back 1; top phone-menu-back; key BACK; sleep 1; top phone-closed-2
 adb logcat -d | grep -iE "I flutter|traceback|AndroidRuntime|ActivityManager.*$P|ActivityTaskManager.*$P|SIG" | tail -400 > $O/logcat.txt
 true
