@@ -1,80 +1,195 @@
-12-25 19:07:57.469  1512  3183 D MediaProvider: Deleted 0 Android/media items belonging to com.tvhub.tv_hub on /data/user/0/com.google.android.providers.media.module/databases/external.db
-12-25 19:07:57.470  1512  3183 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.tvhub.tv_hub flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
-12-25 19:07:57.490  5374  5420 I Icing   : doRemovePackageData com.tvhub.tv_hub
-12-25 19:07:58.035   525   560 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s231ms
-12-25 19:07:58.035   525   560 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s231ms
-12-25 19:07:58.592   525  2588 W InputManager-JNI: Input channel object '8ed1151 Splash Screen com.tvhub.tv_hub (client)' was disposed without first being removed with the input manager!
-12-25 19:07:59.961  6580  6646 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:07:59.962  6580  6646 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:07:59.962  6580  6646 I flutter : programModuleName: main
-12-25 19:07:59.976  6580  6646 I flutter : after Py_Initialize()
-12-25 19:07:59.988  6580  6580 W DartWorker: type=1400 audit(0.0:87): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/math.cpython-312.so" dev="dm-5" ino=131592 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:07:59.992  6580  6580 W DartWorker: type=1400 audit(0.0:88): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/zlib.cpython-312.so" dev="dm-5" ino=131544 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:07:59.992  6580  6580 W DartWorker: type=1400 audit(0.0:89): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_bz2.cpython-312.so" dev="dm-5" ino=131423 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:07:59.996  6580  6580 W DartWorker: type=1400 audit(0.0:90): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_lzma.cpython-312.so" dev="dm-5" ino=131590 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:07:59.996  6580  6580 W DartWorker: type=1400 audit(0.0:91): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_bisect.cpython-312.so" dev="dm-5" ino=131565 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:07:59.996  6580  6580 W DartWorker: type=1400 audit(0.0:92): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_random.cpython-312.so" dev="dm-5" ino=131562 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:07:59.996  6580  6580 W DartWorker: type=1400 audit(0.0:93): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_sha2.cpython-312.so" dev="dm-5" ino=131543 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:08:03.225  6580  6660 D ProfileInstaller: Installing profile for com.tvhub.tv_hub
-12-25 19:09:05.545   525  1734 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:09:27.024   525  3535 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10145 user=0: from pid 7341
-12-25 19:09:27.033   525  3535 I ActivityManager: Killing 6580:com.tvhub.tv_hub/u0a145 (adj 0): stop com.tvhub.tv_hub due to from pid 7341
-12-25 19:09:27.047   525  3535 W ActivityTaskManager: Force removing ActivityRecord{2656bdb u0 com.tvhub.tv_hub/.MainActivity t15 f}}: app died, no saved state
-12-25 19:09:27.070   525  2862 I WindowManager: WIN DEATH: Window{95381d6 u0 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:09:27.071   525  2862 W InputManager-JNI: Input channel object '95381d6 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity (client)' was disposed without first being removed with the input manager!
-12-25 19:09:27.117   525  1755 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:09:27.123   771   834 D StartingSurfaceDrawer: addSplashScreen com.tvhub.tv_hub theme=7f0e00a2 task=19 suggestType=3
-12-25 19:09:27.147   525  2588 V ActivityManager: Got obituary of 6580:com.tvhub.tv_hub
-12-25 19:09:27.162   525   572 I ActivityManager: Start proc 7359:com.tvhub.tv_hub/u0a145 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:09:27.397  7359  7359 V GraphicsEnvironment: ANGLE Developer option for 'com.tvhub.tv_hub' set to: 'default'
-12-25 19:09:27.900  7359  7359 W om.tvhub.tv_hub: type=1400 audit(0.0:135): avc: denied { read } for name="max_map_count" dev="proc" ino=120446 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.tvhub.tv_hub
-12-25 19:09:28.357  7359  7409 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:09:28.357  7359  7409 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:09:28.357  7359  7409 I flutter : programModuleName: main
-12-25 19:09:28.398  7359  7409 I flutter : after Py_Initialize()
-12-25 19:09:28.630   525   560 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s503ms
-12-25 19:09:28.630   525   560 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s503ms
-12-25 19:09:28.592  7359  7359 W DartWorker: type=1400 audit(0.0:136): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/math.cpython-312.so" dev="dm-5" ino=131592 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:09:28.660  7359  7359 W DartWorker: type=1400 audit(0.0:137): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/zlib.cpython-312.so" dev="dm-5" ino=131544 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:09:28.736  7359  7359 W DartWorker: type=1400 audit(0.0:138): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_bz2.cpython-312.so" dev="dm-5" ino=131423 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:09:28.740  7359  7359 W DartWorker: type=1400 audit(0.0:139): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_lzma.cpython-312.so" dev="dm-5" ino=131590 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:09:28.744  7359  7359 W DartWorker: type=1400 audit(0.0:140): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_bisect.cpython-312.so" dev="dm-5" ino=131565 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:09:28.744  7359  7359 W DartWorker: type=1400 audit(0.0:141): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_random.cpython-312.so" dev="dm-5" ino=131562 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:09:28.744  7359  7359 W DartWorker: type=1400 audit(0.0:142): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_sha2.cpython-312.so" dev="dm-5" ino=131543 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:09:28.768  7359  7359 W DartWorker: type=1400 audit(0.0:143): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_opcode.cpython-312.so" dev="dm-5" ino=131583 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:09:29.257   525   616 W InputManager-JNI: Input channel object 'dcf5189 Splash Screen com.tvhub.tv_hub (client)' was disposed without first being removed with the input manager!
-12-25 19:09:32.768  7359  7426 D ProfileInstaller: Skipping profile installation for com.tvhub.tv_hub
-12-25 19:09:52.170   525   555 I ActivityTaskManager: START u0 {cmp=com.tvhub.tv_hub/io.flutter.plugins.urllauncher.WebViewActivity (has extras)} from uid 10145
-12-25 19:09:52.288  7359  7441 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.tvhub.tv_hub/app_webview/variations_seed_new"
-12-25 19:09:52.288  7359  7441 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.tvhub.tv_hub/app_webview/variations_seed"
-12-25 19:09:52.320   525   572 I ActivityManager: Start proc 7447:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.tvhub.tv_hub/org.chromium.content.app.SandboxedProcessService0:0}
-12-25 19:09:52.575   525   560 I ActivityTaskManager: Displayed com.tvhub.tv_hub/io.flutter.plugins.urllauncher.WebViewActivity: +404ms
-12-25 19:10:14.211   525   616 W InputManager-JNI: Input channel object 'b7c1bd8 com.tvhub.tv_hub/io.flutter.plugins.urllauncher.WebViewActivity (client)' was disposed without first being removed with the input manager!
-12-25 19:10:17.697   525   616 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10145 user=0: from pid 7589
-12-25 19:10:17.699   525   616 I ActivityManager: Killing 7359:com.tvhub.tv_hub/u0a145 (adj 0): stop com.tvhub.tv_hub due to from pid 7589
-12-25 19:10:17.702   525   616 W ActivityTaskManager: Force removing ActivityRecord{85e6e78 u0 com.tvhub.tv_hub/.MainActivity t19 f}}: app died, no saved state
-12-25 19:10:17.705   525   616 W InputManager-JNI: Input channel object '6d1d258 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity (client)' was disposed without first being removed with the input manager!
-12-25 19:10:18.188   525  1755 V ActivityManager: Got obituary of 7359:com.tvhub.tv_hub
-12-25 19:10:18.798   525  2583 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
-12-25 19:10:18.825   525   572 I ActivityManager: Start proc 7635:com.tvhub.tv_hub/u0a145 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:10:18.886  7635  7635 V GraphicsEnvironment: ANGLE Developer option for 'com.tvhub.tv_hub' set to: 'default'
-12-25 19:10:19.072  7635  7635 W om.tvhub.tv_hub: type=1400 audit(0.0:162): avc: denied { read } for name="max_map_count" dev="proc" ino=120446 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.tvhub.tv_hub
-12-25 19:10:19.463  7635  7668 I flutter : dynamicLibPath: libpython3.12.so
-12-25 19:10:19.466  7635  7668 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
-12-25 19:10:19.466  7635  7668 I flutter : programModuleName: main
-12-25 19:10:19.595  7635  7668 I flutter : after Py_Initialize()
-12-25 19:10:19.799   525   560 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +996ms
-12-25 19:10:19.799   525   560 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +996ms
-12-25 19:10:19.976   525   564 I WindowManager: Screen frozen for +2s146ms due to Window{80e0816 u0 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:10:19.936  7635  7635 W DartWorker: type=1400 audit(0.0:163): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/math.cpython-312.so" dev="dm-5" ino=131592 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:10:19.944  7635  7635 W DartWorker: type=1400 audit(0.0:164): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/zlib.cpython-312.so" dev="dm-5" ino=131544 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:10:19.944  7635  7635 W DartWorker: type=1400 audit(0.0:165): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_bz2.cpython-312.so" dev="dm-5" ino=131423 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:10:19.944  7635  7635 W DartWorker: type=1400 audit(0.0:166): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_lzma.cpython-312.so" dev="dm-5" ino=131590 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:10:20.076  7635  7635 W DartWorker: type=1400 audit(0.0:176): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_ctypes.cpython-312.so" dev="dm-5" ino=131585 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:10:20.080  7635  7635 W DartWorker: type=1400 audit(0.0:177): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/fcntl.cpython-312.so" dev="dm-5" ino=131574 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:10:20.080  7635  7635 W DartWorker: type=1400 audit(0.0:178): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_posixsubprocess.cpython-312.so" dev="dm-5" ino=131511 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:10:20.080  7635  7635 W DartWorker: type=1400 audit(0.0:179): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_ssl.cpython-312.so" dev="dm-5" ino=131579 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:10:20.476  7635  7635 W DartWorker: type=1400 audit(0.0:180): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_json.cpython-312.so" dev="dm-5" ino=131415 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
-12-25 19:10:20.877   525  2588 I WindowManager: finishDrawing of orientation change: Window{80e0816 u0 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity} 317ms
-12-25 19:10:20.885   525   564 I WindowManager: Screen frozen for +524ms due to Window{80e0816 u0 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
-12-25 19:10:24.434  7635  7693 D ProfileInstaller: Skipping profile installation for com.tvhub.tv_hub
+12-25 19:19:48.865   523  1765 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
+12-25 19:19:48.908   523   568 I ActivityManager: Start proc 5644:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 19:19:50.238   523   556 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s292ms
+12-25 19:19:50.238   523   556 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s292ms
+12-25 19:19:52.101   327   327 I Zygote  : Process 4471 exited due to signal 9 (Killed)
+12-25 19:19:52.524  4902  4933 W BugleRcsEngine: [40] alsz.e: Service with meta data key: SignupServiceVersions is not compatible. Service Version 4 is not supported. Supported versions: []
+12-25 19:19:52.524  4902  4933 I BugleRcs: RcsAvailabilityUpdaterRemote: getRcsAvailabilityFromSignupServiceAsync
+12-25 19:19:52.525  4902  4942 I RcsClientLib: Connecting SignupService
+12-25 19:19:52.589  5644  5730 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:19:52.589  5644  5730 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:19:52.589  5644  5730 I flutter : programModuleName: main
+12-25 19:19:52.630  1534  1715 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:19:52.638  5644  5730 I flutter : after Py_Initialize()
+12-25 19:19:52.681  4902  4902 I RcsClientLib: com.google.android.rcs.client.signup.SignupService connected
+12-25 19:19:52.870  4902  4942 I RcsClientLib: Disconnecting SignupService
+12-25 19:19:53.147  4902  4935 W BugleRcsEngine: [42] alsz.e: Service with meta data key: SignupServiceVersions is not compatible. Service Version 4 is not supported. Supported versions: []
+12-25 19:19:53.152  4902  4935 I BugleRcs: RcsAvailabilityUpdaterRemote: getRcsAvailabilityFromSignupServiceAsync
+12-25 19:19:53.153  4902  4942 I RcsClientLib: Connecting SignupService
+12-25 19:19:53.370  1534  1757 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:19:53.499  4902  4902 I RcsClientLib: com.google.android.rcs.client.signup.SignupService connected
+12-25 19:19:53.604  4902  4947 I RcsClientLib: Disconnecting SignupService
+12-25 19:19:53.667   523   709 D ConnectivityService: NetReassign [132 : null → 100]
+12-25 19:19:56.036  2035  2035 I Process : Sending signal. PID: 2035 SIG: 9
+12-25 19:19:56.037  1491  5709 I Process : Sending signal. PID: 1491 SIG: 9
+12-25 19:19:56.059   327   327 I Zygote  : Process 1491 exited due to signal 9 (Killed)
+12-25 19:19:56.170   523  2359 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 150898ms for start-requested
+12-25 19:19:56.190   327   327 I Zygote  : Process 2035 exited due to signal 9 (Killed)
+12-25 19:19:56.360  4265  5862 I Process : Sending signal. PID: 4265 SIG: 9
+12-25 19:19:56.386   327   327 I Zygote  : Process 4265 exited due to signal 9 (Killed)
+12-25 19:19:56.708  1534  1715 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:19:57.169   523   709 D ConnectivityService: NetReassign [no changes]
+12-25 19:19:57.171   523   709 D ConnectivityService: NetReassign [134 : null → 100]
+12-25 19:19:57.378  5869  6009 W Icing   : Failed to get Lockbox signed-in status: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-25 19:19:57.378  5869  6009 W Icing   : getSignedInAccountName: Falling back to default value
+12-25 19:19:57.564  1534  1758 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:19:58.183  5887  5938 I GCoreUlr: Unbound from all signal providers.
+12-25 19:19:58.236  5887  5938 I GCoreUlr: Unbound from all signal providers.
+12-25 19:19:58.255  5887  5938 I GCoreUlr: Unbound from all signal providers.
+12-25 19:19:58.263  5887  5887 I GCoreUlr: Unbound from all signal providers.
+12-25 19:20:01.773   523   709 D ConnectivityService: NetReassign [136 : null → 100]
+12-25 19:20:01.774   523   709 D ConnectivityService: NetReassign [no changes]
+12-25 19:20:03.403  5887  6062 I PTCommittedOperation: Receive new configuration for com.google.android.gms.signin
+12-25 19:20:03.906  5887  5970 I GCoreUlr: Unbound from all signal providers.
+12-25 19:20:03.960  5887  5887 I GCoreUlr: Unbound from all signal providers.
+12-25 19:20:05.977  4902  4943 D asog    : Starting download: https://c.tenor.com/MuTg3bOCAk8AAAAk/rafsdesign-rafs84.gif
+12-25 19:20:05.977  4902  4943 V asog    : Is http uri, downloading (uri: https://c.tenor.com/MuTg3bOCAk8AAAAk/rafsdesign-rafs84.gif)
+12-25 19:20:06.444  4902  4945 D asog    : Starting download: https://c.tenor.com/wmCNSigPu0oAAAAk/crying-sobbing.gif
+12-25 19:20:06.444  4902  4945 V asog    : Is http uri, downloading (uri: https://c.tenor.com/wmCNSigPu0oAAAAk/crying-sobbing.gif)
+12-25 19:20:06.513  1534  1715 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:06.690  1534  1757 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:07.524   523   709 D ConnectivityService: NetReassign [139 : null → 100]
+12-25 19:20:08.029   327   327 I Zygote  : Process 5140 exited due to signal 9 (Killed)
+12-25 19:20:12.243  1534  1758 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:12.446  1534  1711 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:13.172   327   327 I Zygote  : Process 5537 exited due to signal 9 (Killed)
+12-25 19:20:13.190   327   327 I Zygote  : Process 4443 exited due to signal 9 (Killed)
+12-25 19:20:13.610   327   327 I Zygote  : Process 6288 exited due to signal 9 (Killed)
+12-25 19:20:14.301  1534  1758 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:14.548  1534  1757 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:14.817  1534  1758 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:15.725  4902  4935 W BugleRcsEngine: [42] alsz.e: Service with meta data key: SignupServiceVersions is not compatible. Service Version 4 is not supported. Supported versions: []
+12-25 19:20:15.725  4902  4935 I BugleRcs: RcsAvailabilityUpdaterRemote: getRcsAvailabilityFromSignupServiceAsync
+12-25 19:20:15.725  4902  4943 I RcsClientLib: Connecting SignupService
+12-25 19:20:15.800  4902  4902 I RcsClientLib: com.google.android.rcs.client.signup.SignupService connected
+12-25 19:20:15.803  4902  4943 I RcsClientLib: Disconnecting SignupService
+12-25 19:20:18.099  4902  4935 W BugleRcsEngine: [42] alsz.e: Service with meta data key: SignupServiceVersions is not compatible. Service Version 4 is not supported. Supported versions: []
+12-25 19:20:18.100  4902  4935 I BugleRcs: RcsAvailabilityUpdaterRemote: getRcsAvailabilityFromSignupServiceAsync
+12-25 19:20:18.100  4902  6263 I RcsClientLib: Connecting SignupService
+12-25 19:20:18.166  4902  4902 I RcsClientLib: com.google.android.rcs.client.signup.SignupService connected
+12-25 19:20:18.171  4902  6263 I RcsClientLib: Disconnecting SignupService
+12-25 19:20:18.232  1534  1757 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:18.400  1534  1711 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:18.571  1534  1715 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:20.202   327   327 I Zygote  : Process 6314 exited due to signal 9 (Killed)
+12-25 19:20:20.218   327   327 I Zygote  : Process 4575 exited due to signal 9 (Killed)
+12-25 19:20:20.251  4902  4935 W BugleRcsEngine: [42] alsz.e: Service with meta data key: SignupServiceVersions is not compatible. Service Version 4 is not supported. Supported versions: []
+12-25 19:20:20.251  4902  4935 I BugleRcs: RcsAvailabilityUpdaterRemote: getRcsAvailabilityFromSignupServiceAsync
+12-25 19:20:20.252  4902  5813 I RcsClientLib: Connecting SignupService
+12-25 19:20:20.264   896  1794 D NetworkMonitor/100: Forcing reevaluation for UID 10102. Dns signal count: 0
+12-25 19:20:20.321  4902  4902 I RcsClientLib: com.google.android.rcs.client.signup.SignupService connected
+12-25 19:20:20.324  4902  5813 I RcsClientLib: Disconnecting SignupService
+12-25 19:20:20.343   896  1794 D NetworkMonitor/100: Forcing reevaluation for UID 10102. Dns signal count: 0
+12-25 19:20:20.622  1534  1758 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:20.893  1534  1711 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 19:20:34.334   523   709 D ConnectivityService: NetReassign [141 : null → 100]
+12-25 19:20:40.103   327   327 I Zygote  : Process 6380 exited due to signal 9 (Killed)
+12-25 19:20:41.144   327   327 I Zygote  : Process 5320 exited due to signal 9 (Killed)
+12-25 19:20:41.169   327   327 I Zygote  : Process 2760 exited due to signal 9 (Killed)
+12-25 19:20:49.096   327   327 I Zygote  : Process 4487 exited due to signal 9 (Killed)
+12-25 19:20:49.189   327   327 I Zygote  : Process 5302 exited due to signal 9 (Killed)
+12-25 19:20:49.231   327   327 I Zygote  : Process 4735 exited due to signal 9 (Killed)
+12-25 19:20:52.178   327   327 I Zygote  : Process 1265 exited due to signal 9 (Killed)
+12-25 19:21:23.593   523   749 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
+12-25 19:21:23.655   327   327 I Zygote  : Process 4509 exited due to signal 9 (Killed)
+12-25 19:21:23.658   327   327 I Zygote  : Process 5037 exited due to signal 9 (Killed)
+12-25 19:21:23.667   327   327 I Zygote  : Process 6036 exited due to signal 9 (Killed)
+12-25 19:21:28.140   327   327 I Zygote  : Process 5160 exited due to signal 9 (Killed)
+12-25 19:21:30.165   523   709 D ConnectivityService: NetReassign [142 : null → 101]
+12-25 19:21:30.174   896  1794 D NetworkMonitor/100: Forcing reevaluation for UID 10102. Dns signal count: 0
+12-25 19:21:39.026   523  2359 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10146 user=0: clear data
+12-25 19:21:39.029   523  2359 I ActivityManager: Killing 5644:com.tvhub.tv_hub/u0a146 (adj 0): stop com.tvhub.tv_hub due to clear data
+12-25 19:21:39.030   523  2359 W ActivityTaskManager: Force removing ActivityRecord{fa592c8 u0 com.tvhub.tv_hub/.MainActivity t15 f}}: app died, no saved state
+12-25 19:21:39.056   523   567 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10146 user=-1: clearApplicationUserData
+12-25 19:21:39.081   327   327 I Zygote  : Process 5644 exited due to signal 9 (Killed)
+12-25 19:21:39.085   523  2382 V ActivityManager: Got obituary of 5644:com.tvhub.tv_hub
+12-25 19:21:39.193   523  2383 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
+12-25 19:21:39.400   523   568 I ActivityManager: Start proc 7073:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 19:21:39.995   327   327 I Zygote  : Process 4528 exited due to signal 9 (Killed)
+12-25 19:21:40.579   523   556 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s378ms
+12-25 19:21:40.579   523   556 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s378ms
+12-25 19:21:42.442  7073  7227 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:21:42.442  7073  7227 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:21:42.442  7073  7227 I flutter : programModuleName: main
+12-25 19:21:42.459  7073  7227 I flutter : after Py_Initialize()
+12-25 19:21:56.590   327   327 I Zygote  : Process 3373 exited due to signal 9 (Killed)
+12-25 19:21:58.588   327   327 I Zygote  : Process 5042 exited due to signal 9 (Killed)
+12-25 19:22:20.601   327   327 I Zygote  : Process 5581 exited due to signal 9 (Killed)
+12-25 19:22:27.376   329  7369 I android.hardware.audio.service: external/tinyalsa_new/src/mixer.c:736:26: runtime error: unsigned integer overflow: 0 - 1 cannot be represented in type 'unsigned int'
+12-25 19:22:30.661   523   709 D ConnectivityService: NetReassign [144 : null → 100]
+12-25 19:22:30.971   523   709 D ConnectivityService: NetReassign [146 : null → 100]
+12-25 19:22:30.986   523   709 D ConnectivityService: NetReassign [no changes]
+12-25 19:22:31.243   523   709 D ConnectivityService: NetReassign [149 : null → 100]
+12-25 19:22:32.327   523   709 D ConnectivityService: NetReassign [151 : null → 100]
+12-25 19:22:32.349   523   709 D ConnectivityService: NetReassign [no changes]
+12-25 19:22:34.000   523   709 D ConnectivityService: NetReassign [no changes]
+12-25 19:22:37.036   523   709 D ConnectivityService: NetReassign [155 : null → 100]
+12-25 19:22:37.073   523   709 D ConnectivityService: NetReassign [no changes]
+12-25 19:22:37.153   523   709 D ConnectivityService: NetReassign [158 : null → 100]
+12-25 19:22:37.177   523   709 D ConnectivityService: NetReassign [no changes]
+12-25 19:22:47.044   327   327 I Zygote  : Process 7381 exited due to signal 9 (Killed)
+12-25 19:22:47.122   327   327 I Zygote  : Process 7652 exited due to signal 9 (Killed)
+12-25 19:22:47.130  7615  7615 I Zygote  : Process 7626 exited due to signal 9 (Killed)
+12-25 19:22:47.163   327   327 I Zygote  : Process 7054 exited due to signal 9 (Killed)
+12-25 19:22:47.197   327   327 I Zygote  : Process 7615 exited due to signal 9 (Killed)
+12-25 19:22:47.326   523   817 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
+12-25 19:22:52.335   523   709 D ConnectivityService: NetReassign [161 : null → 100]
+12-25 19:22:52.654   523   709 D ConnectivityService: NetReassign [163 : null → 100]
+12-25 19:22:52.659   523   709 D ConnectivityService: NetReassign [no changes]
+12-25 19:22:52.810   523   709 D ConnectivityService: NetReassign [166 : null → 100]
+12-25 19:22:53.613   523   709 D ConnectivityService: NetReassign [168 : null → 100]
+12-25 19:22:54.950   523   709 D ConnectivityService: NetReassign [no changes]
+12-25 19:23:08.687   327   327 I Zygote  : Process 7746 exited due to signal 9 (Killed)
+12-25 19:23:08.815   523  2384 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10146 user=0: from pid 7931
+12-25 19:23:08.816   523  2384 I ActivityManager: Killing 7073:com.tvhub.tv_hub/u0a146 (adj 0): stop com.tvhub.tv_hub due to from pid 7931
+12-25 19:23:08.817   523  2384 W ActivityTaskManager: Force removing ActivityRecord{6b9b26f u0 com.tvhub.tv_hub/.MainActivity t16 f}}: app died, no saved state
+12-25 19:23:08.876   327   327 I Zygote  : Process 7073 exited due to signal 9 (Killed)
+12-25 19:23:09.030   523  2391 V ActivityManager: Got obituary of 7073:com.tvhub.tv_hub
+12-25 19:23:09.042   523  2391 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
+12-25 19:23:09.101   523   568 I ActivityManager: Start proc 7951:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 19:23:10.542   523   556 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s488ms
+12-25 19:23:10.542   523   556 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s488ms
+12-25 19:23:10.794  7951  7998 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:23:10.832  7951  7998 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:23:10.832  7951  7998 I flutter : programModuleName: main
+12-25 19:23:10.869  7951  7998 I flutter : after Py_Initialize()
+12-25 19:23:34.096   523  2381 I ActivityTaskManager: START u0 {cmp=com.tvhub.tv_hub/io.flutter.plugins.urllauncher.WebViewActivity (has extras)} from uid 10146
+12-25 19:23:34.276   523   568 I ActivityManager: Start proc 8032:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.tvhub.tv_hub/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 19:23:34.571   523   556 I ActivityTaskManager: Displayed com.tvhub.tv_hub/io.flutter.plugins.urllauncher.WebViewActivity: +474ms
+12-25 19:23:43.041     0     0 I init    : Sending signal 9 to service 'exec 21 (/system/bin/lmkd --reinit)' (pid 8141) process group...
+12-25 19:23:44.645   523   709 D ConnectivityService: NetReassign [170 : null → 101]
+12-25 19:23:44.652   896  1794 D NetworkMonitor/100: Forcing reevaluation for UID 10102. Dns signal count: 0
+12-25 19:23:45.185   896  1794 D NetworkMonitor/100: Forcing reevaluation for UID 10102. Dns signal count: 0
+12-25 19:23:59.374   523  2387 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10146 user=0: from pid 8214
+12-25 19:23:59.375   523  2387 I ActivityManager: Killing 7951:com.tvhub.tv_hub/u0a146 (adj 0): stop com.tvhub.tv_hub due to from pid 8214
+12-25 19:23:59.378   523  2387 W ActivityTaskManager: Force removing ActivityRecord{8fec4b6 u0 com.tvhub.tv_hub/.MainActivity t20 f}}: app died, no saved state
+12-25 19:23:59.421   327   327 I Zygote  : Process 7951 exited due to signal 9 (Killed)
+12-25 19:23:59.446   856   856 I Zygote  : Process 8032 exited due to signal 9 (Killed)
+12-25 19:23:59.461   523  2384 V ActivityManager: Got obituary of 7951:com.tvhub.tv_hub
+12-25 19:23:59.938   523   774 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
+12-25 19:23:59.950   523   568 I ActivityManager: Start proc 8260:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 19:24:00.612  8260  8294 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:24:00.614  8260  8294 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:24:00.614  8260  8294 I flutter : programModuleName: main
+12-25 19:24:00.869   523   556 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +921ms
+12-25 19:24:00.869   523   556 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +921ms
+12-25 19:24:00.905  8260  8294 I flutter : after Py_Initialize()
+12-25 19:24:25.420  8322  8322 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 19:24:25.423  8322  8322 I AndroidRuntime: Using default boot image
+12-25 19:24:25.423  8322  8322 I AndroidRuntime: Leaving lock profiling enabled
+12-25 19:24:25.425  8322  8322 W libc    : Access denied finding property "odsign.verification.success"
+12-25 19:24:25.420  8322  8322 W app_process: type=1400 audit(0.0:250): avc: denied { read } for name="u:object_r:odsign_prop:s0" dev="tmpfs" ino=206 scontext=u:r:shell:s0 tcontext=u:object_r:odsign_prop:s0 tclass=file permissive=0
+12-25 19:24:25.575  8322  8322 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 19:24:26.672  8322  8322 D AndroidRuntime: Shutting down VM
+12-25 19:24:30.924   523  1656 I ActivityManager: Process com.tvhub.tv_hub (pid 8260) has died: fg  TOP 
+12-25 19:24:30.947   523  1656 W ActivityTaskManager: Force removing ActivityRecord{d86eb26 u0 com.tvhub.tv_hub/.MainActivity t21}: app died, no saved state
+12-25 19:24:31.240  1534  1864 W A       : Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+12-25 19:24:31.387  1534  1534 I A       : Successfully updated last shown time for signed out error.
+12-25 19:24:37.257   523  1060 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
+12-25 19:24:37.294   523   568 I ActivityManager: Start proc 8398:com.tvhub.tv_hub/u0a146 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 19:24:38.018  8398  8428 I flutter : dynamicLibPath: libpython3.12.so
+12-25 19:24:38.019  8398  8428 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 19:24:38.019  8398  8428 I flutter : programModuleName: main
+12-25 19:24:38.154  8398  8428 I flutter : after Py_Initialize()
+12-25 19:24:38.240   523   556 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +947ms
+12-25 19:24:38.240   523   556 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +947ms

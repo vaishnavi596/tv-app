@@ -1,20 +1,20 @@
-WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 44448 ms
-INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 74
+ERROR        | Failed to find ColorBuffer: 125
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | bad color buffer handle 78
-ERROR        | Failed to find ColorBuffer: 212
+ERROR        | Failed to find ColorBuffer: 159
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 257
+ERROR        | Failed to find ColorBuffer: 278
 ERROR        | Failed to bind to texture: invalid color buffer.
-INFO         | Created VkInstance:0x562033a9e000 for application:'Chromium' engine:''.
-INFO         | Created VkDevice:0x562040b2a010 for application:'Chromium' instance:0x562033a9e000. ASTC emulation:on CPU decoding:off. Protected memory:off
-INFO         | Destroyed VkDevice:0x562040b2a010
-INFO         | Destroyed VkInstance:0x562033a9e000 for application:'Chromium' engine:''.
 ERROR        | Failed to find ColorBuffer: 305
 ERROR        | Failed to bind to texture: invalid color buffer.
 ERROR        | Failed to find ColorBuffer: 309
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 321
+INFO         | Created VkInstance:0x55f58c13a000 for application:'Chromium' engine:''.
+INFO         | Created VkDevice:0x55f580668010 for application:'Chromium' instance:0x55f58c13a000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55f580668010
+INFO         | Destroyed VkInstance:0x55f58c13a000 for application:'Chromium' engine:''.
+ERROR        | Failed to find ColorBuffer: 352
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 369
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 450
 ERROR        | Failed to bind to texture: invalid color buffer.
