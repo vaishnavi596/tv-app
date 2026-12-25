@@ -15,14 +15,9 @@ top(){ echo "$1: $(adb shell dumpsys activity activities | grep -m1 -E 'mResumed
 S=$P/.MainActivity
 adb shell settings put global window_animation_scale 0; adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell settings put system accelerometer_rotation 0
-curl -fsSL -o /tmp/old.apk https://github.com/vaishnavi596/tv-app/releases/download/test-latest/tv-hub.apk
-NEW="$(find dist -name '*.apk' | head -1)"
-adb install -r "$NEW"
-for n in 1 2 3; do adb shell am force-stop $P; adb shell am start -n $S; sleep 18; key DPAD_CENTER; sleep 5; top tv$n; adb shell am start -n $S; key BACK; shot tv$n 2; done
-adb shell am force-stop com.android.chrome; adb shell am force-stop $P; adb shell am start -n $S; sleep 15; adb shell input tap 200 330; shot tv-touch 2; adb shell input swipe 700 400 700 400 1500; shot tv-hold 2
-key BACK; shot tv-hold-back 1; top tv-hold-back
-adb shell wm size 1080x2400; adb shell wm density 420; adb shell settings put system user_rotation 0; adb shell am force-stop $P; sleep 3
-phone(){ adb shell am start -n $S; sleep 25; shot $1-1 1; adb shell input tap 750 500; shot $1-2-tap 2; adb shell input swipe 180 900 180 900 1500; shot $1-3-hold 2; top $1-hold; key BACK; shot $1-4-back 1; top $1-back; adb shell getevent -p | grep -c ABS_MT >> $O/log.txt; }
-phone new; adb uninstall $P; adb install /tmp/old.apk; phone old
+adb install -r "$(find dist -name '*.apk' | head -1)"
+adb shell am start -n $S; sleep 20; key DPAD_UP; adb shell input tap 144 546; shot tv-tap 3; adb shell input swipe 1120 213 1120 213 1500; shot tv-hold 2; key BACK; shot tv-hold-back 1; top tv-hold-back
+adb shell wm size 1080x2160; adb shell wm density 420; adb shell settings put system user_rotation 0; adb shell am force-stop $P; sleep 3
+adb shell am start -n $S; sleep 25; shot p1 1; adb shell input tap 668 339; shot p2-tap 3; adb shell input swipe 165 746 165 746 1500; shot p3-hold 2; key BACK; shot p4-back 1; top phone-hold-back; key BACK; sleep 1; top phone-closed
 adb logcat -d | grep -iE "I flutter|traceback|AndroidRuntime" | tail -60 > $O/logcat.txt
 true
