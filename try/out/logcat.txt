@@ -1,0 +1,80 @@
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #00 pc 00000000002f3557  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libpython3.12.so (BuildId: a8642e33de9294aad248129c5efed5d6d11b50c4)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #01 pc 0000000000317704  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libpython3.12.so (PyUnicode_New+180) (BuildId: a8642e33de9294aad248129c5efed5d6d11b50c4)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #02 pc 000000000031ed19  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libpython3.12.so (BuildId: a8642e33de9294aad248129c5efed5d6d11b50c4)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #03 pc 00000000003d43e5  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libpython3.12.so (PyImport_AddModule+5) (BuildId: a8642e33de9294aad248129c5efed5d6d11b50c4)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #04 pc 00000000003f965c  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libpython3.12.so (PyRun_SimpleStringFlags+28) (BuildId: a8642e33de9294aad248129c5efed5d6d11b50c4)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #05 pc 0000000000c7d297  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #06 pc 0000000000c7d23a  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #07 pc 0000000000c7de93  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #08 pc 0000000000c7b7e9  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #09 pc 0000000000c7b45e  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #10 pc 0000000000cd1291  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #11 pc 000000000058c1c3  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #12 pc 0000000000cd1291  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #13 pc 000000000058bd06  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #14 pc 00000000005735f6  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libapp.so (BuildId: 4f130e492a80171a9f945f0a1aaaea59)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #15 pc 0000000000975804  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libflutter.so (BuildId: 9e265cbdd9317775a3444020a8cda5306bf37930)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #16 pc 0000000000982e79  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libflutter.so (BuildId: 9e265cbdd9317775a3444020a8cda5306bf37930)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #17 pc 0000000000988621  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libflutter.so (BuildId: 9e265cbdd9317775a3444020a8cda5306bf37930)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #18 pc 0000000000988373  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libflutter.so (BuildId: 9e265cbdd9317775a3444020a8cda5306bf37930)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #19 pc 0000000000a25cf1  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libflutter.so (BuildId: 9e265cbdd9317775a3444020a8cda5306bf37930)
+12-25 18:54:30.323  6447  6447 F DEBUG   :       #20 pc 00000000009e3df8  /data/app/~~WTBPkqWYQB5ZOaAHxT8-FA==/com.tvhub.tv_hub-rmC_gALN2E57FDHJLUW5TQ==/lib/x86_64/libflutter.so (BuildId: 9e265cbdd9317775a3444020a8cda5306bf37930)
+12-25 18:54:30.337   522  6468 W ActivityTaskManager:   Force finishing activity com.tvhub.tv_hub/.MainActivity
+12-25 18:54:30.365   522  1231 I WindowManager: WIN DEATH: Window{9c7101e u0 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 18:54:30.366   522  1231 W InputManager-JNI: Input channel object '9c7101e com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 18:54:30.427   522  1846 I ActivityManager: Process com.tvhub.tv_hub (pid 2659) has died: fg  TOP 
+12-25 18:54:30.838   522   559 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{a536b17 u0 com.tvhub.tv_hub/.MainActivity t-1 f}}
+12-25 18:54:55.033   522   824 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10145 user=0: clear data
+12-25 18:54:55.049   522   567 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10145 user=-1: clearApplicationUserData
+12-25 18:54:55.191   522   824 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
+12-25 18:54:55.197   758   830 D StartingSurfaceDrawer: addSplashScreen com.tvhub.tv_hub theme=7f0e00a2 task=17 suggestType=3
+12-25 18:54:55.232   522   568 I ActivityManager: Start proc 6534:com.tvhub.tv_hub/u0a145 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 18:54:55.458  6534  6534 V GraphicsEnvironment: ANGLE Developer option for 'com.tvhub.tv_hub' set to: 'default'
+12-25 18:54:55.700  1454  3143 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.tvhub.tv_hub flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-25 18:54:55.763  1454  3143 D MediaProvider: Deleted 0 Android/media items belonging to com.tvhub.tv_hub on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-25 18:54:55.763  1454  3143 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.tvhub.tv_hub flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-25 18:54:55.786  5355  5395 I Icing   : doRemovePackageData com.tvhub.tv_hub
+12-25 18:54:55.840  6534  6534 W om.tvhub.tv_hub: type=1400 audit(0.0:85): avc: denied { read } for name="max_map_count" dev="proc" ino=100271 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.tvhub.tv_hub
+12-25 18:54:56.965   522   556 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s769ms
+12-25 18:54:56.965   522   556 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s769ms
+12-25 18:54:57.593   522  3289 W InputManager-JNI: Input channel object '887405e Splash Screen com.tvhub.tv_hub (client)' was disposed without first being removed with the input manager!
+12-25 18:54:58.877  6534  6688 I flutter : dynamicLibPath: libpython3.12.so
+12-25 18:54:58.877  6534  6688 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 18:54:58.877  6534  6688 I flutter : programModuleName: main
+12-25 18:54:58.889  6534  6688 I flutter : after Py_Initialize()
+12-25 18:54:58.900  6534  6534 W DartWorker: type=1400 audit(0.0:86): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/math.cpython-312.so" dev="dm-5" ino=131553 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:54:58.904  6534  6534 W DartWorker: type=1400 audit(0.0:87): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/zlib.cpython-312.so" dev="dm-5" ino=131526 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:54:58.908  6534  6534 W DartWorker: type=1400 audit(0.0:88): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_bz2.cpython-312.so" dev="dm-5" ino=131487 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:54:58.908  6534  6534 W DartWorker: type=1400 audit(0.0:89): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_lzma.cpython-312.so" dev="dm-5" ino=131551 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:54:58.908  6534  6534 W DartWorker: type=1400 audit(0.0:90): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_bisect.cpython-312.so" dev="dm-5" ino=131541 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:54:58.908  6534  6534 W DartWorker: type=1400 audit(0.0:91): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_random.cpython-312.so" dev="dm-5" ino=131537 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:54:58.908  6534  6534 W DartWorker: type=1400 audit(0.0:92): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_sha2.cpython-312.so" dev="dm-5" ino=131525 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:54:58.916  6534  6534 W DartWorker: type=1400 audit(0.0:93): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_opcode.cpython-312.so" dev="dm-5" ino=131547 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:54:58.932  6534  6534 W DartWorker: type=1400 audit(0.0:94): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_socket.cpython-312.so" dev="dm-5" ino=131524 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:55:01.559  6534  6700 D ProfileInstaller: Installing profile for com.tvhub.tv_hub
+12-25 18:56:07.716   522   611 I ActivityManager: Force stopping com.tvhub.tv_hub appid=10145 user=0: from pid 7124
+12-25 18:56:07.723   522   611 I ActivityManager: Killing 6534:com.tvhub.tv_hub/u0a145 (adj 700): stop com.tvhub.tv_hub due to from pid 7124
+12-25 18:56:07.738   522   611 W ActivityTaskManager: Force removing ActivityRecord{5a8c9d u0 com.tvhub.tv_hub/.MainActivity t17 f}}: app died, no saved state
+12-25 18:56:07.739   522   611 W InputManager-JNI: Input channel object '306dec4 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 18:56:07.743   522   566 W UsageStatsService: Unexpected activity event reported! (com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity event : 23 instanceId : 184953671)
+12-25 18:56:07.843   522  1178 V ActivityManager: Got obituary of 6534:com.tvhub.tv_hub
+12-25 18:56:08.370   522  1835 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.tvhub.tv_hub/.MainActivity} from uid 2000
+12-25 18:56:08.406   522   568 I ActivityManager: Start proc 7160:com.tvhub.tv_hub/u0a145 for pre-top-activity {com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 18:56:08.521  7160  7160 V GraphicsEnvironment: ANGLE Developer option for 'com.tvhub.tv_hub' set to: 'default'
+12-25 18:56:08.792  7160  7160 W om.tvhub.tv_hub: type=1400 audit(0.0:115): avc: denied { read } for name="max_map_count" dev="proc" ino=100271 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.tvhub.tv_hub
+12-25 18:56:09.431   522   556 I ActivityTaskManager: Displayed com.tvhub.tv_hub/.MainActivity: +1s46ms
+12-25 18:56:09.431   522   556 I ActivityTaskManager: Fully drawn com.tvhub.tv_hub/.MainActivity: +1s46ms
+12-25 18:56:09.467  7160  7197 I flutter : dynamicLibPath: libpython3.12.so
+12-25 18:56:09.467  7160  7197 I flutter : programDirPath: /data/user/0/com.tvhub.tv_hub/files/flet/app
+12-25 18:56:09.467  7160  7197 I flutter : programModuleName: main
+12-25 18:56:09.520   522   560 I WindowManager: Screen frozen for +1s624ms due to Window{65e8c85 u0 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 18:56:09.626  7160  7197 I flutter : after Py_Initialize()
+12-25 18:56:09.936  7160  7160 W DartWorker: type=1400 audit(0.0:116): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/math.cpython-312.so" dev="dm-5" ino=131553 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:56:09.968  7160  7160 W DartWorker: type=1400 audit(0.0:117): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/zlib.cpython-312.so" dev="dm-5" ino=131526 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:56:09.968  7160  7160 W DartWorker: type=1400 audit(0.0:118): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_bz2.cpython-312.so" dev="dm-5" ino=131487 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:56:09.968  7160  7160 W DartWorker: type=1400 audit(0.0:119): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_lzma.cpython-312.so" dev="dm-5" ino=131551 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:56:09.972  7160  7160 W DartWorker: type=1400 audit(0.0:120): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_bisect.cpython-312.so" dev="dm-5" ino=131541 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:56:09.972  7160  7160 W DartWorker: type=1400 audit(0.0:121): avc: granted { execute } for path="/data/data/com.tvhub.tv_hub/files/flet/python_bundle/modules/_random.cpython-312.so" dev="dm-5" ino=131537 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file app=com.tvhub.tv_hub
+12-25 18:56:10.183   522  1555 I WindowManager: finishDrawing of orientation change: Window{65e8c85 u0 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity} 91ms
+12-25 18:56:10.217   522   560 I WindowManager: Screen frozen for +437ms due to Window{65e8c85 u0 com.tvhub.tv_hub/com.tvhub.tv_hub.MainActivity}
+12-25 18:56:14.163  7160  7215 D ProfileInstaller: Skipping profile installation for com.tvhub.tv_hub

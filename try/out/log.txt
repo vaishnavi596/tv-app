@@ -1,0 +1,21 @@
+Starting: Intent { cmp=com.tvhub.tv_hub/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tvhub.tv_hub/.MainActivity
+TotalTime: 1898
+WaitTime: 1909
+Complete
+start:     mResumedActivity: ActivityRecord{687c8c6 u0 com.tvhub.tv_hub/.MainActivity t12}
+back1:     mResumedActivity: ActivityRecord{687c8c6 u0 com.tvhub.tv_hub/.MainActivity t12}
+ask:     mResumedActivity: ActivityRecord{babfb52 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
+closed:     mResumedActivity: ActivityRecord{babfb52 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
+Starting: Intent { cmp=com.tvhub.tv_hub/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.tvhub.tv_hub/.MainActivity
+TotalTime: 741
+WaitTime: 751
+Complete
+again:     mResumedActivity: ActivityRecord{babfb52 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
+open:     mResumedActivity: ActivityRecord{1a6db8 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t19}
+return:     mResumedActivity: ActivityRecord{2437193 u0 com.google.android.youtube/com.google.android.apps.youtube.app.watchwhile.WatchWhileActivity t18}
